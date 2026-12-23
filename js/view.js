@@ -76,7 +76,7 @@
     const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; G.coarse = lite ? 1.5 : 1; /* a phone draws a hundred ghosts an inch tall: carve those a little rougher, never the five */ mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 24); mk('chief', 12); mk('sword', 170); ['yao', 'bing', 'idol'].forEach((k) => mk(k, 200)); mk('jiang', 60); mk('vajra', 30); mk('dao', 50); mk('marshal', 12); G.coarse = 1; mk('bell', 4); N.models.HOARD.forEach((k) => mk(k, 3)); mk('tome', 2); mk('zhang', 3); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); // who comes for you: ghosts, spirits, soldiers, idols
     SETS = [['imp', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['yao', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['bing', 'jiang', 'vajra', 'dao', 'drum', 'marshal'], ['idol', 'jiang', 'vajra', 'dao', 'drum', 'marshal']].map((L) => L.map((k) => MS[k]));
     CROWD = ['imp', 'lancer', 'brute', 'lamp', 'yao', 'bing', 'idol', 'jiang', 'vajra', 'dao'].map((k) => MS[k]); CAPS = [MS.chief, MS.marshal]; THINGS = ['drum', 'tome', 'zhang'].concat(N.models.HOARD).map((k) => MS[k]);
-    part = pbuf(PMAX); decal = pbuf(300); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(900); topS = strip(3600);
+    part = pbuf(PMAX); decal = pbuf(420); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(900); topS = strip(3600);
     const w = lite ? 512 : 1024; W = [G.target(w, w), G.target(w, w)]; W.n = w; [0, 1].forEach((i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, W[i].b); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); });
   }
   let SETS, CROWD, CAPS, THINGS, HM, decal, signs, stampBuf, glowS, clothS, topS;
@@ -278,7 +278,7 @@
       }
       case 'lock': if (e.show) { spark(e.x, 0.6, e.z, 8, 7, GOLD, 3); puff(e.x, 0.6, e.z, C.spot * 0.8, 0, 0, 0, 11, GOLD, 0.25, { grow: 3, a: 0.25, k: 1.6 }); } break;
       case 'warn': light(0, e.x, 3, e.z, e.safe ? 1 : 2, [1, 0.1, 0.05]); if (!e.safe) shake(0.12); break;
-      case 'lead': bolt([e.x + rr(-5, 5), 44, e.z - 12], [e.x, 1.2, e.z], 0.2, 0.2, GOLD, { k: 5, amp: 2.2, n: 24, forks: 2 }); puff(e.x, 1.4, e.z, 2.6, 0, 0, 0, 7, GOLD, 0.16, { k: 2 }); fx.radial = 0.09; fx.dim = 0.35; break; // it has you; there's a blink left
+      case 'lead': bolt([e.x + rr(-5, 5), 44, e.z - 12], [e.x, 1.2, e.z], 0.2, 0.2, GOLD, { k: 5, amp: 2.2, n: 24, forks: 2 }); puff(e.x, 1.4, e.z, 2.6, 0, 0, 0, 7, GOLD, 0.16, { k: 2 }); fx.radial = 0.05; fx.dim = 0.35; break; // it has you; there's a blink left
       case 'strike': {
         const n = e.n, c = e.perfect ? [1.0, 0.86, 0.55] : g, big = Math.min(1, n / 16), cool = [0.62, 0.80, 1.0];
         bolt([e.x + rr(-7, 7), 46, e.z - 14], [e.x, 0, e.z], 1.15 + big * 0.7, 0.36, c, { k: 5, amp: 2.4, n: 26, forks: 6 }); bolt([e.x + rr(-9, 9), 44, e.z - 12], [e.x, 0, e.z], 0.42, 0.26, WHITE, { k: 5, amp: 3.2, n: 24, forks: 3, delay: 0.02 }); bolt([e.x + rr(-9, 9), 44, e.z - 12], [e.x, 0, e.z], 0.36, 0.3, c, { k: 4, amp: 4, n: 22, delay: 0.06 });
@@ -290,7 +290,7 @@
       case 'kill': case 'hit': {
         const f = e.f, h = e.how; if (h === 'ring') bolt([f.x + rr(-2.5, 2.5), 17, f.z - 6], [f.x, 0.8, f.z], 0.24, 0.2, GOLD, { k: 3, amp: 1.4, n: 9 }); else if (h === 'band') { const c = f.chief; bolt([c.x, 1.6, c.z], [f.x, 1.1, f.z], 0.17, 0.2, V.sealC || GOLD, { k: 3.4, amp: 0.9, n: 8 }); } else if (h === 'line' && R() < 0.5) bolt([f.x + rr(-1.5, 1.5), 9, f.z - 3], [f.x, 0.8, f.z], 0.15, 0.14, g, { k: 2.4, amp: 0.8, n: 7 });
         V.lastHit = { x: f.x, z: f.z }; shake(f.k === 2 || f.k > 3 ? 0.6 : 0.2 + Math.min(0.25, V.chain * 0.012)); V.chain++;
-        if (e.t === 'kill') { corpses.push({ x: f.x, z: f.z, yaw: f.yaw, k: f.k, m: f.m, ph: f.ph, t: 0 }); const dx = f.x - p.x, dz = f.z - p.z, l = Math.hypot(dx, dz) || 1; burst(f.x, f.z, f.k, h, V.chain, dx / l, dz / l); if (f.k > 3) { V.sealC = KC[(e.f.walk || 'ring')]; light(0, f.x, 4, f.z, 6, g); fx.dim = 0.2; fx.flash = 0.10; fx.chroma = 0.02; puff(f.x, 1, f.z, 1, 0, 0, 0, 11, g, 0.7, { grow: 24, a: 0.3, k: 2.4 }); } } else spark(f.x, 1.6, f.z, 9, 11, WHITE, 4);
+        if (e.t === 'kill') { corpses.push({ x: f.x, z: f.z, yaw: f.yaw, k: f.k, m: f.m, ph: f.ph, t: 0 }); const dx = f.x - p.x, dz = f.z - p.z, l = Math.hypot(dx, dz) || 1; burst(f.x, f.z, f.k, h, V.chain, dx / l, dz / l); if (f.k > 3) { V.sealC = KC[(e.f.walk || 'ring')]; light(0, f.x, 4, f.z, 6, g); fx.dim = 0.2; fx.flash = 0.10; fx.chroma = 0.02; puff(f.x, 1, f.z, 1, 0, 0, 0, 11, g, 0.7, { grow: 24, a: 0.3, k: 2.4 }); } } else { spark(f.x, 1.6, f.z, 12, 12, WHITE, 4); puff(f.x, 0.8, f.z, 0.5, 0, 0, 0, 11, [0.75, 0.9, 1.1], 0.24, { grow: 9, a: 0.25, k: 1.5 }); }
         break;
       }
       case 'sweep': corpses.push({ x: e.f.x, z: e.f.z, yaw: e.f.yaw, k: e.f.k, m: e.f.m, ph: e.f.ph, t: 0 }); burst(e.f.x, e.f.z, e.f.k, 'sweep', S.foes.length, 0, 0); break;
@@ -330,7 +330,7 @@
   /** J, five ways. */
   function jay(e, S) {
     const p = S.p, g = pal.glow, dust = (x, z, n, dx, dz) => { for (let i = 0; i < n; i++) puff(x + rr(-0.7, 0.7), rr(0.1, 1), z + rr(-0.7, 0.7), rr(0.4, 0.9), -dx * rr(1, 6) + rr(-2, 2), rr(0, 2), -dz * rr(1, 6) + rr(-2, 2), 2, [0.75, 0.78, 0.8], rr(0.3, 0.6), { grow: 2, a: 0.5, drag: 3 }); };
-    fx.radial = Math.max(fx.radial, 0.05); stamp(e.x, e.z, 2.4, 0.8, 0, 0);
+    fx.radial = Math.max(fx.radial, 0.02); stamp(e.x, e.z, 2.4, 0.8, 0, 0);
     if (e.who === 'shade') { fx.fov = 0.6; ink(e.x, e.z, 14); ink(p.x, p.z, 10); puff(e.x, 0.6, e.z, 0.6, 0, 0, 0, 11, DUSK, 0.45, { grow: 11, a: 0.25, k: 2.2 }); puff(p.x, 1.4, p.z, 2.6, 0, 0, 0, 7, DUSK, 0.18, { k: 2 }); V.pale = 0.7; return; }
     if (e.who === 'bell') { V.bell = { t: 0, x: e.x, z: e.z }; dust(e.x, e.z, 10, 0, 0); puff(e.x, 0.5, e.z, 1.4, 0, 0, 0, 11, GOLD, 0.28, { grow: 6, a: 0.3, k: 1.8 }); shake(0.22); return; }
     if (e.who === 'bloom') { petals(e.x, e.z, 34, 8, e.dx * 7, e.dz * 7); puff(e.x, 0.8, e.z, 0.8, 0, 0, 0, 11, PINK, 0.4, { grow: 10, a: 0.2, k: 1.6 }); fx.fov = 0.7; return; }
@@ -344,12 +344,12 @@
   function kay(e, S) {
     const p = S.p, g = pal.glow;
     switch (e.t) {
-      case 'blade': V.edge = []; if (e.pass > 1) { fx.radial = 0.07; shake(0.2); } spark(e.x, 1, e.z, 12, 12, WHITE, 5); puff(e.x, 1, e.z, 1.6, 0, 0, 0, 7, WHITE, 0.16, { k: 2.4 }); break;
+      case 'blade': V.edge = []; if (e.pass > 1) { fx.radial = 0.04; shake(0.2); } spark(e.x, 1, e.z, 12, 12, WHITE, 5); puff(e.x, 1, e.z, 1.6, 0, 0, 0, 7, WHITE, 0.16, { k: 2.4 }); break;
       case 'catch': V.pale = 0.8; hoop(p.x, p.z, 5, SPARK, 0.3, 2.6); spark(p.x, 1.4, p.z, 16, 15, SPARK, 6); puff(p.x, 1.4, p.z, 3, 0, 0, 0, 8, SPARK, 0.22, { grow: 6, k: 3 }); fx.fov = 0.8; break;
       case 'fumble': puff(p.x, 1.6, p.z, 0.8, 0, 0, 0, 8, [0.5, 0.5, 0.55], 0.25, { k: 1.4, grow: 2 }); break;
       case 'home': puff(p.x, 1.4, p.z, 1.5, 0, 0, 0, 8, WHITE, 0.17, { k: 2, grow: -3 }); break;
       case 'flourish': shake(0.5); fx.flash = Math.max(fx.flash, 0.08); for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; bolt([p.x + Math.cos(a) * 0.8, 1, p.z + Math.sin(a) * 0.8], [p.x + Math.cos(a) * 5.6, 0.8, p.z + Math.sin(a) * 5.6], 0.2, 0.2, WHITE, { k: 3.4, amp: 0.15, n: 4 }); } break;
-      case 'swap': ink(e.x, e.z, 14); ink(e.x1, e.z1, 14); hoop(e.x, e.z, 5, DUSK, 0.4); hoop(e.x1, e.z1, 5, DUSK, 0.4); [0.5, 0.16].forEach((w, i) => bolt([e.x, 1.1, e.z], [e.x1, 1.1, e.z1], w, 0.34, i ? WHITE : DUSK, { k: 4.6, amp: i ? 0.25 : 0.7, n: 20 })); V.rush = 0.55; V.pale = 0.8; fx.radial = 0.10; fx.chroma = 0.018; stamp(e.x, e.z, 3, 1, 0, 1); break;
+      case 'swap': ink(e.x, e.z, 14); ink(e.x1, e.z1, 14); hoop(e.x, e.z, 5, DUSK, 0.4); hoop(e.x1, e.z1, 5, DUSK, 0.4); [0.5, 0.16].forEach((w, i) => bolt([e.x, 1.1, e.z], [e.x1, 1.1, e.z1], w, 0.34, i ? WHITE : DUSK, { k: 4.6, amp: i ? 0.25 : 0.7, n: 20 })); V.rush = 0.55; V.pale = 0.8; fx.radial = 0.06; fx.chroma = 0.018; stamp(e.x, e.z, 3, 1, 0, 1); break;
       case 'gone': ink(e.x, e.z, 12); if (e.boom) { bolt([e.x + rr(-3, 3), 40, e.z - 10], [e.x, 0, e.z], 0.6, 0.3, DUSK, { k: 5, amp: 2, n: 20, forks: 3 }); light(1, e.x, 3, e.z, 4, DUSK); } break;
       case 'dome': V.bell = null; shake(0.7); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); hoop(e.x, e.z, 9, GOLD, 0.5, 3); spark(e.x, 1, e.z, 30, 18, GOLD, 5); break;
       case 'domeEnd': shake(0.8); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); break;
@@ -452,7 +452,7 @@
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, U);
 
     /* ---- gather ---- */
-    decal.n = signs.n = 0; const dq = (x, z, r, ty, c, a, k, y) => { if (decal.n >= decal.cap) return; const d = decal.data, i = decal.n++ * 20; d.fill(0, i, i + 20); d[i] = x; d[i + 1] = y || 0.25; d[i + 2] = z; d[i + 3] = r; d[i + 8] = c[0]; d[i + 9] = c[1]; d[i + 10] = c[2]; d[i + 11] = a || 0; d[i + 12] = ty; d[i + 14] = k; };
+    decal.n = signs.n = 0; const dq = (x, z, r, ty, c, a, k, y, w) => { if (decal.n >= decal.cap) return; const d = decal.data, i = decal.n++ * 20; d.fill(0, i, i + 20); d[i] = x; d[i + 1] = y || 0.25; d[i + 2] = z; d[i + 3] = r; d[i + 8] = c[0]; d[i + 9] = c[1]; d[i + 10] = c[2]; d[i + 11] = a || 0; d[i + 12] = ty; d[i + 14] = k; d[i + 15] = w || 0; };
     [glowS, clothS, topS].forEach((b) => { b.n = 0; b.o = 0; }); Object.keys(MS).forEach((k) => { MS[k].n = 0; });
     if (MS.peaks) MS.peaks.put(0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1);
     foes(S, fdt, dq); hero(S, dt, fdt, dq, o); arts(S, dt, fdt, dq); trails(S, dt); drawBolts(hold ? dt * 0.35 : fdt); drawFuses(hold ? dt : fdt); drawBeams(hold ? dt : fdt); drawBurns(hold ? dt : fdt); rings(S, dt, fdt); reading(S, dt, dq); grounds(S, fdt, dq); relics(S, dt, fdt, dq); marks(S, dq); if (V.up) ascend(S, dt); if (V.scroll) painting(dt); if (V.child) kid(V.child, dq);
@@ -479,7 +479,7 @@
     blooms.forEach((b, i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, b.b); gl.viewport(0, 0, b.w, b.h); gl.bindTexture(gl.TEXTURE_2D, src.t); gl.uniform2f(PG.down.u.uP, 1 / src.w, 1 / src.h); gl.uniform1f(PG.down.u.uK, i ? 0 : 0.92); tri(); src = b; });
     use('up'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = blooms.length - 1; i > 0; i--) { const a = blooms[i], b = blooms[i - 1]; gl.bindFramebuffer(gl.FRAMEBUFFER, b.b); gl.viewport(0, 0, b.w, b.h); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform2f(PG.up.u.uP, 1 / a.w, 1 / a.h); gl.uniform1f(PG.up.u.uK, 0.85); tri(); } gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, T.w, T.h); const u = PG.print.u; use('print'); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, (blooms[0] || T.sc).t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.sc.t);
-    const pc = V.project(p.x, 1.2, p.z) || [V.w / 2, V.h / 2]; gl.uniform4f(u.uX, fx.x, fx.flash, fx.vign + fx.charge * 0.22 + S.fk * 0.25, fx.chroma); gl.uniform4f(u.uY, pc[0] / V.w, 1 - pc[1] / V.h, fx.radial, 0); gl.uniform4f(u.uZ, V.w / V.h, Math.min(1, fx.desat + S.fk * 0.35), Math.max(fx.hurt * 0.75, o.low || 0), blooms.length && !cut ? 0.20 : 0); gl.uniform4f(u.uC, fx.fadeC[0], fx.fadeC[1], fx.fadeC[2], fx.fade > 0.01 ? Math.min(1, fx.fade * 1.15) : 0); tri();
+    const pc = V.project(p.x, 1.2, p.z) || [V.w / 2, V.h / 2]; gl.uniform4f(u.uX, fx.x, fx.flash, fx.vign + fx.charge * 0.22 + S.fk * 0.25, fx.chroma); gl.uniform4f(u.uY, pc[0] / V.w, 1 - pc[1] / V.h, fx.radial, look.mode === 'play' && !S.tut && S.phase !== 'rise' ? clamp((S.realm - 3) / 4, S.phase === 'trib' ? 1 : 0, 1) : 0); gl.uniform4f(u.uZ, V.w / V.h, Math.min(1, fx.desat + S.fk * 0.35), Math.max(fx.hurt * 0.75, o.low || 0), blooms.length && !cut ? 0.20 : 0); gl.uniform4f(u.uC, fx.fadeC[0], fx.fadeC[1], fx.fadeC[2], fx.fade > 0.01 ? Math.min(1, fx.fade * 1.15) : 0); tri();
   };
   function use(k) { gl.useProgram(PG[k].p); }
   function us(f) { N.HEROES.forEach((h) => { if (HM[h].n) f(HM[h]); }); }
@@ -499,7 +499,8 @@
     S.foes.forEach((f) => {
       if (f.dead) return; f.mk = (f.mk || 0) + ((f.mark ? 1 : 0) - (f.mk || 0)) * damp(16, fdt); const y = f.k === 4 ? 2.75 + Math.sin(time * 1.4 + f.ph) * 0.3 : 0.22 + Math.sin(time * 3.1 + f.ph) * 0.11, sc = f.k === 2 ? 1.05 : f.k === 4 ? 1.12 : f.k === 5 ? 1.18 : 1.16;
       const lunge = f.k === 1 && f.st === 2, back = f.k === 1 && f.st === 1, held = f.loop ? 1 : 0, jx = held ? Math.sin(time * 61 + f.ph * 7) * 0.05 : 0;
-      const Q = f.m || (f.m = SETS[N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, f.fl * 0.85, gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
+      const Q = f.m || (f.m = SETS[N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, Math.max(f.fl * 0.85, f.hp < f.hp0 && !f.sigs ? 0.14 : 0), gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
+      if (f.hp0 > 1 && !f.sigs) { const last = f.hp <= 1; if (last || f.hp < f.hp0 || !f.chief || f.loose || f.chief.dead) dq(f.x, f.z, f.r * 1.3 + 0.4, 15, last ? [1.3, 0.34, 0.08] : [0.36, 0.50, 0.66], 0, f.hp, 0.25, f.hp0); if (f.hp < f.hp0 && R() < fdt * 5) puff(f.x + rr(-0.4, 0.4), rr(0.8, 2), f.z + rr(-0.4, 0.4), rr(0.05, 0.09), 0, rr(1, 3), 0, 1, [1, 0.45, 0.12], 0.4, { k: 3 }); } // a thick skin: a ring at its feet with a piece for every hit it still takes, and red once there's only one left
       if (R() < fdt * 4) stamp(f.x, f.z, f.r * 1.7, 0.12, 0, 0);
       if (f.mk > 0.5 && R() < fdt * (2 + fx.charge * 9)) puff(f.x + rr(-0.4, 0.4), rr(0.5, 2), f.z + rr(-0.4, 0.4), rr(0.03, 0.05), rr(-3, 3), rr(1, 5), rr(-3, 3), 1, pal.glow, rr(0.1, 0.24), { k: 4 });
       if (f.keen && !f.loop) { const o = back || lunge ? 0.18 + 0.5 * Math.abs(Math.sin(time * 22)) : 0.42, h = f.yaw, b = back || lunge ? 2.6 : 1.2; [-1, 1].forEach((s) => { const a = h + s * o; P[0] = f.x - Math.sin(a) * 0.5; P[1] = 1.5; P[2] = f.z - Math.cos(a) * 0.5; P[3] = f.x + Math.sin(a) * 1.75; P[4] = 1.5; P[5] = f.z + Math.cos(a) * 1.75; ribbon(topS, 2, (i) => 0.11 * (1 - i * 0.6), () => set(1.0 * b, 0.16 * b, 0.22 * b, 0.3), 0, true); }); } // shears
@@ -525,6 +526,7 @@
     const mv = Math.hypot(p.vx, p.vz) * (dash ? 2.4 : 1); if (!o.still && S.hold <= 0) { const n = dash ? 3 : 1; for (let i = 0; i < n; i++) stamp(p.x - p.hx * i * 0.5, p.z - p.hz * i * 0.5, 1.75, (0.55 * mv * fdt) / n + 0.6 * fdt, 0, 1.5 * fdt); }
     if (sp > 0.5 && R() < fdt * 34) { const s = R() < 0.5 ? 1 : -1; puff(p.x - p.hx * 1.4, 0.25, p.z - p.hz * 1.4, rr(0.3, 0.6), -p.hz * s * rr(1, 4) + p.vx * 0.15, rr(0.4, 2), p.hx * s * rr(1, 4) + p.vz * 0.15, 2, [0.72, 0.76, 0.78], rr(0.35, 0.7), { grow: 1.6, a: 0.42, drag: 2 }); }
     if (p.live > 0 && !o.still && R() < dt * 50) { const a = R() * TAU; bolt([p.x, 1.6, p.z], [p.x + Math.cos(a) * 2.2, rr(0.2, 2.6), p.z + Math.sin(a) * 2.2], 0.09, 0.1, GOLD, { k: 3, amp: 0.5, n: 6 }); }
+    if (!o.still && look.mode === 'play' && !S.tut && S.phase !== 'rise') { const k = clamp((S.realm - 3) / 4, S.phase === 'trib' ? 1 : 0, 1) * (1 - V.mist); if (k > 0) { arc(p.x, 0.4, p.z, 1.8, 0, TAU, 0.26, [0.01, 0.012, 0.03], k, glowS, 0.62 * k); arc(p.x, 0.4, p.z, 1.8, 0, TAU, 0.085, [1.5, 1.45, 1.2], k, glowS, 0.8 * k); } } // where you are, however loud it gets
     // scarf and hair, thrown about by the turn
     const c = Math.cos(yaw), s = Math.sin(yaw), at = ([x, h, z]) => { const rx = x * Math.cos(V.roll) - h * Math.sin(V.roll), ry = x * Math.sin(V.roll) + h * Math.cos(V.roll); return [p.x + (rx * c + z * s) * 1.16, y + ry * 1.16, p.z + (-rx * s + z * c - ry * look.lean) * 1.16]; };
     if (dt > 0) { const wx = -p.vx * 3.2 + Math.sin(time * 5) * 14, wz = -p.vz * 3.2 + Math.cos(time * 4.3) * 14; [[at(wear.at[0]), 9], [at(wear.at[1]), 3]].forEach(([a, lift], i) => { const n = Math.max(1, Math.round(Math.min(dt, 0.034) / 0.008)); for (let j = 0; j < n; j++) pull(cloth[i], a[0], a[1], a[2], wx + p.hz * Math.sin(time * 13 + i * 2.4) * 30, lift + Math.sin(time * 9 + i * 2) * 22, wz - p.hx * Math.sin(time * 13 + i * 2.4) * 30, dt / n); }); }
@@ -540,7 +542,7 @@
   /** The pearl: a dull bead while it fills, a small sun when it's ready. */
   function bead(S, dt, off, more) {
     const p = S.p, q = S.pearl; if (!more) { V.bead = mix(V.bead || 0, q.on ? 1 : q.c ? 0.34 : 0.10, damp(9, dt)); V.orbit = (V.orbit || 0) + dt * (1.6 + V.bead * 1.8); } const k = V.bead, a = V.orbit + (off || 0), x = p.x + Math.cos(a) * 1.75, z = p.z + Math.sin(a) * 1.75, y = 1.45 + Math.sin(a * 0.7) * 0.25;
-    puff(x, y, z, 0.18 + k * 0.16, 0, 0, 0, 7, [1, 0.92, 0.7], 0.034, { k: 1.4 + k * 6 }); puff(x, y, z, 0.4 + k * 0.85, 0, 0, 0, 7, GOLD, 0.034, { k: 0.3 + k * 1.5 }); if (k < 0.2) return;
+    puff(x, y, z, 0.18 + k * 0.16, 0, 0, 0, 7, [1, 0.92, 0.7], 0.034, { k: 1.4 + k * 6 }); puff(x, y, z, 0.4 + k * (N.has(S, 'three') ? 0.35 : 0.7), 0, 0, 0, 7, GOLD, 0.034, { k: 0.3 + k * (N.has(S, 'three') ? 0.6 : 1.2) }); if (k < 0.2) return;
     const n = 9; for (let i = 0; i <= n; i++) { const b = a - (1 - i / n) * (0.5 + k); P[i * 3] = p.x + Math.cos(b) * 1.75; P[i * 3 + 1] = y; P[i * 3 + 2] = p.z + Math.sin(b) * 1.75; } ribbon(glowS, n + 1, (i, u) => 0.11 * u * k, (i, u) => set(GOLD[0] * 2.4 * u * k, GOLD[1] * 2.4 * u * k, GOLD[2] * 2.4 * u * k, 0), 0);
   }
   /** Your ground: a ring, a ring inside it, eight bars like the marks round a compass, and thunder walking about. All of it thin and low, so nothing on it is ever hard to see. */

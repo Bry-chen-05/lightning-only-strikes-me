@@ -26,6 +26,7 @@
 雷会先锁住你正要去的地方。换个方向飞出去，让雷劈在鬼身上。
 
 - **四界二十一境，一路飞升：** 凡界、灵界、仙界、神界，每境打几十只鬼就能晋级，进度条上写着还差多少。
+- **越往上，敌人越少、越耐打：** 灵界起，光躲开的雷只能打伤它们，画出形状的雷才能一下打碎。它们出手也越来越勤。
 - **渡劫只有你和天雷：** 场上没有鬼怪。看清天在画什么，你也画一个，把雷打回去。渡完劫按难度回血。
 - **天材地宝：** 从灵界开始，每境还要在云海里找到灵芝、蟠桃、雪莲之类的宝物才能渡劫。
 - **功法书：** 随机掉在地图上，黄、玄、地、天、元五阶，各分上中下品，越往后越高。练不练由你。
@@ -57,6 +58,7 @@ Lightning only ever strikes you. Wherever you fly you leave a trail, and when th
 The bolt picks the spot you're heading for. Turn away in time and let the ghosts take it.
 
 - **Four worlds, twenty-one realms.** A few dozen ghosts each, and the bar tells you how many are left.
+- **Fewer enemies higher up, but tougher ones.** From the second world on a bare line only wounds them. A real shape shatters them. They also attack more and more often.
 - **Tribulations are just you and the lightning.** No ghosts. See what heaven is drawing, draw one too, and send the bolt back. Survive and you win back some life, more on the easier levels.
 - **Treasures.** From the second world on, each realm also asks you to find something growing out in the clouds.
 - **Manuals** turn up at random in five ranks of three grades, better the higher you climb. Study them or leave them.

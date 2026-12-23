@@ -41,11 +41,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #who { position: absolute; left: max(20px, env(safe-area-inset-left)); top: max(18px, env(safe-area-inset-top)); font-size: clamp(14px, 2.1vh, 19px); opacity: .9; }
 #flow { position: absolute; right: max(20px, env(safe-area-inset-right)); top: 66px; font-size: clamp(15px, 2.2vh, 20px); opacity: 0; transition: opacity .25s; } #flow.on { opacity: .95; } #flow b { display: inline-block; font-size: 1.9em; color: var(--gold); margin: 0 3px; font-weight: 600; } #flow.bump b { animation: bump .22s; } @keyframes bump { 40% { transform: scale(1.5); } }
 #pauseB { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); width: 44px; height: 44px; pointer-events: auto; opacity: .75; } #pauseB span { display: inline-block; width: 5px; height: 18px; background: var(--paper); margin: 0 3px; border-radius: 1px; box-shadow: 0 1px 5px rgba(0, 0, 0, .6); } #pauseB:hover { opacity: 1; }
-#say { left: 0; right: 0; bottom: max(14vh, 96px); padding: 0 20px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; text-shadow: 0 1px 3px rgba(6, 9, 15, .9), 0 0 18px rgba(6, 9, 15, .85); } #say.on { opacity: 1; transform: none; } #say p { font-size: clamp(22px, 4.1vh, 40px); line-height: 1.25; text-wrap: balance; } #say small { display: block; margin-top: 7px; font-size: clamp(14px, 2.2vh, 20px); opacity: .88; text-wrap: balance; } #say.up { bottom: auto; top: 24vh; } #say.hot p { color: var(--gold); animation: beat .35s infinite alternate; }
+#say { left: 0; right: 0; bottom: max(14vh, 96px); padding: 0 20px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; text-shadow: 0 1px 3px rgba(6, 9, 15, .9), 0 0 18px rgba(6, 9, 15, .85); } #say.on { opacity: 1; transform: none; } #say p { font-size: clamp(22px, 4.1vh, 40px); line-height: 1.25; text-wrap: balance; } #say small { display: block; margin-top: 7px; font-size: clamp(14px, 2.2vh, 20px); opacity: .88; text-wrap: balance; } #say.up { bottom: auto; top: max(17.5vh, 130px); } #say.up p { font-size: clamp(19px, 3.3vh, 32px); } #say.up small { margin-top: 4px; font-size: clamp(13px, 1.9vh, 17px); } #say.hot p { color: var(--gold); animation: beat .35s infinite alternate; }
 #pops span { position: fixed; left: 0; top: 0; white-space: nowrap; font-weight: 600; text-shadow: 0 2px 0 rgba(10, 12, 18, .85), 0 0 14px rgba(8, 10, 16, .7); will-change: transform, opacity; } #pops em { font-style: normal; display: block; text-align: center; line-height: 1.1; transform: translate(-50%, -50%); animation: pop .95s forwards cubic-bezier(.2, 1.2, .4, 1); }
 #pops .n em { color: #fff; } #pops .g em { color: var(--gold); } #pops .r em { color: #ff6650; } #pops .big em { animation-duration: 1.35s; }
 @keyframes pop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(2.3); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(.94); } 22% { transform: translate(-50%, -50%) scale(1); } 68% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -120%) scale(1); } }
-#say.up::before { content: ''; position: absolute; z-index: -1; left: 50%; top: -34px; bottom: -30px; width: min(860px, 96vw); transform: translateX(-50%); background: radial-gradient(closest-side, rgba(6, 9, 15, .60), rgba(6, 9, 15, .34) 60%, transparent); } body.up #say.up::before { display: none; }
+#say.up::before { content: ''; position: absolute; z-index: -1; left: 50%; top: -18px; bottom: -20px; width: min(760px, 96vw); transform: translateX(-50%); background: radial-gradient(closest-side, rgba(6, 9, 15, .60), rgba(6, 9, 15, .34) 60%, transparent); } body.up #say.up::before { display: none; }
 #say small { max-width: 36em; margin-left: auto; margin-right: auto; text-wrap: balance; text-shadow: 0 1px 2px rgba(6, 9, 15, 1), 0 0 8px rgba(6, 9, 15, .95), 0 0 22px rgba(6, 9, 15, .9); } body.up #say { top: 7vh !important; bottom: auto !important; color: #2b1a0c; text-shadow: 0 0 14px rgba(255, 246, 222, .95), 0 0 34px rgba(255, 246, 222, .9); } body.up #say p { font-size: clamp(38px, 9vh, 84px); letter-spacing: .06em; } body.up #say small { font-size: clamp(16px, 2.6vh, 24px); opacity: 1; text-shadow: inherit; } body.up #jk, body.up #arts, body.up #life, body.up #who, body.up #tags, body.up #flow, body.up #pauseB { opacity: 0 !important; transition: opacity .6s; } body.panel #jk, body.panel #arts, body.panel #say, body.panel #tags, body.panel #flow.on { opacity: 0; }
 /* the four shapes */
 .ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.12em; } .ic.ring { color: #ffcf7a; } .ic.fork { color: #c7a1ff; } .ic.lance { color: #8fe6ff; } .ic.eight { color: #ff8c6b; }
@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .jk.now { transform: scale(1.16); background: rgba(236, 230, 216, .92); color: var(--ink); box-shadow: 0 0 0 4px var(--gold), 0 0 30px rgba(255, 207, 122, .8); } .jk.hot { color: var(--gold); box-shadow: inset 0 0 0 3px var(--gold), 0 0 24px rgba(255, 207, 122, .65); animation: hot .42s infinite alternate; } .jk.live { color: var(--ink); background: var(--gold); box-shadow: 0 0 30px rgba(255, 207, 122, .9); } @keyframes hot { to { transform: scale(1.1); } } .jk.down { transform: scale(.92); } .jk.no { animation: shy .2s; } @keyframes shy { 30% { transform: translateX(-5px); } 70% { transform: translateX(5px); } }
 body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(safe-area-inset-right)); bottom: max(26px, env(safe-area-inset-bottom)); flex-direction: row-reverse; align-items: flex-end; gap: 14px; } body.touch #bJ { width: 98px; height: 98px; } body.touch #bJ .ic { left: 25px; top: 22px; width: 48px; height: 48px; } body.touch .jk > em { top: auto; bottom: 9px; font-size: 14px; } body.touch .jk > u { bottom: auto; top: 9px; } body.touch #bK .ic { top: 12px; }
 
-#panel { position: fixed; inset: 0; z-index: 5; display: none; overflow: auto; touch-action: pan-y; } #panel.on { display: flex; } #panel.dim { background: rgba(9, 12, 18, .46); } #panel:has(.rest) { background: rgba(9, 12, 18, .80); } body.panel:has(.rest) #life, body.panel:has(.rest) #who, body.panel:has(.rest) #pauseB { opacity: 0; } .rest .go { margin: 2.2vh 0 .6vh; } .rest .set { margin-top: 2.2vh; } .rest .book { margin-top: 2.2vh; }
+#panel { position: fixed; inset: 0; z-index: 5; display: none; overflow: auto; touch-action: pan-y; } #panel.on { display: flex; } #panel.dim { background: rgba(9, 12, 18, .46); } #panel:has(.rest) { background: rgba(9, 12, 18, .80); } body.panel #life .wn { opacity: 0; } body.panel:has(.rest) #life, body.panel:has(.rest) #who, body.panel:has(.rest) #pauseB { opacity: 0; } .rest .go { margin: 2.2vh 0 .6vh; } .rest .set { margin-top: 2.2vh; } .rest .book { margin-top: 2.2vh; }
 #panel h2 { font-weight: 600; font-size: clamp(30px, 6vh, 58px); line-height: 1.12; text-shadow: 0 2px 16px rgba(6, 9, 15, .7); } #panel .sub { font-size: clamp(15px, 2.3vh, 21px); opacity: .9; margin-top: 6px; text-shadow: 0 1px 8px rgba(6, 9, 15, .8); }
 .mid { margin: auto; padding: 24px 18px; text-align: center; max-width: 1000px; }
 .btn { display: inline-block; min-height: 48px; padding: 10px 34px; font-size: clamp(18px, 2.7vh, 25px); background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: 0 4px 22px rgba(5, 8, 14, .4); transition: transform .12s, background .12s; } .btn:hover, .btn.sel { background: #fff; transform: translateY(-2px); outline: none; } .btn.red { background: var(--red); color: #fff4e6; } .btn.red:hover, .btn.red.sel { background: #cf3124; }
@@ -109,7 +109,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   .title.who { padding: 7vh 5vw 24px; background: linear-gradient(rgba(9, 13, 20, .72), rgba(9, 13, 20, .1) 30%, rgba(9, 13, 20, .1) 42%, rgba(9, 13, 20, .84) 62%); } #panel .title.who h2 { font-size: 30px; margin-top: 0; } .five { gap: 8px; margin: 14px 0 0; } .face { flex: 1; width: auto; height: 78px; } .face b { font-size: 36px; } .face small { font-size: 13px; } .bio { margin-top: auto; width: 100%; } .bio h3 small { display: none; } .lvls { margin-top: 12px; } .lvls small { margin-left: 0; width: 100%; } .bio > div { margin-top: 12px; min-height: 60px; gap: 12px; } .bio .ic { width: 44px; height: 44px; } .act { margin-top: 16px; } .title.who .ctl { display: none; }
   #say { bottom: 218px; } body.touch #jk { right: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px); } body:not(.touch) #jk { right: 16px; bottom: 86px; gap: 14px; }
   .title .four { gap: 13px; font-size: 15px; } .title .four .ic { font-size: 1.4em; } .title .credit { right: 7vw; }
-  #life { width: 50vw; } #way { width: 92vw; margin-left: calc(25vw - 46vw); } #who { font-size: 13px; top: max(20px, env(safe-area-inset-top)); left: 14px; max-width: 25vw; line-height: 1.3; } #books { position: fixed; left: 14px; top: calc(max(14px, env(safe-area-inset-top)) + 122px); width: 32px; max-width: 32px; } #flow { top: calc(max(14px, env(safe-area-inset-top)) + 122px); right: 14px; } .tome { gap: 16px; } .cov { width: 108px; height: 152px; } .cov b { font-size: 66px; } .cov i { font-size: 14px; }
+  #life { width: 50vw; } #way { width: 92vw; margin-left: calc(25vw - 46vw); } :lang(en) #way .wl { gap: 8px; } :lang(en) #life #way i, :lang(en) #life #way em { font-size: 12.5px; letter-spacing: -.01em; } #who { font-size: 13px; top: max(20px, env(safe-area-inset-top)); left: 14px; max-width: 25vw; line-height: 1.3; } #books { position: fixed; left: 14px; top: calc(max(14px, env(safe-area-inset-top)) + 122px); width: 32px; max-width: 32px; } #flow { top: calc(max(14px, env(safe-area-inset-top)) + 122px); right: 14px; } .tome { gap: 16px; } .cov { width: 108px; height: 152px; } .cov b { font-size: 66px; } .cov i { font-size: 14px; }
   .title > :first-child { margin-top: 0; } .title { padding-top: 11vh; background: linear-gradient(rgba(9, 13, 20, .66), rgba(9, 13, 20, .15) 62%, transparent); } .title h1 { font-size: 16vw; } :root[lang="en"] .title h1 { font-size: 11.4vw; line-height: 1.08; max-width: none; text-wrap: balance; } .title .tag, .title .credit { text-wrap: balance; }
   .over { width: 100%; min-height: 0; align-self: auto; margin: auto 0 0; padding: 26px 20px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(236, 230, 216, 0), rgba(236, 230, 216, .95) 9%); } .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 8px 0 12px; font-size: 15px; } .stats b { font-size: 1.12em; white-space: nowrap; } .stats div { padding: 2px 0; } .over h2 { font-size: 23px !important; } .over h3 { font-size: 17px; margin-bottom: 0; } .take { padding: 7px 10px; margin-top: 7px; } .take .g { font-size: 38px; width: 42px; } .take b { font-size: 17px; } .take small { font-size: 14px; }
 }
@@ -119,6 +119,9 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 
 /* the way in, with six people, five storms and four worlds to choose from: everything has to fit, and nothing may sit on whoever you're looking at */
 @media (min-aspect-ratio: 1/1) and (min-height: 461px) { .title.who .lvls { width: min(560px, 48vw); } .title.who .lvls small { width: 100%; margin: 2px 0 0; line-height: 1.3; } :root[lang="en"] .title.who .lvl.txt { padding-left: 8px; padding-right: 8px; } }
+/* a short window, such as a game page's 960 x 540 frame: everything has to be there without scrolling */
+@media (min-aspect-ratio: 1/1) and (min-height: 461px) and (max-height: 660px) { .title.who { padding-top: 16px; padding-bottom: 12px; } #panel .title.who h2 { font-size: 27px; } .title.who .five { margin-top: 8px; } .title.who .face { height: 74px; } .title.who .face b { font-size: 34px; } .title.who .bio { margin-top: 6px; } .title.who .bio > div { margin-top: 6px; min-height: 54px; } .title.who .bio .ic { width: 42px; height: 42px; } .title.who .lvls { margin-top: 6px; width: min(560px, 60vw); } .title.who .lvl.txt { min-height: 32px; padding-top: 3px; padding-bottom: 3px; } .title.who .act { position: absolute; right: 4vw; bottom: 18px; margin: 0; } .title.who .ctl { margin: 8px 0 auto; line-height: 1.5; } .title.who .lvls small { max-width: 47vw; } }
+@media (min-aspect-ratio: 1/1) and (min-height: 461px) and (max-height: 520px) { .title.who { padding-top: 10px; } .title.who .ctl, .title.who .bio h3 small { display: none; } .title.who .face { height: 62px; } .title.who .face b { font-size: 28px; } .title.who .bio > div { margin-top: 3px; min-height: 46px; } .title.who .lvls { margin-top: 3px; } }
 @media (max-aspect-ratio: 1/1) { .title.who .lvls { gap: 2px; margin-top: 9px; } .title.who .lvls > span { margin-right: 4px; } .title.who .lvl.txt { padding: 4px 7px; min-height: 40px; } .title.who .lvls small { line-height: 1.3; } }
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) { .title.who { padding-top: 3.5vh; } .bio > div { margin-top: 7px; min-height: 50px; } .bio h3 { font-size: 24px; } .act { margin-top: 9px; } }
 @media (max-height: 460px) { .title.who .lvls { margin-top: 4px; min-height: 36px; } .title.who .lvl.txt { padding: 4px 9px; } .title.who .lvls small { position: absolute; right: 4vw; bottom: 74px; width: 36vw; max-width: none; margin: 0; text-align: right; text-shadow: 0 0 3px #06090f, 0 1px 8px #06090f, 0 0 18px #06090f; } .title.who .act { position: absolute; right: 4vw; bottom: 14px; margin: 0; flex-direction: row-reverse; } }
@@ -208,22 +211,25 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     round: 0.56,                                  // 1 is a perfect circle
     loop2: 9, gap2: 8,                            // the second half of an eight may be sketchier
     gap: 7.2,                                     // a gap up to one dash long, lightning closes by itself
-    bend: 1.02, forkR: 8, forkN: 2,               // a corner is this sharp (radians); from each one it jumps this far, to this many
-    run: 11, lance: 27, lanceW: 1.7,              // this long a straight run, and the bolt shoots this far past you
-    blast: 8,                                     // where an eight crosses itself
-    dmg: { line: 1, bolt: 1, fork: 2, ring: 3, lance: 3, eight: 5 },
+    bend: 1.02, forkR: 8.5, forkN: 3,               // a corner is this sharp (radians); from each one it jumps this far, to this many
+    run: 11, lance: 28, lanceW: 2.1,              // this long a straight run, and the bolt shoots this far past you
+    blast: 9.5,                                   // where an eight crosses itself
+    dmg: { line: 1, bolt: 1, fork: 3, ring: 3, lance: 3, eight: 5 },   // a bare line only takes one off; any of the four shapes goes straight through a thick skin
     mult: [1, 1, 1.5, 2.2, 3],                    // years, by how many different shapes one stroke lands
-    start: 84, cap: CAP, mul: CAP.map((v) => v / 100), hit: along([0, 1], [4, 1.4], [9, 1.8], [20, 2.5]), pay: along([0, 1.25], [4, 0.46], [9, 0.26], [20, 0.135]), soft: along([0, 1], [4, 0.6], [20, 0.42]), chief: 5,   // hit, pay and soft are shares of a life, so they mean the same whatever a life is worth
+    start: 84, cap: CAP, mul: CAP.map((v) => v / 100), hit: along([0, 1], [4, 1.4], [9, 1.5], [20, 1.75]), pay: along([0, 1.25], [4, 0.52], [9, 0.5], [20, 0.44]), soft: along([0, 1], [4, 0.6], [20, 0.42]), chief: 5,   // hit, pay and soft are shares of a life, so they mean the same whatever a life is worth
     burn: along([0, 0.8], [4, 1], [20, 1.6]), touch: 3.1, struck: 13, column: 5, kill: 0.42, kill2: 0.009, live: 0.9,
     slowmo: 0.36,
     heat: [0, 0.35, 0.65, 0.9, 1.15, 1.1, 1.35, 1.6, 1.8, 1.75, 1.9, 2.05, 2.2, 2.35, 2.5, 2.65, 2.8, 2.7, 2.85, 3, 3.15],   // how hard each realm leans on you. Everything that grows with the realm grows with this; a new world starts a little easier than the last one ended
     cd: along([0, 1], [4, 0.86], [10, 0.72], [20, 0.56]),   // the less warning there is, the sooner J and K come back
-    bar: along([0, 45], [2, 74], [5, 98], [12, 116], [20, 128]), head: 0.35, each: 1.3,   // how much a realm takes: a few dozen ghosts, all the way up. `each`: what a ghost is worth, on average
+    bar: along([0, 45], [2, 74], [5, 100], [12, 138], [20, 162]), head: 0.35, each: 1.3,   // how much a realm takes: a few dozen ghosts, all the way up. `each`: what a ghost is worth, on average
+    mass: along([0, 1], [4, 0.9], [5, 0.72], [9, 0.55], [20, 0.36]),   // the higher you go the fewer of them there are,
+    tough: along([0, 0], [4, 0], [5, 0.5], [8, 1], [9, 0.9], [16, 1.6], [17, 1.5], [20, 2]),   // the more it takes to bring one down (hits on top of the first),
+    fury: along([0, 1], [4, 1.1], [20, 1.8]),   // and the more often they come at you
     signs: along([0, 0], [4, 0.6], [10, 1.1], [20, 1.7]),    // extra signs on a captain, on average
     fold: { dodge: 1, close: 2, answer: 3, burn: 0.4 },      // folds of thunder broken by getting out of the way, by only just getting out, and by drawing heaven's own shape back at it; how fast years go meanwhile
-    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [22, 32], first: 12, stay: 24 },
+    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [40, 56], first: 20, stay: 24 },
     rift: { r: 9, t: 1.05, dmg: 3 }, titan: { every: 3, r: 8.5, dmg: 3 },
-    pearl: { need: 2, r: 8.5, dmg: 3, col: 4.2 },                           // dodges to fill it; how wide it goes off; the bolt that follows a beat later
+    pearl: { need: 4, r: 7, dmg: 2, col: 4.2 },                           // dodges to fill it; how wide it goes off; the bolt that follows a beat later
     soul: { trail: 0.42, reach: 15, dmg: 2, w: 1.7, over: 3.5 },            // its line, next to yours; how far it lunges after a close dodge, how hard, how wide, how far past
     field: { r: 8, t: 4, max: 2, slow: 0.55, tick: 0.45, run: 1.12 },       // your ground: how big, how long, how many; what it does to them, and to you
     snip: 4,                                      // seconds before anything can cut your line again
@@ -232,18 +238,18 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 
   /* How much warning you get, realm by realm: it shrinks to next to nothing by the last one. `lock`: beats between the bolt picking its spot and landing on it. `warn`: seconds the circle flashes red. `touch`: how much ghosts hurt. */
   const LEVEL = (N.LEVEL = [
-    { id: 'easy', lock: along([0, 1], [4, 0.94], [20, 0.80]), warn: along([0, 0.5], [4, 0.4], [20, 0.1]), show: true, touch: 0.8, heal: 0.5, twin: 6, fast: 1, more: 0 },
-    { id: 'mid', lock: along([0, 0.9], [4, 0.86], [20, 0.71]), warn: along([0, 0.2], [20, 0.04]), show: true, touch: 0.9, heal: 0.4, twin: 6, fast: 1, more: 0 },
-    { id: 'hard', lock: along([0, 0.7], [20, 0.56]), warn: along([0, 0], [20, 0]), show: false, touch: 1.1, heal: 0.3, twin: 5, fast: 1.03, more: 0.1 },   // nothing on the ground at all: you go by the beat
-    { id: 'defy', lock: along([0, 0.62], [20, 0.51]), warn: along([0, 0], [20, 0]), show: false, touch: 1.25, heal: 0.2, twin: 3, fast: 1.08, more: 0.35 },   // and every third bar the bolt comes twice
-    { id: 'doom', lock: along([0, 0.55], [20, 0.46]), warn: along([0, 0], [20, 0]), show: false, touch: 1.45, heal: 0.1, twin: 2, fast: 1.14, more: 0.7, stern: true }   // every other bar, shears from the first realm on, and nobody lends you a year
+    { id: 'easy', lock: along([0, 1], [4, 0.94], [20, 0.80]), warn: along([0, 0.5], [4, 0.4], [20, 0.1]), show: true, touch: 0.8, heal: 0.5, twin: 6, fast: 1, more: 0, tough: 0, fury: 1 },
+    { id: 'mid', lock: along([0, 0.9], [4, 0.86], [20, 0.71]), warn: along([0, 0.2], [20, 0.04]), show: true, touch: 0.9, heal: 0.4, twin: 6, fast: 1, more: 0, tough: 0.1, fury: 1.1 },
+    { id: 'hard', lock: along([0, 0.7], [20, 0.56]), warn: along([0, 0], [20, 0]), show: false, touch: 1.1, heal: 0.3, twin: 5, fast: 1.03, more: 0.1, tough: 0.3, fury: 1.2 },   // nothing on the ground at all: you go by the beat
+    { id: 'defy', lock: along([0, 0.62], [20, 0.51]), warn: along([0, 0], [20, 0]), show: false, touch: 1.25, heal: 0.2, twin: 3, fast: 1.06, more: 0.35, tough: 0.6, fury: 1.4 },   // and every third bar the bolt comes twice
+    { id: 'doom', lock: along([0, 0.55], [20, 0.46]), warn: along([0, 0], [20, 0]), show: false, touch: 1.45, heal: 0.1, twin: 2, fast: 1.1, more: 0.7, tough: 0.75, fury: 1.55, stern: true }   // every other bar, shears from the first realm on, and nobody lends you a year
   ]);
-  N.level = function (S, i) { S.level = LEVEL[i] ? i : 0; const L = LEVEL[S.tut ? 0 : S.level]; S.D = Object.assign({}, L, { lock: L.lock[S.realm], warn: L.warn[S.realm] }); }; // the first lessons are always the easy way
+  N.level = function (S, i) { S.level = LEVEL[i] ? i : 0; const L = LEVEL[S.tut ? 0 : S.level]; S.D = Object.assign({}, L, { lock: L.lock[S.realm], warn: L.warn[S.realm], tough: S.tut ? 0 : CFG.tough[S.realm] + L.tough, fury: CFG.fury[S.realm] * L.fury }); }; // the first lessons are always the easy way
 
   /* Who you can be born as: how fast, how many years more or less to start with, how soon J and K come back, and the numbers behind them. */
   const HERO = (N.HERO = {
     sword: { speed: 15, years: 8, jcd: 1.4, kcd: 3.4, len: 7.2, time: 0.13, passes: 3, toll: 1.3 },   // J a dash; K a sword that rides your line home, again and again if you catch it
-    shade: { speed: 15.3, years: 3, jcd: 1.75, kcd: 2.3, len: 6.6, lure: 2, toll: 1 },               // J steps out of your shadow; K steps back into it, and the line snaps shut behind you
+    shade: { speed: 15.3, years: 6, jcd: 1.6, kcd: 2.3, len: 6.6, lure: 2, toll: 1.8 },               // J steps out of your shadow; K steps back into it, and the line snaps shut behind you
     bell: { speed: 14.5, years: 6, jcd: 1.3, kcd: 9.5, parry: 0.36, gong: 4.4, dome: 2.8, toll: 3.2 },   // J takes the bolt on a bell; K is a bigger bell
     bloom: { speed: 15, years: 0, jcd: 1.8, kcd: 6.2, mist: 0.55, sip: 1 },               // J comes apart in petals; K drinks whoever is on the line, and the line stays drawn for the bolt
     storm: { speed: 15.3, years: 4, jcd: 1.5, kcd: 0, len: 5.4, time: 0.11, cost: 0.9, bolt: 3.8, call: 1.7 },   // J twice in a row; K pays for one more bolt, right now, and that one gives back half as much again
@@ -288,14 +294,14 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   function recalc(S) {
     const u = (k) => S.up[k] || 0, h = HERO[S.hero], bk = (k) => (S.arts[k] === undefined ? -1 : S.arts[k] / 14), by = (k, a, b) => (S.arts[k] === undefined ? 0 : a + (b - a) * bk(k)), cd = CFG.cd[S.realm] * (1 - by('step', 0.08, 0.3));   // by: what a manual does at its lowest rank and at its highest
     S.stat = {
-      jcd: h.jcd * cd, kcd: (h.kcd * Math.pow(0.7, u('quick')) * Math.pow(0.85, u('nectar')) - 0.8 * u('relay')) * cd, dashes: (S.hero === 'storm' ? 2 : 1) + u('third'), cut: u('cut'), passes: (h.passes || 0) + u('relay'), lure: (h.lure || 0) + u('decoy'), decoy: u('decoy'),
-      gongR: (h.gong || 0) + 1.6 * u('gong'), gongD: 1 + u('gong'), dome: (h.dome || 0) + 1.1 * u('shell'), mist: (h.mist || 0) + 0.22 * u('drift'), drift: u('drift'), sip: (h.sip || 0) * (1 + 0.25 * u('nectar')), cost: (h.cost || 0) * Math.pow(0.6, u('cheap')) * cd,
-      speed: h.speed * (1 + 0.12 * u('wind') + by('step', 0.04, 0.14)), trail: CFG.trail, net: u('net'), after: u('after'), crush: u('crush'),
-      fork: CFG.forkN + 2 * u('branch'), coil: u('coil'), seed: u('seed'), lance: CFG.lance * (1 + 0.5 * u('pierce')), lanceW: CFG.lanceW + 0.5 * u('pierce'), beams: 1 + 2 * u('tri'), back: u('back'),
-      blast: CFG.blast + 2.5 * u('tide'), tide: u('tide'), bloom: u('bloom'), combo: u('combo'),
-      live: CFG.live + 0.8 * u('live'), eat: 1 + 0.25 * u('eat') + by('devour', 0.15, 0.7), ward: u('ward'), bolt: (h.bolt || 3) + 0.9 * u('cheap'),
-      pearlR: CFG.pearl.r + 1.8 * u('pearl'), pearlD: CFG.pearl.dmg + u('pearl'), pearlN: 1 + u('pearl'), soulT: CFG.trail * (CFG.soul.trail + 0.22 * u('soul')), soulD: CFG.soul.dmg + u('soul'), soulB: u('soul'), fieldR: CFG.field.r + 1.6 * u('field'), fieldT: CFG.field.t + 1.2 * u('field'), fieldY: 0.25 * u('field'),
-      riftR: CFG.rift.r + 2 * u('rift'), riftD: CFG.rift.dmg + u('rift'), titanR: CFG.titan.r + 1.6 * u('titan'), titanN: has(S, 'giant') ? 1 : Math.max(1, CFG.titan.every - u('titan')),
+      jcd: h.jcd * cd, kcd: (h.kcd * Math.pow(0.7, u('quick')) * Math.pow(0.8, u('nectar')) - 0.8 * u('relay')) * cd, dashes: (S.hero === 'storm' ? 2 : 1) + u('third'), cut: u('cut'), passes: (h.passes || 0) + u('relay'), lure: (h.lure || 0) + u('decoy'), decoy: u('decoy'),
+      gongR: (h.gong || 0) + 2 * u('gong'), gongD: 1 + u('gong'), dome: (h.dome || 0) + 1.1 * u('shell'), mist: (h.mist || 0) + 0.3 * u('drift'), drift: u('drift'), sip: (h.sip || 0) * (1 + 0.25 * u('nectar')), cost: (h.cost || 0) * Math.pow(0.6, u('cheap')) * cd,
+      speed: h.speed * (1 + 0.15 * u('wind') + by('step', 0.04, 0.14)), trail: CFG.trail, net: u('net'), after: u('after'), crush: u('crush'),
+      fork: CFG.forkN + 2 * u('branch'), coil: u('coil'), seed: u('seed'), lance: CFG.lance * (1 + 0.6 * u('pierce')), lanceW: CFG.lanceW + 0.7 * u('pierce'), beams: 1 + 2 * u('tri'), back: u('back'),
+      blast: CFG.blast + 3 * u('tide'), tide: u('tide'), bloom: u('bloom'), combo: u('combo'),
+      live: CFG.live + 1.1 * u('live'), eat: 1 + 0.32 * u('eat') + by('devour', 0.15, 0.7), ward: u('ward'), bolt: (h.bolt || 3) + 1.1 * u('cheap'),
+      pearlR: CFG.pearl.r + 1.8 * u('pearl'), pearlD: CFG.pearl.dmg + u('pearl'), pearlN: 1 + u('pearl'), soulT: CFG.trail * (CFG.soul.trail + 0.3 * u('soul')), soulD: CFG.soul.dmg + u('soul'), soulB: u('soul'), fieldR: CFG.field.r + 2 * u('field'), fieldT: CFG.field.t + 1.6 * u('field'), fieldY: 0.25 * u('field'),
+      riftR: CFG.rift.r + 2.6 * u('rift'), riftD: CFG.rift.dmg + u('rift'), titanR: CFG.titan.r + 2 * u('titan'), titanN: has(S, 'giant') ? 1 : Math.max(1, CFG.titan.every - u('titan')),
       armour: 1 - by('body', 0.12, 0.5), xp: 1 + by('insight', 0.1, 0.45), age: 1 - by('long', 0.15, 0.55), swords: Math.round(by('swords', 1, 6)), swordT: 2.6 - 1.3 * Math.max(0, bk('swords')), swordD: 1 + Math.round(by('swords', 0, 2)), after5: Math.round(by('thunder', 1, 6)),
       frost: by('frost', 5, 9.5), cold: 1 - by('frost', 0.35, 0.65), quakeR: by('quake', 4, 7.5), quakeT: 5 - 2 * Math.max(0, bk('quake'))
     };
@@ -317,12 +323,12 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       p: { x: 0, z: 0, vx: 0, vz: 0, ax: 0, az: -1, hx: 0, hz: -1, turn: 0, buf: 0, dt: 0, dx: 0, dz: -1, ch: 1, cdT: 0, kbuf: 0, kT: 0, parry: 0, dome: 0, mist: 0, thread: 0, inv: 0, live: 0, stun: 0, wardT: 0, last: { b: -99, x: 0, z: 0, s: 0 } },
       shade: null, join: null, blade: null,
       trail: [], ts: 0, fresh: 0, loops: [], pen: pen(), read: null, seeds: [], known: (meta.known || []).slice(), guide: null, foes: [], orbs: [], cols: [], peaks: N.peaks(1), strike: null, uid: 1,
-      spawn: { acc: 0, wait: 1.4, brute: 42, ring: 60, chief: 5 }, rec: [], recT: 0, ghost: null, land: 1, pearl: { c: 0, on: false }, soul: null, fields: [], cutT: 0, debut: null
+      spawn: { acc: 0, wait: 1.4, brute: 42, ring: 60, chief: 5 }, rec: [], recT: 0, ghost: null, land: 1, pearl: { c: 0, on: false }, soul: null, fields: [], cutT: 0, debut: []
     };
     if (meta.ghost && meta.ghost.length > 60) S.ghost = { path: meta.ghost, ox: 0, oz: 0, t: 0, x: meta.ghost[0] / 10, z: meta.ghost[1] / 10, trail: [], ts: 0, on: true, hero: meta.ghostHero || 'sword' };
     if (meta.from) { // straight into a world you've already seen: a card for every one you'd have had on the way
       S.realm = WORLD[meta.from] || 0; S.cap = CAP[S.realm]; S.barNeed = CFG.bar[S.realm]; S.years = S.cap * CFG.start / 100; S.known = SHAPES.slice(); S.peaks = N.peaks(meta.from + 1); S.reborn = S.realm >= 7 ? meta.from : -1;
-      for (let i = 0; i < [0, 9, 16, 26][meta.from]; i++) { const o = roll(S); if (!o.length) break; const k = o[Math.floor(rnd() * o.length)]; S.up[k] = (S.up[k] || 0) + 1; S.lv++; } const L = BOOKS.slice(), m = Math.round((S.realm / LAST) * 13); for (let i = 0; i < [0, 2, 4, 6][meta.from]; i++) S.arts[L.splice(Math.floor(rnd() * L.length), 1)[0]] = Math.max(0, m - 1 - i); if (S.realm >= 5) grow(S); S.from = S.realm; // and a few manuals
+      for (let i = 0; i < [0, 5, 8, 13][meta.from]; i++) { const o = roll(S); if (!o.length) break; const k = o[Math.floor(rnd() * o.length)]; S.up[k] = (S.up[k] || 0) + 1; S.lv++; } const L = BOOKS.slice(), m = Math.round((S.realm / LAST) * 13); for (let i = 0; i < [0, 2, 4, 6][meta.from]; i++) S.arts[L.splice(Math.floor(rnd() * L.length), 1)[0]] = Math.max(0, m - 1 - i); if (S.realm >= 5) grow(S); S.from = S.realm; // and a few manuals
     }
     recalc(S); S.p.ch = S.stat.dashes; N.level(S, meta.level);
     S.strike = { from: 0, at: 6, led: false };
@@ -374,7 +380,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   }
   const CAST = {
     sword(S) { const b = S.blade; if (b) { b.again = true; gain(S); ev(S, 'catch', { pass: b.pass + 1, x: S.p.x, z: S.p.z }); if (b.home > 0) send(S, b.pass + 1); } else send(S, 1); },
-    shade(S) { const p = S.p, q = S.shade, x = p.x, z = p.z; ev(S, 'swap', { x, z, x1: q.x, z1: q.z }); p.last = { b: S.beat, x, z, s: S.ts, n: S.n }; S.shade = { x, z, yaw: yawOf(p), t: 0, lure: S.stat.lure }; land(S, q.x, q.z); p.kT = S.stat.kcd; S.slow = 0.22; },
+    shade(S) { const p = S.p, q = S.shade, x = p.x, z = p.z; ev(S, 'swap', { x, z, x1: q.x, z1: q.z }); p.last = { b: S.beat, x, z, s: S.ts, n: S.n }; S.shade = { x, z, yaw: yawOf(p), t: 0, lure: S.stat.lure }; land(S, q.x, q.z); p.kT = S.stat.kcd; S.slow = 0.22; if (S.phase === 'trib') { p.inv = Math.max(p.inv, 0.6); hush(S, x, z, 7); hush(S, q.x, q.z, 7); } else shock(S, q.x, q.z, 4.2, 1, 'swap'); }, // where you come out, whoever was standing there is knocked flat; in a tribulation both ends go quiet
     bell(S) { const p = S.p; p.dome = S.stat.dome; ev(S, 'dome', { x: p.x, z: p.z }); shock(S, p.x, p.z, 4.5, 1, 'gong'); },
     bloom(S) {
       let y = 0, n = 0; S.foes.forEach((f) => { if (f.dead || !(f.mark || f.loop)) return; const k = (f.sigs ? 5 : f.k === 2 ? 3 : 1) * (f.loop ? 1.5 : 1); y += k; n++; if (!f.sigs) f.dry = 3.2; ev(S, 'sip', { f, k }); });
@@ -431,9 +437,10 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   /** Is this a good moment for K? The game uses it to point the key out, the test hands to decide. */
   N.worth = function (S) {
     const k = N.k(S), p = S.p; if (k === 'catch') return 9; if (k !== 'go') return 0;
-    if (S.phase === 'trib' && S.hero !== 'storm' && S.hero !== 'shade') return S.hero === 'bloom' ? +(S.years + S.bank < S.cap * 0.9) : S.hero === 'sword' ? +(S.trail.length > 40) : +S.cols.some((c) => !c.mine && c.at - S.beat < 0.8 && hyp(c.x - p.x, c.z - p.z) < c.r + 0.5);
+    if (S.phase === 'trib' && S.hero === 'shade') return +S.cols.some((c) => !c.mine && c.at - S.beat < 0.9 && hyp(c.x - p.x, c.z - p.z) < c.r + 0.4 && hyp(c.x - S.shade.x, c.z - S.shade.z) > 3);
+    if (S.phase === 'trib' && S.hero !== 'storm') return S.hero === 'bloom' ? +(S.years + S.bank < S.cap * 0.9) : S.hero === 'sword' ? +(S.trail.length > 40) : +S.cols.some((c) => !c.mine && c.at - S.beat < 0.8 && hyp(c.x - p.x, c.z - p.z) < c.r + 0.5);
     if (S.hero === 'sword') return S.foes.reduce((n, f) => n + (f.mark && !f.sigs && !f.dead ? 1 : 0), 0) / 4;
-    if (S.hero === 'shade') { const q = S.shade, dx = q.x - p.x, dz = q.z - p.z, L = hyp(dx, dz); let n = S.join ? S.join.c * 9 + S.join.n : 0; if (L > 7) S.foes.forEach((f) => { if (f.dead || f.mark || f.sigs) return; const u = ((f.x - p.x) * dx + (f.z - p.z) * dz) / (L * L); if (u > 0 && u < 1 && hyp(p.x + dx * u - f.x, p.z + dz * u - f.z) < 1.5) n++; }); return n / 5; }
+    if (S.hero === 'shade') { const q = S.shade, dx = q.x - p.x, dz = q.z - p.z, L = hyp(dx, dz); let n = S.join ? S.join.c * 9 + S.join.n : 0; if (L > 7) S.foes.forEach((f) => { if (f.dead || f.mark || f.sigs) return; const u = ((f.x - p.x) * dx + (f.z - p.z) * dz) / (L * L); if (u > 0 && u < 1 && hyp(p.x + dx * u - f.x, p.z + dz * u - f.z) < 1.5) n++; }); const tight = S.foes.reduce((a, f) => a + (!f.dead && !f.loop && !f.mark && hyp(f.x - p.x, f.z - p.z) < 4.5 ? 1 : 0), 0); return Math.max(n / 5, L > 5 ? tight / 6 : 0); } // or simply to get out of a tight corner
     if (S.hero === 'bell') return S.foes.reduce((n, f) => n + (!f.dead && !f.loop && hyp(f.x - p.x, f.z - p.z) < 5 ? 1 : 0), 0) / 5;
     if (S.hero === 'bloom') return S.years + S.bank < S.cap * 0.9 ? S.marked / 5 : 0;
     const R = S.read; if (!R) return 0; let n = S.marked; if (R.loop) n += R.loop.n * 1.2; if (R.lance) S.foes.forEach((f) => { if (inBeam(R.lance, f) >= 0) n++; }); if (R.eight) n += 3; S.foes.forEach((f) => { if (f.met && f.met.length) n += 7; }); if (S.verse && R.kinds.includes(S.verse.k)) n += 9; return n / 5;
@@ -494,7 +501,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     return { P, A: best, turn, x: cx / P.length, z: cz / P.length, t: 0, s: h.s, n: 0, j };
   }
   function grab(S, L, snap) {
-    L.id = S.uid++; S.fresh = L.j; S.loops.push(L); const reach = S.stat.net * 2.2;
+    L.id = S.uid++; S.fresh = L.j; S.loops.push(L); const reach = S.stat.net * 2.8;
     S.foes.forEach((f) => { if (f.dead || f.loop) return; if (inside(L.P, f.x, f.z) || (reach && !f.sigs && L.P.some((q) => hyp(q[0] - f.x, q[1] - f.z) < reach))) { f.loop = L; f.mark = f.mark || 1; f.ms = L.s; L.n++; } });
     ev(S, 'ring', { L, snap: !!snap });
     if (S.stat.crush && !snap) { let k = 0; S.foes.forEach((f) => { if (f.loop === L && !f.dead && !f.sigs && hurt(S, f, 1, 'sword')) k++; }); reap(S, k); }
@@ -563,10 +570,12 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 
   /* ------------------------------- them ----------------------------- */
   function add(S, k, x, z, o) {
-    const K = KIND[k], f = Object.assign({ id: S.uid++, k, x, z, vx: 0, vz: 0, kx: 0, kz: 0, hp: K.hp + (k === 2 ? Math.min(4, Math.ceil(S.realm / 3)) : 0), r: K.r, v: rr(K.v[0], K.v[1]) + heat(S) * 0.3, t: 0, st: 0, sT: rr(0.2, 1.6), lead: rr(0, 0.5), ph: rnd() * TAU, yaw: 0, mark: 0, ms: 0, loop: null, fl: 0, dead: false }, k === 1 && (S.realm >= 3 || S.D.stern) && rnd() < 0.55 ? { keen: true } : null, o); // from the fourth realm some of the lancers carry shears
-    S.foes.push(f); return f;
+    const K = KIND[k], f = Object.assign({ id: S.uid++, k, x, z, vx: 0, vz: 0, kx: 0, kz: 0, hp: hide(S, k), r: K.r, v: rr(K.v[0], K.v[1]) + heat(S) * 0.3, t: 0, st: 0, sT: rr(0.2, 1.6), lead: rr(0, 0.5), ph: rnd() * TAU, yaw: 0, mark: 0, ms: 0, loop: null, fl: 0, dead: false }, k === 1 && (S.realm >= 3 || S.D.stern) && rnd() < 0.55 ? { keen: true } : null, o); // from the fourth realm some of the lancers carry shears
+    f.hp0 = f.hp; S.foes.push(f); return f;
   }
   N.add = add;
+  /** How many hits it takes. Up there they don't come in bigger crowds, they come in thicker skins. */
+  function hide(S, k) { const t = S.D.tough, b = KIND[k].hp; return k > 3 ? b : b + Math.floor(t) + (rnd() < t % 1 ? 1 : 0) + (k === 2 ? Math.min(3, Math.ceil(S.realm / 4)) : 0); }
   /** Whatever dies counts, and however it died, towards the next realm. */
   function count(S, f) { const w = KIND[f.k].w; f.dead = true; S.kills++; if (!S.tut) S.bar = Math.min(S.barNeed * (1 + CFG.head), S.bar + w * S.stat.xp); return w; }
   function kill(S, f, how) { const w = count(S, f); ev(S, 'kill', { f, how, w }); }
@@ -574,7 +583,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   function sweep(S) { S.foes.forEach((f) => { if (!f.dead) { const w = count(S, f); ev(S, 'sweep', { f, w }); } }); S.foes = []; }
   function hurt(S, f, dmg, how) {
     f.fl = 1; if (f.sigs) return false; f.hp -= dmg;
-    if (f.hp > 0) { ev(S, 'hit', { f, how }); return false; }
+    if (f.hp > 0) { f.daze = 0.32; if (f.k === 1 && f.st === 1) { f.st = 3; f.sT = 0.6; } ev(S, 'hit', { f, how }); return false; } // it staggers, and forgets whatever it was about to do
     kill(S, f, how); return true;
   }
   /** Where each of the band stands: they walk the very shape their captain fears. */
@@ -609,7 +618,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     grid.clear();
     for (const f of F) { const k = (Math.floor(f.x / 2) + 512) * 1024 + Math.floor(f.z / 2) + 512; f.g = k; const c = grid.get(k); if (c) c.push(f); else grid.set(k, [f]); }
     for (const f of F) {
-      f.t += dt; f.fl = Math.max(0, f.fl - dt * 5); if (f.dry > 0) f.dry -= dt;
+      f.t += dt; f.fl = Math.max(0, f.fl - dt * 5); if (f.dry > 0) f.dry -= dt; if (f.daze > 0) f.daze -= dt;
       if (f.kx || f.kz) { f.x += f.kx * dt; f.z += f.kz * dt; const q = exp(-7 * dt); f.kx *= q; f.kz *= q; if (Math.abs(f.kx) + Math.abs(f.kz) < 0.2) f.kx = f.kz = 0; }
       if (f.awe > 0) { f.awe -= dt; f.vx = f.vz = 0; continue; } // on its knees
       if (f.loop) { // held: the ring won't let go until the bolt comes
@@ -617,13 +626,13 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
         f.vx = f.vz = 0; continue;
       }
       const fooled = lure && f.k < 4 && hyp(f.x - lure.x, f.z - lure.z) < 9, to = fooled ? lure : p, pvx = fooled ? 0 : p.vx, pvz = fooled ? 0 : p.vz; // it can't tell you from the shadow you left
-      let dx = to.x - f.x, dz = to.z - f.z, d = hyp(dx, dz) || 1, v = f.v * quick * (f.slow || 1) * (f.dry > 0 ? 0.35 : 1) * (frost && !f.sigs && d < frost ? S.stat.cold : 1) * (ground && !f.sigs && owned(S, f.x, f.z) ? CFG.field.slow : 1), wx, wz;
+      let dx = to.x - f.x, dz = to.z - f.z, d = hyp(dx, dz) || 1, v = f.v * quick * (f.slow || 1) * (f.dry > 0 ? 0.35 : 1) * (f.daze > 0 ? 0.2 : 1) * (frost && !f.sigs && d < frost ? S.stat.cold : 1) * (ground && !f.sigs && owned(S, f.x, f.z) ? CFG.field.slow : 1), wx, wz;
       if (f.k === 1 && f.t > 0.6) {
         f.sT -= dt;
         if (f.st === 0 && d < 13 && f.sT <= 0) { f.st = 1; f.sT = 0.62; ev(S, 'aim', { f }); }
         if (f.st === 1) { const q = 1 - exp(-6 * dt); f.lx = (f.lx || dx / d) + (dx / d - (f.lx || dx / d)) * q; f.lz = (f.lz || dz / d) + (dz / d - (f.lz || dz / d)) * q; v = 0; if (f.sT <= 0) { f.st = 2; f.sT = 0.46; const l = hyp(f.lx, f.lz) || 1; f.lx /= l; f.lz /= l; ev(S, 'lunge', { f }); } }
         else if (f.st === 2) { f.x += f.lx * 29 * dt; f.z += f.lz * 29 * dt; if (f.keen) snip(S, f); f.vx = f.lx * 29; f.vz = f.lz * 29; if (f.sT <= 0) { f.st = 3; f.sT = 0.8; } bound(S, f); f.yaw = Math.atan2(f.lx, f.lz); continue; }
-        else if (f.st === 3) { v *= 0.15; if (f.sT <= 0) { f.st = 0; f.sT = rr(0.9, 2.2); f.lx = f.lz = 0; } }
+        else if (f.st === 3) { v *= 0.15; if (f.sT <= 0) { f.st = 0; f.sT = rr(0.9, 2.2) / S.D.fury; f.lx = f.lz = 0; } }
       }
       if (f.k === 5) { command(S, f, dt, dx, dz, d, v); continue; }
       if (f.chief && !f.loose && !f.chief.dead) {
@@ -633,7 +642,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       wx = dx + pvx * f.lead; wz = dz + pvz * f.lead; let L = hyp(wx, wz) || 1; wx /= L; wz /= L;
       if (f.k === 3) {
         if (d < 10) { wx = -wx; wz = -wz; } else if (d < 14) { const q = f.ph > Math.PI ? 1 : -1, t = wx; wx = -wz * q; wz = t * q; v *= 0.6; }
-        f.sT -= dt; if (f.sT <= 0 && d < 24 && f.t > 1) { f.sT = rr(2.6, 3.6); const T = d / 9, ax = dx + pvx * T * 0.55, az = dz + pvz * T * 0.55, l = hyp(ax, az) || 1; S.orbs.push({ x: f.x, z: f.z, vx: (ax / l) * 9, vz: (az / l) * 9, t: 0 }); ev(S, 'spit', { f }); }
+        f.sT -= dt; if (f.sT <= 0 && d < 24 && f.t > 1) { f.sT = rr(2.6, 3.6) / S.D.fury; const T = d / 9, ax = dx + pvx * T * 0.55, az = dz + pvz * T * 0.55, l = hyp(ax, az) || 1; S.orbs.push({ x: f.x, z: f.z, vx: (ax / l) * 9, vz: (az / l) * 9, t: 0 }); ev(S, 'spit', { f }); }
       }
       const wob = Math.sin(f.t * 2.3 + f.ph) * 0.38, ox = wx, k = 1 - exp(-5 * dt); wx -= wz * wob; wz += ox * wob;
       f.vx += (wx * v - f.vx) * k; f.vz += (wz * v - f.vz) * k;
@@ -751,7 +760,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     wipe(S); if (S.ghost) S.ghost.trail = [];
     if (S.hero === 'shade' && dodged && S.shade && S.shade.t < 1.2) { S.trail.push({ x: S.shade.x, z: S.shade.z, s: S.ts, d: 2, c: 0 }); p.thread = 1; } // the new line starts at the feet of the one who took the bolt
     if (rung) clang(S, true); if (by === 'bell' || by === 'shade') gain(S); // a bolt that rings the bell, or falls for the shadow, leaves some years behind
-    else if (dodged) { S.flow++; S.bestFlow = Math.max(S.bestFlow, S.flow); if (perfect) { p.live = S.stat.live; ev(S, 'live'); } }
+    if (dodged) { S.flow++; S.bestFlow = Math.max(S.bestFlow, S.flow); if (perfect) { p.live = S.stat.live; ev(S, 'live'); } }
     else { S.flow = 0; harm(S, CFG.struck, 'struck'); p.stun = 0.22; }
     if (st.called) { S.strike = st.next; return; } // one you asked for: the next one still comes when it was always going to
     S.n++;
@@ -792,8 +801,8 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     if (has(S, 'pearl')) { // the pearl: full, it goes off where this bolt came down; otherwise it takes a little of it in. A whole shape fills it at once
       const q = S.pearl; if (q.on) { q.on = false; q.c = 0; ev(S, 'pearl', { x: D.x, z: D.z, r: S.stat.pearlR }); shock(S, D.x, D.z, S.stat.pearlR, S.stat.pearlD, 'pearl');
         if (has(S, 'three')) for (let i = 0; i < 2; i++) { const c = crowd(S, D.x, D.z, 24), a = rnd() * TAU, x = c ? c.x : D.x + Math.cos(a) * 9, z = c ? c.z : D.z + Math.sin(a) * 9; ev(S, 'pearl', { x, z, r: S.stat.pearlR * 0.75 }); shock(S, x, z, S.stat.pearlR * 0.75, S.stat.pearlD, 'pearl'); } // three flowers, three pearls: the other two find their own crowd
-        for (let i = 0; i < S.stat.pearlN; i++) { const a = rnd() * TAU, d = i ? 3.4 : 0; S.cols.push({ x: D.x + Math.cos(a) * d, z: D.z + Math.sin(a) * d, r: CFG.pearl.col, from: S.beat, at: S.beat + 1 + i * 0.5, mine: true, dmg: 3 }); } }
-      else { q.c += made || has(S, 'three') ? CFG.pearl.need : 1; if (q.c >= CFG.pearl.need) { q.on = true; ev(S, 'pearlOn'); } }
+        for (let i = 0; i < S.stat.pearlN; i++) { const a = rnd() * TAU, d = i ? 3.4 : 0; S.cols.push({ x: D.x + Math.cos(a) * d, z: D.z + Math.sin(a) * d, r: CFG.pearl.col, from: S.beat, at: S.beat + 1 + i * 0.5, mine: true, dmg: 2 }); } }
+      else { q.c += made ? CFG.pearl.need : has(S, 'three') ? 1.5 : 1; if (q.c >= CFG.pearl.need) { q.on = true; ev(S, 'pearlOn'); } }
     }
     if (S.soul && D.perfect) lunge(S);
     if (has(S, 'field') && (made || has(S, 'ground'))) {
@@ -931,14 +940,14 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     const all = N.open(S), fresh = all.filter((k) => !S.known.includes(k) && !(k === 'eight' && S.realm === 0)), ORDER = ['ring', 'lance', 'fork', 'eight']; fresh.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
     const pool = all.filter((k) => k !== S.lastSig && !S.foes.some((f) => f.k === 5 && f.sigs[0] === k)), k0 = fresh[0] || pool[Math.floor(rnd() * pool.length)] || all[0], sigs = [k0]; S.lastSig = k0;
     if (!fresh.length) { let e = CFG.signs[S.realm] + S.D.more; while (rnd() < e && sigs.length < 3) { const q = all.filter((k) => !sigs.includes(k)); sigs.push(q[Math.floor(rnd() * q.length)]); e -= 1; } }
-    const s = spot(S, Math.atan2(S.p.vz, S.p.vx) + rr(-1.2, 1.2), 23); chief(S, sigs, s[0], s[1], Math.min(15, 10 + Math.round(heat(S) * 2)));
+    const s = spot(S, Math.atan2(S.p.vz, S.p.vx) + rr(-1.2, 1.2), 23); chief(S, sigs, s[0], s[1], Math.min(12, 10 + Math.round(heat(S))));
   }
   function director(S, dt) {
-    const q = S.spawn, r = heat(S), t = S.rt, room = Math.min(150, 32 + r * 38 + t * (0.8 + r * 0.5)) - S.foes.length;
-    q.acc += dt * (2.6 + r * 3.1 + t * (0.036 + r * 0.03)); q.wait -= dt; q.brute -= dt; q.ring -= dt; q.chief -= dt;
-    if (q.chief <= 0) { const n = S.foes.reduce((a, f) => a + (f.k === 5 ? 1 : 0), 0); if (n < Math.min(4, 1 + Math.round(r) + (t > 45 ? 1 : 0)) && (n < 1 || !S.guide)) { muster(S); q.chief = Math.max(6.5, 12 - r * 2 - t * 0.03); } else q.chief = 1.5; }
+    const q = S.spawn, r = heat(S), t = S.rt, M = CFG.mass[S.realm], room = Math.min(150, 32 + r * 38 + t * (0.8 + r * 0.5)) * M - S.foes.length;
+    q.acc += dt * (2.6 + r * 3.1 + t * (0.036 + r * 0.03)) * M; q.wait -= dt; q.brute -= dt; q.ring -= dt; q.chief -= dt;
+    if (q.chief <= 0) { const n = S.foes.reduce((a, f) => a + (f.k === 5 ? 1 : 0), 0); if (n < Math.min(3, 1 + Math.round(r * 0.7) + (t > 45 ? 1 : 0)) && (n < 1 || !S.guide)) { muster(S); q.chief = Math.max(6.5, 12 - r * 2 - t * 0.03); } else q.chief = 1.5; }
     if (q.brute <= 0) { q.brute = Math.max(7, 17 - r * 4); const s = spot(S, rnd() * TAU, 27); add(S, 2, s[0], s[1]); }
-    if (q.ring <= 0 && room > 10) { q.ring = Math.max(24, 46 - r * 9); const n = Math.round(18 + r * 6); for (let i = 0; i < n; i++) { const a = (i / n) * TAU, x = S.p.x + Math.cos(a) * 21, z = S.p.z + Math.sin(a) * 21; add(S, 0, x, z, { v: 5 + r * 0.4, lead: 0 }); } ev(S, 'ringed'); }
+    if (q.ring <= 0 && room > 10) { q.ring = Math.max(24, 46 - r * 9); const n = Math.round((18 + r * 6) * (0.4 + 0.6 * M)); for (let i = 0; i < n; i++) { const a = (i / n) * TAU, x = S.p.x + Math.cos(a) * 21, z = S.p.z + Math.sin(a) * 21; add(S, 0, x, z, { v: 5 + r * 0.4, lead: 0 }); } ev(S, 'ringed'); }
     if (r > 0 && S.strike && S.n % 3 === 1 && S.colN !== S.n) { S.colN = S.n; const a = rnd() * TAU, d = rr(0, 6); for (let i = 0; i < 1 + Math.round(r); i++) S.cols.push({ x: S.p.x + S.p.vx * 0.5 + Math.cos(a + i * 2.1) * (d + i * 3), z: S.p.z + S.p.vz * 0.5 + Math.sin(a + i * 2.1) * (d + i * 3), r: 2.6, from: S.beat, at: S.beat + 2 }); }
     if (q.wait > 0 || room <= 0) return;
     const n = clamp(Math.round(Math.min(q.acc, room)), 0, Math.round(26 + r * 6)); if (n < 3) return; q.acc -= n; q.wait = rr(0.9, 2);
@@ -1009,7 +1018,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   /** One realm further. You keep the share of a life you had. */
   function up(S, small) {
     const a = S.realm, r = a + 1, k = CAP[r] / CAP[a], was = N.world(a); S.realm = r; S.cap = CAP[r]; S.years *= k; S.bank *= k; S.bankV *= k; if (small) S.years = Math.min(S.cap, S.years + S.cap * S.D.heal * 0.2); S.rt = 0; S.bar = clamp(S.bar - S.barNeed, 0, CFG.bar[r] * CFG.head); S.barNeed = CFG.bar[r]; S.notch = 0; S.full = false; recalc(S); N.level(S, S.level);
-    const w = N.world(r) !== was, g = GIFTS[r]; if (GIFT[g]) S.debut = g; if (w) { S.peaks = N.peaks(N.world(r) + 1); S.land = 0; } if (r >= 5) grow(S); ev(S, 'realm', { realm: r, gift: g, small: !!small, world: w });
+    const w = N.world(r) !== was, g = GIFTS[r]; if (GIFT[g]) S.debut.push(g); if (w) { S.peaks = N.peaks(N.world(r) + 1); S.land = 0; } if (r >= 5) grow(S); ev(S, 'realm', { realm: r, gift: g, small: !!small, world: w });
     if (small) { S.p.inv = Math.max(S.p.inv, 1.1); S.slow = 0.5; const p = S.p; S.orbs = []; shock(S, p.x, p.z, 11, 2, 'up'); shove(S, 20, 22); }
   }
 
@@ -1103,7 +1112,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     else {
       if (S.phase === 'play') { S.rt += dw; director(S, dw); gems(S, dw); library(S, dw); climb(S); if (S.phase === 'book') return; }
       else if (S.phase === 'trib') trib(S, dw);
-      if (S.grace > 0) S.grace -= dw; else if (S.phase !== 'rise') S.years -= CFG.burn[S.realm] * CFG.mul[S.realm] * (1 + Math.max(0, S.rt - 40) / 160) * S.stat.age * (HERO[S.hero].thirst || 1) * (S.phase === 'trib' ? CFG.fold.burn : 1) * dw;
+      if (S.grace > 0) S.grace -= dw; else if (S.phase !== 'rise') S.years -= CFG.burn[S.realm] * CFG.mul[S.realm] * (1 + Math.max(0, S.rt - 40) / 160) * S.stat.age * (S.phase === 'trib' ? CFG.fold.burn : 1) * dw;
     }
     if (S.bank > 0) { if (S.bankT > 0) S.bankT -= dt; else { const g = Math.min(S.bank, S.bankV * dt); S.bank -= g; S.years = Math.min(S.cap, S.years + g); if (S.bank <= 0.001) { S.bank = 0; S.bankV = 0; } } }
     S.recT -= dw; if (S.recT <= 0 && S.rec.length < 16000) { S.recT += 0.1; S.rec.push(Math.round(p.x * 10), Math.round(p.z * 10)); }
@@ -1111,7 +1120,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     if (S.pending && !S.dis && !S.tut) { S.chooseT -= dt; if (S.chooseT <= 0) { S.offer = roll(S); if (!S.offer.length) S.pending = 0; else { S.resume = S.phase; S.phase = 'choose'; ev(S, 'choose'); } } }
   };
   /** One bar for everything: some of the way along it you learn something, and at the end of it you're through to the next realm, if you've found what you need, and if heaven has nothing to say about it. */
-  const notches = (N.notches = (r) => (r ? [0.5] : [0.36, 0.7]));
+  const CARD = [0, 1, 3, 6, 7, 10, 13, 15, 18, 19], notches = (N.notches = (r) => (CARD.includes(r) ? [0.5] : [])); // every tribulation hands you one as well, so about one every other realm
   function climb(S) {
     const L = notches(S.realm); while (S.notch < L.length && S.bar >= L[S.notch] * S.barNeed) { S.notch++; S.lv++; S.pending++; S.chooseT = Math.max(0.45, S.chooseT); ev(S, 'level'); }
     if (S.bar < S.barNeed || S.dis || S.hold > 0 || S.pending || S.p.dt > 0 || (S.strike && (S.strike.spot || S.strike.called))) return; if (N.lacks(S) > 0) { if (!S.full) { S.full = true; ev(S, 'full', { lacks: N.lacks(S) }); } return; }
@@ -1123,7 +1132,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   function roll(S) {
     const all = N.open(S), can = Object.keys(UP).filter((k) => (S.up[k] || 0) < UP[k] && !(S.realm < GIFT[k])), take = (a) => a.splice(Math.floor(rnd() * a.length), 1)[0], own = can.filter((k) => OWN[k] === S.hero), any = can.filter((k) => !N.UPOF[k] && !OWN[k] && (k !== 'combo' || S.known.length > 1)), me = own.length && (S.lv < 2 || !any.length || rnd() < 0.55) ? own : any, out = []; let sh = can.filter((k) => all.includes(N.UPOF[k]));
     while (out.length < 2 && sh.length) { const k = take(sh); out.push(k); const rest = sh.filter((q) => N.UPOF[q] !== N.UPOF[k]); if (rest.length) sh = rest; }
-    if (S.debut && can.includes(S.debut)) { out.push(S.debut); S.debut = null; }
+    while (S.debut.length && out.length < 3) { const g = S.debut.shift(); if (can.includes(g)) { out.push(g); break; } }
     while (out.length < 3 && (me.length || sh.length)) { const k = take(me.length ? me : sh); if (!out.includes(k)) out.push(k); } return out;
   }
   N.choose = function (S, id) { S.up[id] = (S.up[id] || 0) + 1; recalc(S); S.p.ch = S.stat.dashes; S.pending--; S.offer = null; S.phase = S.resume || 'play'; S.chooseT = 0.2; S.ease = 0.5; };
@@ -1152,7 +1161,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     toMouse: ['改用鼠标', 'Use a mouse'], toKeys: ['改用键盘', 'Use the keyboard'],
     /* what the two buttons are called on whatever you're holding */
     jName: { keys: ['J', 'J'], mouse: ['左键', 'the left button'], pad: ['A', 'A'] }, kName: { keys: ['K', 'K'], mouse: ['右键', 'the right button'], pad: ['X', 'X'] }, quoted: ['「{n}」', '“{n}”'], jShort: { keys: 'J', mouse: ['左键', 'L'], pad: 'A' }, kShort: { keys: 'K', mouse: ['右键', 'R'], pad: 'X' },
-    other: ['EN', '中文'], sound: ['声音', 'Sound'], calmFx: ['少闪屏', 'Fewer flashes'], diff: ['难度', 'Difficulty'], levels: [['简单', '中等', '困难', '逆天', '死劫'], ['Easy', 'Normal', 'Hard', 'Defiant', 'Doom']], levelD: [['落雷前红圈闪半秒。渡完劫回血 50%', '红圈只闪 0.2 秒。渡完劫回血 40%', '没有红圈，听拍子躲。渡完劫回血 30%', '没有红圈，雷常常连劈两道。渡完劫回血 20%', '雷最急，鬼最凶，也没人借寿给你。渡完劫只回 10%'], ['Red for half a second before it lands. A tribulation gives back 50% of your life', 'Red for a fifth of a second. A tribulation gives back 40%', 'No warning, go by the beat. A tribulation gives back 30%', 'No warning, and the bolt often comes twice. A tribulation gives back 20%', 'Quickest bolts, fiercest ghosts, nobody to borrow from. A tribulation gives back only 10%']], full: ['全屏', 'Full screen'], on: ['开', 'on'], off: ['关', 'off'],
+    other: ['EN', '中文'], sound: ['声音', 'Sound'], calmFx: ['少闪屏', 'Fewer flashes'], diff: ['难度', 'Difficulty'], levels: [['简单', '中等', '困难', '逆天', '死劫'], ['Easy', 'Normal', 'Hard', 'Defiant', 'Doom']], levelD: [['落雷前红圈闪半秒。渡完劫回血 50%', '红圈只闪 0.2 秒，鬼出手更勤。渡完劫回血 40%', '没有红圈，听拍子躲。鬼更耐打。渡完劫回血 30%', '没有红圈，雷常连劈两道，鬼更凶更耐打。渡完劫回血 20%', '雷最急，鬼最凶、最耐打，也没人借寿给你。渡完劫只回 10%'], ['Red for half a second before it lands. A tribulation gives back 50% of your life', 'Red for a fifth of a second, and ghosts attack more often. A tribulation gives back 40%', 'No warning, go by the beat. Tougher ghosts. A tribulation gives back 30%', 'No warning, bolts often come twice, ghosts are tougher still. A tribulation gives back 20%', 'Quickest bolts, toughest ghosts, nobody to borrow from. A tribulation gives back only 10%']], full: ['全屏', 'Full screen'], on: ['开', 'on'], off: ['关', 'off'],
     paused: ['停一停', 'Paused'], resume: ['接着飞', 'Keep flying'], quit: ['回到标题', 'Quit to title'],
     who: ['第 {n} 世 · {h}<br>{w}', 'Life {n} · {h}<br>{w}'], yr: ['年', (p) => (p.n === 1 ? 'year' : 'years')],
     realms: [['炼气', '筑基', '金丹', '元婴', '化神', '炼虚', '合体', '涅槃', '大帝', '人仙', '地仙', '玄仙', '金仙', '太乙金仙', '大罗金仙', '道元', '混元', '天神', '神王', '神皇', '主宰'], ['First Breath', 'Foundation', 'Golden Core', 'Nascent Soul', 'Divinity', 'Void', 'Union', 'Nirvana', 'Great Emperor', 'Mortal Immortal', 'Earth Immortal', 'Arcane Immortal', 'Golden Immortal', 'Taiyi Immortal', 'Daluo Immortal', 'Dao Origin', 'Primal Chaos', 'Celestial', 'God King', 'God Emperor', 'Sovereign']],
@@ -1180,7 +1189,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     k_bell: ['被围住了。按 {k}！', 'You’re surrounded. Press {k}!'], k_bell2: ['三秒里谁也伤不到你，撞谁谁散', 'For three seconds nothing can hurt you. Ram them'],
     k_bloom: ['线上有鬼了。按 {k}！', 'There are ghosts on your line. Press {k}!'], k_bloom2: ['把它们的寿元吸过来，线还留着，等雷来劈', 'Drink their years. The line stays for the bolt to follow'],
     k_storm: ['招画好了。按 {k}，现在就叫雷！', 'It’s drawn. Press {k} and call the bolt now!'], k_storm2: ['花一点寿元。雷马上到，记得飞出圈', 'It costs a little life, and it’s quick. Get out of its circle'],
-    t_trib: ['天劫来了，一共 {n} 重', 'A tribulation: {n} folds of thunder'], t_trib2: ['没有鬼，只有雷。躲开一道，破一重', 'No ghosts, only lightning. Every bolt you dodge breaks a fold'],
+    t_trib: ['天劫来了，一共 {n} 重', 'A tribulation: {n} folds of thunder'], t_last: ['最后一劫，一共 {n} 重', 'The last tribulation: {n} folds of thunder'], t_trib2: ['没有鬼，只有雷。躲开一道，破一重', 'No ghosts, only lightning. Every bolt you dodge breaks a fold'],
     t_verse: ['天在画「{n}」。你也画一个，把雷打回去', 'Heaven is drawing the {n}. Draw it back'], t_verse2: ['顺着空出来的路飞就行，一下破三重', 'Just follow the way through. That breaks three folds at once'],
     t_gem: ['这一境，还得找到天材地宝', 'This realm asks for a treasure too'], t_gem2: ['它就长在这片云海里，跟着箭头飞过去', 'It’s somewhere in these clouds. Follow the arrow'], t_full: ['修为满了，还差 {n} 件天材地宝', (p) => 'You’re ready. ' + pl(p.n, 'treasure', 'treasures') + ' still to find'], t_full2: ['跟着屏幕边的箭头去找', 'Follow the arrow at the edge of the screen'],
     t_book: ['附近掉了一本功法', 'Somebody’s manual has turned up nearby'], t_book2: ['跟着书形的箭头去捡，过一会儿就没了', 'Follow the book at the edge of the screen. It won’t wait long'],
@@ -1191,7 +1200,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     pickH: ['这一世，投胎成谁？', 'Who are you this time?'], pickGo: ['就投这个', 'Be born'], pickFirst: ['第一次玩，选这个', 'New here? Start with this one'], deaf: ['先点一下画面，按键才进得来', 'Click the game once so it can hear your keys'], back: ['返回', 'Back'], pickKeys: ['<kbd>W</kbd><kbd>S</kbd> 换行　<kbd>A</kbd><kbd>D</kbd> 挑选　<kbd>J</kbd> 确定　<kbd>K</kbd> 返回', '<kbd>W</kbd><kbd>S</kbd> row　<kbd>A</kbd><kbd>D</kbd> choose　<kbd>J</kbd> go　<kbd>K</kbd> back'], cardKeys: ['<kbd>A</kbd><kbd>D</kbd> 挑　<kbd>J</kbd> 拿', '<kbd>A</kbd><kbd>D</kbd> choose　<kbd>J</kbd> take'],
     hero: {
       sword: { g: '剑', n: ['一线', 'Yixian'], w: ['剑', 'Sword'], r: ['伤害', 'Damage'], q: ['画了半辈子直线，圈倒画得最圆。', 'Half a lifetime of straight lines, and the roundest circles you ever saw.'], j: ['闪', 'Dash'], jd: ['往前一冲，冲出雷圈，也能从鬼中间穿过去', 'Dart ahead, out of the circle or straight through ghosts'], k: ['回锋', 'Homeward'], kd: ['飞剑沿着你画的线杀回来。到手那一瞬再按一次，回一点寿元，再杀一趟', 'A sword rides your line home. Press again as it reaches you to win back a little life and send it round once more'] },
-      shade: { g: '影', n: ['半影', 'Banying'], w: ['影', 'Shade'], r: ['位移', 'Mobility'], q: ['影子先到，人随后就来。', 'The shadow gets there first. The rest follows.'], j: ['脱影', 'Slip'], jd: ['人闪开，影子留下挨雷，还能换回一点寿元。鬼分不清，先去追影子', 'Slip away and leave your shadow to take the bolt. You win back a little life, and ghosts chase it too'], k: ['换影', 'Swap'], kd: ['和影子换位，中间拉起一道线，圈当场合上', 'Trade places with your shadow. A line snaps taut between you and closes the ring'] },
+      shade: { g: '影', n: ['半影', 'Banying'], w: ['影', 'Shade'], r: ['位移', 'Mobility'], q: ['影子先到，人随后就来。', 'The shadow gets there first. The rest follows.'], j: ['脱影', 'Slip'], jd: ['人闪开，影子留下挨雷，还能换回一点寿元。鬼分不清，先去追影子', 'Slip away and leave your shadow to take the bolt. You win back a little life, and ghosts chase it too'], k: ['换影', 'Swap'], kd: ['和影子换位，圈当场合上，落脚处的鬼被震开。渡劫时还能驱散雷', 'Trade places with your shadow. The ring snaps shut and ghosts where you land are knocked away. In a tribulation it clears the thunder'] },
       bell: { g: '钟', n: ['不响', 'Buxiang'], w: ['钟', 'Bell'], r: ['保命', 'Survival'], q: ['敲了三十年钟，头一回有雷答应。', 'Thirty years of ringing bells, and at last the thunder answers.'], j: ['扣钟', 'Toll'], jd: ['不躲，雷快落下时拿钟硬接，连雷带鬼都弹回去，还能敲出几年寿元', 'Don’t dodge. Raise it just before the bolt lands. Bolt and ghosts bounce off, and you gain a few years'], k: ['金钟罩', 'Great Bell'], kd: ['三秒里谁也伤不到你，天雷也不用躲，撞谁谁散', 'For three seconds nothing can hurt you, not even the bolt. Ram anything you like'] },
       bloom: { g: '花', n: ['采采', 'Caicai'], w: ['花', 'Bloom'], r: ['回血', 'Healing'], q: ['看见花就摘，看见鬼也摘。', 'Picks flowers. Picks ghosts too.'], j: ['化花', 'Scatter'], jd: ['散成花瓣穿过去，一边躲，一边还能画', 'Come apart in petals. Nothing can touch you, and you keep drawing'], k: ['采', 'Harvest'], kd: ['吸走线上每只鬼的寿元。线还留着，天雷照样顺着它劈', 'Drink the years of every ghost on your line. The line stays, and the bolt still follows it'] },
       storm: { g: '雷', n: ['惊蛰', 'Jingzhe'], w: ['雷', 'Storm'], r: ['爆发', 'Burst'], q: ['别人躲雷，这位嫌雷来得慢。', 'Others run from lightning. This one finds it slow.'], j: ['连闪', 'Double Step'], jd: ['能接连闪两次', 'Two short dashes, one after the other'], k: ['引雷', 'Beckon'], kd: ['花一点寿元，马上再叫一道雷，这道雷拿回的寿元多一半', 'Spend a little life to call another bolt right now. It wins back half as much again'] }
@@ -1202,8 +1211,8 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     close: ['险！', 'Close!'], hitN: ['{n} 连', '×{n}'], caught: ['圈住 {n}', '{n} held'], lost: ['−{n} 年', (p) => '−' + pl(p.n, 'year', 'years')], gain: ['+{n} 年', (p) => '+' + pl(p.n, 'year', 'years')], ward: ['符挡住了', 'Warded'],
 /* what each realm gives you, said once when you get there and again when you pause */
     gift: [
-      { eight: ['能画 8 字了', '左一圈右一圈，交叉的地方炸开。一笔画出几样形状，拿回的寿元更多'], pearl: ['雷丹', '躲两次雷，或画成一个形状，丹就满了。下次躲开，它会炸开'], soul: ['元婴出窍', '它跟着你飞，也留一道痕。你险闪时，它替你杀出去'], field: ['化神法域', '画成形状再躲开，那片地就归你。鬼变慢，它们的雷也落不进来'], rift: ['虚空裂隙', '画成形状再躲开，雷会把天劈出一道口子，把鬼吸进去碾碎'], titan: ['法相天地', '每画成三个形状，一尊巨大的你从云里起来，一掌拍下去'], phoenix: ['涅槃重生', '寿元烧尽时，浴火再活一次。每一界只有一回'], awe: ['帝威', '连躲五道雷，满场的鬼都跪下，鬼将身上的符也烧掉一张'], seal: ['八卦阵', '圈过的地方留下八卦，过一拍再劈一次'], tree: ['雷树', '分叉的雷再长出分叉，一路传下去'], dragon: ['雷龙', '直冲射出去的雷化成一条龙，自己追着鬼咬'], taiji: ['太极图', '8 字炸开的地方转起太极，把鬼卷进去磨'], three: ['三花聚顶', '雷丹变成三颗，次次都满，还会自己找鬼多的地方'], trio: ['一气化三清', '元婴变成三个，险闪时一起杀出去'], ground: ['言出法随', '躲开一道雷，脚下就是你的法域，不用画形状'], echo: ['混元一气', '一笔画出两样形状，同一道雷会再劈一遍'], armor: ['神雷甲', '每一拍，身上的雷自己电身边的三个鬼'], giant: ['万丈法相', '每画成一个形状，法相就拍一掌'], judge: ['天罚', '每躲开一道雷，天就替你罚一个鬼将'], tame: ['天雷归你管', '天雷不劈你了，你往哪儿飞，它就劈哪儿最密的鬼'] },
-      { eight: ['Figure Eight', 'One loop left, one loop right, and it blows up where you crossed. Several shapes in one stroke win back more years'], pearl: ['Thunder Pearl', 'Two dodges or one shape will fill it. Your next dodge sets it off'], soul: ['Spirit Twin', 'It flies beside you with a line of its own, and strikes when you dodge close'], field: ['Holy Ground', 'Fly a shape, dodge, and that ground is yours. Ghosts slow down and their lightning can’t land'], rift: ['Rift', 'Fly a shape, dodge, and the bolt tears the sky open. Ghosts are dragged in and crushed'], titan: ['The Giant', 'Every third shape, a giant you rises out of the clouds and brings its hand down'], phoenix: ['Rebirth', 'When your years run out, you rise again in fire. Once in every world'], awe: ['Majesty', 'Dodge five bolts in a row and every ghost kneels. Captains lose a sign'], seal: ['Eight Trigrams', 'Every ring leaves the trigrams behind, and they strike again a beat later'], tree: ['Thunder Tree', 'Every fork of lightning grows forks of its own'], dragon: ['Thunder Dragon', 'Your lance turns into a dragon and goes hunting'], taiji: ['Yin and Yang', 'Where an eight goes off, black and white begin to turn, and grind up whoever is near'], three: ['Three Flowers', 'Three pearls now, full every time, and two of them find a crowd by themselves'], trio: ['Three Pure Ones', 'Your twin is three now, and they strike together'], ground: ['Word Is Law', 'Every bolt you dodge leaves holy ground, shape or no shape'], echo: ['Primal Echo', 'Two shapes in one stroke, and the same bolt falls again'], armor: ['Thunder Armour', 'On every beat your armour strikes the three ghosts nearest you'], giant: ['Ten Thousand Feet', 'Every single shape brings the giant’s hand down'], judge: ['Judgement', 'Every bolt you dodge, heaven punishes a captain for you'], tame: ['It Listens to You', 'The lightning stops coming for you. It strikes the thickest crowd near you instead'] }
+      { eight: ['能画 8 字了', '左一圈右一圈，交叉的地方炸开。一笔画出几样形状，拿回的寿元更多'], pearl: ['雷丹', '画成一个形状，丹就满了，光躲要躲四次。下次躲开，它会炸开'], soul: ['元婴出窍', '它跟着你飞，也留一道痕。你险闪时，它替你杀出去'], field: ['化神法域', '画成形状再躲开，那片地就归你。鬼变慢，它们的雷也落不进来'], rift: ['虚空裂隙', '画成形状再躲开，雷会把天劈出一道口子，把鬼吸进去碾碎'], titan: ['法相天地', '每画成三个形状，一尊巨大的你从云里起来，一掌拍下去'], phoenix: ['涅槃重生', '寿元烧尽时，浴火再活一次。每一界只有一回'], awe: ['帝威', '连躲五道雷，满场的鬼都跪下，鬼将身上的符也烧掉一张'], seal: ['八卦阵', '圈过的地方留下八卦，过一拍再劈一次'], tree: ['雷树', '分叉的雷再长出分叉，一路传下去'], dragon: ['雷龙', '直冲射出去的雷化成一条龙，自己追着鬼咬'], taiji: ['太极图', '8 字炸开的地方转起太极，把鬼卷进去磨'], three: ['三花聚顶', '雷丹变成三颗，满得更快，另外两颗自己找鬼多的地方'], trio: ['一气化三清', '元婴变成三个，险闪时一起杀出去'], ground: ['言出法随', '躲开一道雷，脚下就是你的法域，不用画形状'], echo: ['混元一气', '一笔画出两样形状，同一道雷会再劈一遍'], armor: ['神雷甲', '每一拍，身上的雷自己电身边的三个鬼'], giant: ['万丈法相', '每画成一个形状，法相就拍一掌'], judge: ['天罚', '每躲开一道雷，天就替你罚一个鬼将'], tame: ['天雷归你管', '天雷不劈你了，你往哪儿飞，它就劈哪儿最密的鬼'] },
+      { eight: ['Figure Eight', 'One loop left, one loop right, and it blows up where you crossed. Several shapes in one stroke win back more years'], pearl: ['Thunder Pearl', 'One shape fills it, or four dodges. Your next dodge sets it off'], soul: ['Spirit Twin', 'It flies beside you with a line of its own, and strikes when you dodge close'], field: ['Holy Ground', 'Fly a shape, dodge, and that ground is yours. Ghosts slow down and their lightning can’t land'], rift: ['Rift', 'Fly a shape, dodge, and the bolt tears the sky open. Ghosts are dragged in and crushed'], titan: ['The Giant', 'Every third shape, a giant you rises out of the clouds and brings its hand down'], phoenix: ['Rebirth', 'When your years run out, you rise again in fire. Once in every world'], awe: ['Majesty', 'Dodge five bolts in a row and every ghost kneels. Captains lose a sign'], seal: ['Eight Trigrams', 'Every ring leaves the trigrams behind, and they strike again a beat later'], tree: ['Thunder Tree', 'Every fork of lightning grows forks of its own'], dragon: ['Thunder Dragon', 'Your lance turns into a dragon and goes hunting'], taiji: ['Yin and Yang', 'Where an eight goes off, black and white begin to turn, and grind up whoever is near'], three: ['Three Flowers', 'Three pearls now, quicker to fill, and two of them find a crowd by themselves'], trio: ['Three Pure Ones', 'Your twin is three now, and they strike together'], ground: ['Word Is Law', 'Every bolt you dodge leaves holy ground, shape or no shape'], echo: ['Primal Echo', 'Two shapes in one stroke, and the same bolt falls again'], armor: ['Thunder Armour', 'On every beat your armour strikes the three ghosts nearest you'], giant: ['Ten Thousand Feet', 'Every single shape brings the giant’s hand down'], judge: ['Judgement', 'Every bolt you dodge, heaven punishes a captain for you'], tame: ['It Listens to You', 'The lightning stops coming for you. It strikes the thickest crowd near you instead'] }
     ],
     /* what grows out there */
     gem: [{ lingzhi: '千年灵芝', peach: '蟠桃', lotus: '雪莲', ginseng: '参娃', feather: '凤羽', star: '星髓' }, { lingzhi: 'Lingzhi', peach: 'Peach of Ages', lotus: 'Snow Lotus', ginseng: 'Walking Ginseng', feather: 'Phoenix Feather', star: 'Star Marrow' }],
@@ -1217,6 +1226,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       swords: ['剑', '万剑诀', '每 {b} 秒，{a} 把飞剑自己去找鬼', 'Ten Thousand Swords', 'Every {b} seconds, {a} flying swords find a ghost each'], thunder: ['引', '引雷诀', '每躲开一道雷，再落 {a} 道替你劈鬼', 'Calling Thunder', 'Every bolt you dodge, {a} more fall on ghosts'], frost: ['冰', '玄冰诀', '靠近你的鬼，慢 {a}%', 'Black Ice', 'Ghosts near you are {a}% slower'],
       long: ['寿', '长生诀', '寿元烧得慢 {a}%', 'Long Life', 'Your years burn {a}% slower'], insight: ['道', '悟道经', '修为多得 {a}%', 'Seeing the Way', 'Every ghost counts for {a}% more'], quake: ['印', '镇岳印', '每 {b} 秒，一方大印砸向最密的那群鬼', 'Mountain Seal', 'Every {b} seconds a great seal falls on the thickest crowd'],
     },
+    t_tough: ['这里的鬼皮厚，光躲开劈不死', 'Thick skins: a bare line only wounds them'], t_tough2: ['画出形状再躲，一下就碎。脚下的环是它还能挨几下', 'Fly a shape, dodge, and they shatter. The ring at their feet shows the hits they have left'],
     t_snip: ['痕被剪断了', 'Your line was cut'], t_snip2: ['带剪刀的鬼冲过旧痕，前面那段就没了。圈合上了就剪不断', 'Ghosts with shears cut the old part of your line. A closed ring can’t be cut'],
 
     /* insight */
@@ -1572,6 +1582,8 @@ void main(){
     float red=smoothstep(.045,.015,abs(max(abs(p.x)/.60,abs(p.y)/.93)-.86)*.75), g=glyph((p+vec2(0.,.04))/.60,vK.w)*.60, ink=smoothstep(.125,.075,g+n*.05); float tag=step(.70,p.y)*step(abs(p.x),.12);
     vec3 b=vec3(.93,.70,.24)*(.92+n*.35); b=mix(b,vec3(.60,.05,.03),max(red*.8,tag)); b=mix(b,vec3(.34,.012,.008),ink); b*=.62+.38*lit.rgb+.25*CHARGE;
     vec3 h=c*(.55+exp(-g*7.)*2.4)+vec3(.10,.08,.04); h=mix(h,vec3(2.6)+c*2.,ink); float fl=smoothstep(.0,1.,m); b=mix(b,h,fl); if(CUT>.5) b=mix(vec3(1.3),vec3(0.),max(ink,red)); o=vec4(b*a,a); }
+  else if(ty>14.5){ // a thick skin: one piece of the ring for every hit it still takes
+    float k=fract(atan(vU.y,vU.x)*.15915+.25)*vK.w, f=abs(fract(k)-.5), s=smoothstep(.13,.05,abs(r-.82))*smoothstep(.47,.40,f), on=step(floor(k)+.5,vK.z); o=vec4(c*s*mix(.10,1.,on),s*mix(.35,.85,on)); }
   else if(ty>13.5){ // the shape itself, burned into the clouds
     float g=glyph(vU/.92,vK.z)*.92, w=.055+.05*(1.-a), s=smoothstep(w,w*.35,g)+exp(-g*13.)*.55; s*=(1.-a)*(1.-a)*smoothstep(1.,.86,max(abs(vU.x),abs(vU.y))); o=vec4(c*s,0.); }
   else { // a warning on the ground: fills up, then it lands
@@ -1607,6 +1619,7 @@ void main(){
   else k=vec3(texture(uA,uv+c*uX.w).r,texture(uA,uv).g,texture(uA,uv-c*uX.w).b);
   vec3 h=texture(uB,uv).rgb*uZ.w; float hm=max(h.r,max(h.g,h.b)); k=(k+h)/(1.+2.1*smoothstep(.10,1.,hm)+1.3*max(0.,hm-.5)); // where a lot of light has gathered the eye narrows, so late storms stay readable
   float km=max(k.r,max(k.g,k.b)); if(km>1.) k*=(1.+.42*log(km))/km; // too bright keeps its colour instead of turning white
+  if(uY.w>0.) k/=1.+uY.w*exp(-dot(c*as,c*as)*80.)*2.2*max(0.,dot(k,vec3(.3,.59,.11))-.30); // and narrower still right where you are
   float g=texture(uN,uv*as*2.3).a*.5+texture(uN,uv*as*vec2(9.,14.)).a*.5; k*=.90+.2*g;
   k*=1.-uX.z*smoothstep(.36,1.02,r); k=mix(k,vec3(dot(k,vec3(.3,.59,.11))),uZ.y);
   k=k*(2.51*k+.03)/(k*(2.43*k+.59)+.14); k=pow(clamp(k,0.,1.),vec3(1./2.2));
@@ -2419,7 +2432,7 @@ void main(){
     const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; G.coarse = lite ? 1.5 : 1; /* a phone draws a hundred ghosts an inch tall: carve those a little rougher, never the five */ mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 24); mk('chief', 12); mk('sword', 170); ['yao', 'bing', 'idol'].forEach((k) => mk(k, 200)); mk('jiang', 60); mk('vajra', 30); mk('dao', 50); mk('marshal', 12); G.coarse = 1; mk('bell', 4); N.models.HOARD.forEach((k) => mk(k, 3)); mk('tome', 2); mk('zhang', 3); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); // who comes for you: ghosts, spirits, soldiers, idols
     SETS = [['imp', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['yao', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['bing', 'jiang', 'vajra', 'dao', 'drum', 'marshal'], ['idol', 'jiang', 'vajra', 'dao', 'drum', 'marshal']].map((L) => L.map((k) => MS[k]));
     CROWD = ['imp', 'lancer', 'brute', 'lamp', 'yao', 'bing', 'idol', 'jiang', 'vajra', 'dao'].map((k) => MS[k]); CAPS = [MS.chief, MS.marshal]; THINGS = ['drum', 'tome', 'zhang'].concat(N.models.HOARD).map((k) => MS[k]);
-    part = pbuf(PMAX); decal = pbuf(300); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(900); topS = strip(3600);
+    part = pbuf(PMAX); decal = pbuf(420); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(900); topS = strip(3600);
     const w = lite ? 512 : 1024; W = [G.target(w, w), G.target(w, w)]; W.n = w; [0, 1].forEach((i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, W[i].b); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); });
   }
   let SETS, CROWD, CAPS, THINGS, HM, decal, signs, stampBuf, glowS, clothS, topS;
@@ -2621,7 +2634,7 @@ void main(){
       }
       case 'lock': if (e.show) { spark(e.x, 0.6, e.z, 8, 7, GOLD, 3); puff(e.x, 0.6, e.z, C.spot * 0.8, 0, 0, 0, 11, GOLD, 0.25, { grow: 3, a: 0.25, k: 1.6 }); } break;
       case 'warn': light(0, e.x, 3, e.z, e.safe ? 1 : 2, [1, 0.1, 0.05]); if (!e.safe) shake(0.12); break;
-      case 'lead': bolt([e.x + rr(-5, 5), 44, e.z - 12], [e.x, 1.2, e.z], 0.2, 0.2, GOLD, { k: 5, amp: 2.2, n: 24, forks: 2 }); puff(e.x, 1.4, e.z, 2.6, 0, 0, 0, 7, GOLD, 0.16, { k: 2 }); fx.radial = 0.09; fx.dim = 0.35; break; // it has you; there's a blink left
+      case 'lead': bolt([e.x + rr(-5, 5), 44, e.z - 12], [e.x, 1.2, e.z], 0.2, 0.2, GOLD, { k: 5, amp: 2.2, n: 24, forks: 2 }); puff(e.x, 1.4, e.z, 2.6, 0, 0, 0, 7, GOLD, 0.16, { k: 2 }); fx.radial = 0.05; fx.dim = 0.35; break; // it has you; there's a blink left
       case 'strike': {
         const n = e.n, c = e.perfect ? [1.0, 0.86, 0.55] : g, big = Math.min(1, n / 16), cool = [0.62, 0.80, 1.0];
         bolt([e.x + rr(-7, 7), 46, e.z - 14], [e.x, 0, e.z], 1.15 + big * 0.7, 0.36, c, { k: 5, amp: 2.4, n: 26, forks: 6 }); bolt([e.x + rr(-9, 9), 44, e.z - 12], [e.x, 0, e.z], 0.42, 0.26, WHITE, { k: 5, amp: 3.2, n: 24, forks: 3, delay: 0.02 }); bolt([e.x + rr(-9, 9), 44, e.z - 12], [e.x, 0, e.z], 0.36, 0.3, c, { k: 4, amp: 4, n: 22, delay: 0.06 });
@@ -2633,7 +2646,7 @@ void main(){
       case 'kill': case 'hit': {
         const f = e.f, h = e.how; if (h === 'ring') bolt([f.x + rr(-2.5, 2.5), 17, f.z - 6], [f.x, 0.8, f.z], 0.24, 0.2, GOLD, { k: 3, amp: 1.4, n: 9 }); else if (h === 'band') { const c = f.chief; bolt([c.x, 1.6, c.z], [f.x, 1.1, f.z], 0.17, 0.2, V.sealC || GOLD, { k: 3.4, amp: 0.9, n: 8 }); } else if (h === 'line' && R() < 0.5) bolt([f.x + rr(-1.5, 1.5), 9, f.z - 3], [f.x, 0.8, f.z], 0.15, 0.14, g, { k: 2.4, amp: 0.8, n: 7 });
         V.lastHit = { x: f.x, z: f.z }; shake(f.k === 2 || f.k > 3 ? 0.6 : 0.2 + Math.min(0.25, V.chain * 0.012)); V.chain++;
-        if (e.t === 'kill') { corpses.push({ x: f.x, z: f.z, yaw: f.yaw, k: f.k, m: f.m, ph: f.ph, t: 0 }); const dx = f.x - p.x, dz = f.z - p.z, l = Math.hypot(dx, dz) || 1; burst(f.x, f.z, f.k, h, V.chain, dx / l, dz / l); if (f.k > 3) { V.sealC = KC[(e.f.walk || 'ring')]; light(0, f.x, 4, f.z, 6, g); fx.dim = 0.2; fx.flash = 0.10; fx.chroma = 0.02; puff(f.x, 1, f.z, 1, 0, 0, 0, 11, g, 0.7, { grow: 24, a: 0.3, k: 2.4 }); } } else spark(f.x, 1.6, f.z, 9, 11, WHITE, 4);
+        if (e.t === 'kill') { corpses.push({ x: f.x, z: f.z, yaw: f.yaw, k: f.k, m: f.m, ph: f.ph, t: 0 }); const dx = f.x - p.x, dz = f.z - p.z, l = Math.hypot(dx, dz) || 1; burst(f.x, f.z, f.k, h, V.chain, dx / l, dz / l); if (f.k > 3) { V.sealC = KC[(e.f.walk || 'ring')]; light(0, f.x, 4, f.z, 6, g); fx.dim = 0.2; fx.flash = 0.10; fx.chroma = 0.02; puff(f.x, 1, f.z, 1, 0, 0, 0, 11, g, 0.7, { grow: 24, a: 0.3, k: 2.4 }); } } else { spark(f.x, 1.6, f.z, 12, 12, WHITE, 4); puff(f.x, 0.8, f.z, 0.5, 0, 0, 0, 11, [0.75, 0.9, 1.1], 0.24, { grow: 9, a: 0.25, k: 1.5 }); }
         break;
       }
       case 'sweep': corpses.push({ x: e.f.x, z: e.f.z, yaw: e.f.yaw, k: e.f.k, m: e.f.m, ph: e.f.ph, t: 0 }); burst(e.f.x, e.f.z, e.f.k, 'sweep', S.foes.length, 0, 0); break;
@@ -2673,7 +2686,7 @@ void main(){
   /** J, five ways. */
   function jay(e, S) {
     const p = S.p, g = pal.glow, dust = (x, z, n, dx, dz) => { for (let i = 0; i < n; i++) puff(x + rr(-0.7, 0.7), rr(0.1, 1), z + rr(-0.7, 0.7), rr(0.4, 0.9), -dx * rr(1, 6) + rr(-2, 2), rr(0, 2), -dz * rr(1, 6) + rr(-2, 2), 2, [0.75, 0.78, 0.8], rr(0.3, 0.6), { grow: 2, a: 0.5, drag: 3 }); };
-    fx.radial = Math.max(fx.radial, 0.05); stamp(e.x, e.z, 2.4, 0.8, 0, 0);
+    fx.radial = Math.max(fx.radial, 0.02); stamp(e.x, e.z, 2.4, 0.8, 0, 0);
     if (e.who === 'shade') { fx.fov = 0.6; ink(e.x, e.z, 14); ink(p.x, p.z, 10); puff(e.x, 0.6, e.z, 0.6, 0, 0, 0, 11, DUSK, 0.45, { grow: 11, a: 0.25, k: 2.2 }); puff(p.x, 1.4, p.z, 2.6, 0, 0, 0, 7, DUSK, 0.18, { k: 2 }); V.pale = 0.7; return; }
     if (e.who === 'bell') { V.bell = { t: 0, x: e.x, z: e.z }; dust(e.x, e.z, 10, 0, 0); puff(e.x, 0.5, e.z, 1.4, 0, 0, 0, 11, GOLD, 0.28, { grow: 6, a: 0.3, k: 1.8 }); shake(0.22); return; }
     if (e.who === 'bloom') { petals(e.x, e.z, 34, 8, e.dx * 7, e.dz * 7); puff(e.x, 0.8, e.z, 0.8, 0, 0, 0, 11, PINK, 0.4, { grow: 10, a: 0.2, k: 1.6 }); fx.fov = 0.7; return; }
@@ -2687,12 +2700,12 @@ void main(){
   function kay(e, S) {
     const p = S.p, g = pal.glow;
     switch (e.t) {
-      case 'blade': V.edge = []; if (e.pass > 1) { fx.radial = 0.07; shake(0.2); } spark(e.x, 1, e.z, 12, 12, WHITE, 5); puff(e.x, 1, e.z, 1.6, 0, 0, 0, 7, WHITE, 0.16, { k: 2.4 }); break;
+      case 'blade': V.edge = []; if (e.pass > 1) { fx.radial = 0.04; shake(0.2); } spark(e.x, 1, e.z, 12, 12, WHITE, 5); puff(e.x, 1, e.z, 1.6, 0, 0, 0, 7, WHITE, 0.16, { k: 2.4 }); break;
       case 'catch': V.pale = 0.8; hoop(p.x, p.z, 5, SPARK, 0.3, 2.6); spark(p.x, 1.4, p.z, 16, 15, SPARK, 6); puff(p.x, 1.4, p.z, 3, 0, 0, 0, 8, SPARK, 0.22, { grow: 6, k: 3 }); fx.fov = 0.8; break;
       case 'fumble': puff(p.x, 1.6, p.z, 0.8, 0, 0, 0, 8, [0.5, 0.5, 0.55], 0.25, { k: 1.4, grow: 2 }); break;
       case 'home': puff(p.x, 1.4, p.z, 1.5, 0, 0, 0, 8, WHITE, 0.17, { k: 2, grow: -3 }); break;
       case 'flourish': shake(0.5); fx.flash = Math.max(fx.flash, 0.08); for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; bolt([p.x + Math.cos(a) * 0.8, 1, p.z + Math.sin(a) * 0.8], [p.x + Math.cos(a) * 5.6, 0.8, p.z + Math.sin(a) * 5.6], 0.2, 0.2, WHITE, { k: 3.4, amp: 0.15, n: 4 }); } break;
-      case 'swap': ink(e.x, e.z, 14); ink(e.x1, e.z1, 14); hoop(e.x, e.z, 5, DUSK, 0.4); hoop(e.x1, e.z1, 5, DUSK, 0.4); [0.5, 0.16].forEach((w, i) => bolt([e.x, 1.1, e.z], [e.x1, 1.1, e.z1], w, 0.34, i ? WHITE : DUSK, { k: 4.6, amp: i ? 0.25 : 0.7, n: 20 })); V.rush = 0.55; V.pale = 0.8; fx.radial = 0.10; fx.chroma = 0.018; stamp(e.x, e.z, 3, 1, 0, 1); break;
+      case 'swap': ink(e.x, e.z, 14); ink(e.x1, e.z1, 14); hoop(e.x, e.z, 5, DUSK, 0.4); hoop(e.x1, e.z1, 5, DUSK, 0.4); [0.5, 0.16].forEach((w, i) => bolt([e.x, 1.1, e.z], [e.x1, 1.1, e.z1], w, 0.34, i ? WHITE : DUSK, { k: 4.6, amp: i ? 0.25 : 0.7, n: 20 })); V.rush = 0.55; V.pale = 0.8; fx.radial = 0.06; fx.chroma = 0.018; stamp(e.x, e.z, 3, 1, 0, 1); break;
       case 'gone': ink(e.x, e.z, 12); if (e.boom) { bolt([e.x + rr(-3, 3), 40, e.z - 10], [e.x, 0, e.z], 0.6, 0.3, DUSK, { k: 5, amp: 2, n: 20, forks: 3 }); light(1, e.x, 3, e.z, 4, DUSK); } break;
       case 'dome': V.bell = null; shake(0.7); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); hoop(e.x, e.z, 9, GOLD, 0.5, 3); spark(e.x, 1, e.z, 30, 18, GOLD, 5); break;
       case 'domeEnd': shake(0.8); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); break;
@@ -2795,7 +2808,7 @@ void main(){
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, U);
 
     /* ---- gather ---- */
-    decal.n = signs.n = 0; const dq = (x, z, r, ty, c, a, k, y) => { if (decal.n >= decal.cap) return; const d = decal.data, i = decal.n++ * 20; d.fill(0, i, i + 20); d[i] = x; d[i + 1] = y || 0.25; d[i + 2] = z; d[i + 3] = r; d[i + 8] = c[0]; d[i + 9] = c[1]; d[i + 10] = c[2]; d[i + 11] = a || 0; d[i + 12] = ty; d[i + 14] = k; };
+    decal.n = signs.n = 0; const dq = (x, z, r, ty, c, a, k, y, w) => { if (decal.n >= decal.cap) return; const d = decal.data, i = decal.n++ * 20; d.fill(0, i, i + 20); d[i] = x; d[i + 1] = y || 0.25; d[i + 2] = z; d[i + 3] = r; d[i + 8] = c[0]; d[i + 9] = c[1]; d[i + 10] = c[2]; d[i + 11] = a || 0; d[i + 12] = ty; d[i + 14] = k; d[i + 15] = w || 0; };
     [glowS, clothS, topS].forEach((b) => { b.n = 0; b.o = 0; }); Object.keys(MS).forEach((k) => { MS[k].n = 0; });
     if (MS.peaks) MS.peaks.put(0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1);
     foes(S, fdt, dq); hero(S, dt, fdt, dq, o); arts(S, dt, fdt, dq); trails(S, dt); drawBolts(hold ? dt * 0.35 : fdt); drawFuses(hold ? dt : fdt); drawBeams(hold ? dt : fdt); drawBurns(hold ? dt : fdt); rings(S, dt, fdt); reading(S, dt, dq); grounds(S, fdt, dq); relics(S, dt, fdt, dq); marks(S, dq); if (V.up) ascend(S, dt); if (V.scroll) painting(dt); if (V.child) kid(V.child, dq);
@@ -2822,7 +2835,7 @@ void main(){
     blooms.forEach((b, i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, b.b); gl.viewport(0, 0, b.w, b.h); gl.bindTexture(gl.TEXTURE_2D, src.t); gl.uniform2f(PG.down.u.uP, 1 / src.w, 1 / src.h); gl.uniform1f(PG.down.u.uK, i ? 0 : 0.92); tri(); src = b; });
     use('up'); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = blooms.length - 1; i > 0; i--) { const a = blooms[i], b = blooms[i - 1]; gl.bindFramebuffer(gl.FRAMEBUFFER, b.b); gl.viewport(0, 0, b.w, b.h); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform2f(PG.up.u.uP, 1 / a.w, 1 / a.h); gl.uniform1f(PG.up.u.uK, 0.85); tri(); } gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, T.w, T.h); const u = PG.print.u; use('print'); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, (blooms[0] || T.sc).t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T.sc.t);
-    const pc = V.project(p.x, 1.2, p.z) || [V.w / 2, V.h / 2]; gl.uniform4f(u.uX, fx.x, fx.flash, fx.vign + fx.charge * 0.22 + S.fk * 0.25, fx.chroma); gl.uniform4f(u.uY, pc[0] / V.w, 1 - pc[1] / V.h, fx.radial, 0); gl.uniform4f(u.uZ, V.w / V.h, Math.min(1, fx.desat + S.fk * 0.35), Math.max(fx.hurt * 0.75, o.low || 0), blooms.length && !cut ? 0.20 : 0); gl.uniform4f(u.uC, fx.fadeC[0], fx.fadeC[1], fx.fadeC[2], fx.fade > 0.01 ? Math.min(1, fx.fade * 1.15) : 0); tri();
+    const pc = V.project(p.x, 1.2, p.z) || [V.w / 2, V.h / 2]; gl.uniform4f(u.uX, fx.x, fx.flash, fx.vign + fx.charge * 0.22 + S.fk * 0.25, fx.chroma); gl.uniform4f(u.uY, pc[0] / V.w, 1 - pc[1] / V.h, fx.radial, look.mode === 'play' && !S.tut && S.phase !== 'rise' ? clamp((S.realm - 3) / 4, S.phase === 'trib' ? 1 : 0, 1) : 0); gl.uniform4f(u.uZ, V.w / V.h, Math.min(1, fx.desat + S.fk * 0.35), Math.max(fx.hurt * 0.75, o.low || 0), blooms.length && !cut ? 0.20 : 0); gl.uniform4f(u.uC, fx.fadeC[0], fx.fadeC[1], fx.fadeC[2], fx.fade > 0.01 ? Math.min(1, fx.fade * 1.15) : 0); tri();
   };
   function use(k) { gl.useProgram(PG[k].p); }
   function us(f) { N.HEROES.forEach((h) => { if (HM[h].n) f(HM[h]); }); }
@@ -2842,7 +2855,8 @@ void main(){
     S.foes.forEach((f) => {
       if (f.dead) return; f.mk = (f.mk || 0) + ((f.mark ? 1 : 0) - (f.mk || 0)) * damp(16, fdt); const y = f.k === 4 ? 2.75 + Math.sin(time * 1.4 + f.ph) * 0.3 : 0.22 + Math.sin(time * 3.1 + f.ph) * 0.11, sc = f.k === 2 ? 1.05 : f.k === 4 ? 1.12 : f.k === 5 ? 1.18 : 1.16;
       const lunge = f.k === 1 && f.st === 2, back = f.k === 1 && f.st === 1, held = f.loop ? 1 : 0, jx = held ? Math.sin(time * 61 + f.ph * 7) * 0.05 : 0;
-      const Q = f.m || (f.m = SETS[N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, f.fl * 0.85, gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
+      const Q = f.m || (f.m = SETS[N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, Math.max(f.fl * 0.85, f.hp < f.hp0 && !f.sigs ? 0.14 : 0), gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
+      if (f.hp0 > 1 && !f.sigs) { const last = f.hp <= 1; if (last || f.hp < f.hp0 || !f.chief || f.loose || f.chief.dead) dq(f.x, f.z, f.r * 1.3 + 0.4, 15, last ? [1.3, 0.34, 0.08] : [0.36, 0.50, 0.66], 0, f.hp, 0.25, f.hp0); if (f.hp < f.hp0 && R() < fdt * 5) puff(f.x + rr(-0.4, 0.4), rr(0.8, 2), f.z + rr(-0.4, 0.4), rr(0.05, 0.09), 0, rr(1, 3), 0, 1, [1, 0.45, 0.12], 0.4, { k: 3 }); } // a thick skin: a ring at its feet with a piece for every hit it still takes, and red once there's only one left
       if (R() < fdt * 4) stamp(f.x, f.z, f.r * 1.7, 0.12, 0, 0);
       if (f.mk > 0.5 && R() < fdt * (2 + fx.charge * 9)) puff(f.x + rr(-0.4, 0.4), rr(0.5, 2), f.z + rr(-0.4, 0.4), rr(0.03, 0.05), rr(-3, 3), rr(1, 5), rr(-3, 3), 1, pal.glow, rr(0.1, 0.24), { k: 4 });
       if (f.keen && !f.loop) { const o = back || lunge ? 0.18 + 0.5 * Math.abs(Math.sin(time * 22)) : 0.42, h = f.yaw, b = back || lunge ? 2.6 : 1.2; [-1, 1].forEach((s) => { const a = h + s * o; P[0] = f.x - Math.sin(a) * 0.5; P[1] = 1.5; P[2] = f.z - Math.cos(a) * 0.5; P[3] = f.x + Math.sin(a) * 1.75; P[4] = 1.5; P[5] = f.z + Math.cos(a) * 1.75; ribbon(topS, 2, (i) => 0.11 * (1 - i * 0.6), () => set(1.0 * b, 0.16 * b, 0.22 * b, 0.3), 0, true); }); } // shears
@@ -2868,6 +2882,7 @@ void main(){
     const mv = Math.hypot(p.vx, p.vz) * (dash ? 2.4 : 1); if (!o.still && S.hold <= 0) { const n = dash ? 3 : 1; for (let i = 0; i < n; i++) stamp(p.x - p.hx * i * 0.5, p.z - p.hz * i * 0.5, 1.75, (0.55 * mv * fdt) / n + 0.6 * fdt, 0, 1.5 * fdt); }
     if (sp > 0.5 && R() < fdt * 34) { const s = R() < 0.5 ? 1 : -1; puff(p.x - p.hx * 1.4, 0.25, p.z - p.hz * 1.4, rr(0.3, 0.6), -p.hz * s * rr(1, 4) + p.vx * 0.15, rr(0.4, 2), p.hx * s * rr(1, 4) + p.vz * 0.15, 2, [0.72, 0.76, 0.78], rr(0.35, 0.7), { grow: 1.6, a: 0.42, drag: 2 }); }
     if (p.live > 0 && !o.still && R() < dt * 50) { const a = R() * TAU; bolt([p.x, 1.6, p.z], [p.x + Math.cos(a) * 2.2, rr(0.2, 2.6), p.z + Math.sin(a) * 2.2], 0.09, 0.1, GOLD, { k: 3, amp: 0.5, n: 6 }); }
+    if (!o.still && look.mode === 'play' && !S.tut && S.phase !== 'rise') { const k = clamp((S.realm - 3) / 4, S.phase === 'trib' ? 1 : 0, 1) * (1 - V.mist); if (k > 0) { arc(p.x, 0.4, p.z, 1.8, 0, TAU, 0.26, [0.01, 0.012, 0.03], k, glowS, 0.62 * k); arc(p.x, 0.4, p.z, 1.8, 0, TAU, 0.085, [1.5, 1.45, 1.2], k, glowS, 0.8 * k); } } // where you are, however loud it gets
     // scarf and hair, thrown about by the turn
     const c = Math.cos(yaw), s = Math.sin(yaw), at = ([x, h, z]) => { const rx = x * Math.cos(V.roll) - h * Math.sin(V.roll), ry = x * Math.sin(V.roll) + h * Math.cos(V.roll); return [p.x + (rx * c + z * s) * 1.16, y + ry * 1.16, p.z + (-rx * s + z * c - ry * look.lean) * 1.16]; };
     if (dt > 0) { const wx = -p.vx * 3.2 + Math.sin(time * 5) * 14, wz = -p.vz * 3.2 + Math.cos(time * 4.3) * 14; [[at(wear.at[0]), 9], [at(wear.at[1]), 3]].forEach(([a, lift], i) => { const n = Math.max(1, Math.round(Math.min(dt, 0.034) / 0.008)); for (let j = 0; j < n; j++) pull(cloth[i], a[0], a[1], a[2], wx + p.hz * Math.sin(time * 13 + i * 2.4) * 30, lift + Math.sin(time * 9 + i * 2) * 22, wz - p.hx * Math.sin(time * 13 + i * 2.4) * 30, dt / n); }); }
@@ -2883,7 +2898,7 @@ void main(){
   /** The pearl: a dull bead while it fills, a small sun when it's ready. */
   function bead(S, dt, off, more) {
     const p = S.p, q = S.pearl; if (!more) { V.bead = mix(V.bead || 0, q.on ? 1 : q.c ? 0.34 : 0.10, damp(9, dt)); V.orbit = (V.orbit || 0) + dt * (1.6 + V.bead * 1.8); } const k = V.bead, a = V.orbit + (off || 0), x = p.x + Math.cos(a) * 1.75, z = p.z + Math.sin(a) * 1.75, y = 1.45 + Math.sin(a * 0.7) * 0.25;
-    puff(x, y, z, 0.18 + k * 0.16, 0, 0, 0, 7, [1, 0.92, 0.7], 0.034, { k: 1.4 + k * 6 }); puff(x, y, z, 0.4 + k * 0.85, 0, 0, 0, 7, GOLD, 0.034, { k: 0.3 + k * 1.5 }); if (k < 0.2) return;
+    puff(x, y, z, 0.18 + k * 0.16, 0, 0, 0, 7, [1, 0.92, 0.7], 0.034, { k: 1.4 + k * 6 }); puff(x, y, z, 0.4 + k * (N.has(S, 'three') ? 0.35 : 0.7), 0, 0, 0, 7, GOLD, 0.034, { k: 0.3 + k * (N.has(S, 'three') ? 0.6 : 1.2) }); if (k < 0.2) return;
     const n = 9; for (let i = 0; i <= n; i++) { const b = a - (1 - i / n) * (0.5 + k); P[i * 3] = p.x + Math.cos(b) * 1.75; P[i * 3 + 1] = y; P[i * 3 + 2] = p.z + Math.sin(b) * 1.75; } ribbon(glowS, n + 1, (i, u) => 0.11 * u * k, (i, u) => set(GOLD[0] * 2.4 * u * k, GOLD[1] * 2.4 * u * k, GOLD[2] * 2.4 * u * k, 0), 0);
   }
   /** Your ground: a ring, a ring inside it, eight bars like the marks round a compass, and thunder walking about. All of it thin and low, so nothing on it is ever hard to see. */
@@ -3448,14 +3463,14 @@ void main(){
     const p = S.p, st = S.stat, sweep = (id, v) => { v = Math.round(clamp(v, 0, 1) * 60) / 60; if (seen[id + 'c'] !== v) { seen[id + 'c'] = v; $(id).style.setProperty('--c', v); } };
     const k = N.k(S), able = k === 'go' || k === 'catch', dome = p.dome > 0;
     sweep('bJ', p.ch > 0 ? 0 : p.cdT / st.jcd); cls('bJ', 'now', !dome && p.ch > 0 && (S.pend > 0 || held[0] === 'j' || (S.D.show && N.jay(S)))); cls('bJ', 'out', p.ch < 1);
-    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0); cls('bK', 'out', !able && !dome); cls('bK', 'hot', !!held || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut);
+    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0); cls('bK', 'out', !able && !dome); cls('bK', 'hot', held[0] === 'k' || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut);
     if (st.dashes > 1 && seen.pips !== p.ch) { seen.pips = p.ch; [...$('bJ').querySelectorAll('s')].forEach((q, i) => { q.className = i < p.ch ? 'f' : ''; }); }
   }
   /** The four shapes along the bottom: dark until you've met them, lit while your line spells them. */
   function arts(force) {
     const el = $('arts'); cls('arts', 'off', !!S.tut && S.tut !== 'ring'); const open = N.open(S), up = (k) => Object.keys(N.UPOF).reduce((a, u) => a + (N.UPOF[u] === k ? S.up[u] || 0 : 0), 0), key = N.SHAPES.map((k) => (open.includes(k) ? 'o' : '') + (S.known.includes(k) ? 'k' : '') + up(k)).join() + opt.lang + S.realm + Object.keys(N.GIFT).map((k) => S.up[k] || 0), gifts = Object.keys(N.GIFT).filter((k) => S.realm >= N.GIFT[k]);
     if (force || seen.arts !== key) { seen.arts = key; el.innerHTML = N.SHAPES.map((k) => '<div class="art' + (S.known.includes(k) ? '' : ' un') + (open.includes(k) ? '' : ' off') + '">' + N.icon(k) + '<span>' + '<i></i>'.repeat(up(k)) + '</span></div>').join('') + gifts.map((k) => '<div class="art gift ' + k + '"><b>' + N.upText(k).g + '</b><span>' + '<i></i>'.repeat(S.up[k] || 0) + '</span></div>').join(''); seen.artOn = seen.giftOn = ''; }
-    { const lit = gifts.map((k) => +(k === 'pearl' ? S.pearl.on : k === 'soul' ? !!S.soul && S.soul.out > 0 : S.fields.length > 0)), w = lit.join(); if (seen.giftOn !== w) { seen.giftOn = w; lit.forEach((v, i) => el.children[N.SHAPES.length + i].classList.toggle('on', !!v)); } }
+    { const lit = gifts.map((k) => +(k === 'pearl' ? S.pearl.on : k === 'soul' ? !!S.soul && S.soul.out > 0 : k === 'rift' ? S.rifts.length > 0 : k === 'titan' ? !!S.titan : S.fields.length > 0)), w = lit.join(); if (seen.giftOn !== w) { seen.giftOn = w; lit.forEach((v, i) => el.children[N.SHAPES.length + i].classList.toggle('on', !!v)); } }
     const on = S.read && !S.tut ? S.read.kinds : S.read && S.tut === 'ring' ? S.read.kinds.filter((k) => k === 'ring') : [], q = on.join(); if (seen.artOn !== q) { seen.artOn = q; N.SHAPES.forEach((k, i) => el.children[i].classList.toggle('on', on.includes(k))); }
   }
   /** Captains, treasures and manuals out of sight still show at the edge of the screen. */
@@ -3588,7 +3603,7 @@ void main(){
       case 'ring': if (e.L.n) A.play('ring', e.L.n); if (e.snap && e.L.n > 2 && !snapTold && !S.tut && meta.life === 1) { snapTold = true; say(s('t_snap'), '', 4); } if (e.L.n && !e.snap) pop(s('caught', { n: e.L.n }), e.L.x, 1.5, e.L.z, 26 * unit(), 'g'); break;
       case 'strike': A.play('strike', e); if (dev === 'touch' && navigator.vibrate) try { navigator.vibrate(e.dodged ? 22 : 60); } catch (x) { /* no */ }
         if (e.dodged) { misses = 0; if (e.by !== 'out' && e.by !== 'dome' && !meta.k['j_' + S.hero]) { meta.k['j_' + S.hero] = 1; save(); } if (e.perfect && !e.kinds.length && !S.tut) pop(s('close'), p.x, 3.4, p.z, 34 * unit(), 'g'); } else if (!S.tut) { misses++; if (misses === 2 && meta.life === 1) say(tip(S.D.show ? 't_late' : 't_blind'), '', 4); } break;
-      case 'sweep': earn(); break; case 'kill': earn(); if (e.how === 'ram') { A.play('ram'); A.play('kill'); } else A.play('kill', { big: e.f.k === 2 || e.f.k > 3 }); break; case 'hit': A.play('hit'); break;
+      case 'sweep': earn(); break; case 'kill': earn(); if (e.how === 'ram') { A.play('ram'); A.play('kill'); } else A.play('kill', { big: e.f.k === 2 || e.f.k > 3 }); break; case 'hit': A.play('hit'); if (!auto && !meta.k.tough && !S.tut && e.f.k < 4 && e.f.k !== 2 && !line.p) { meta.k.tough = 1; save(); say(s('t_tough'), s('t_tough2'), 6); } break;
       case 'tally': { A.play('tally', e.n); const K = e.dodged && !S.tut ? e.kinds : [], u = unit(), top = K.length > 1 ? [s('many')[K.length] + '  ×' + Math.round(e.mult * 10) / 10, 'g', (30 + K.length * 6) * u] : K.length && !e.seals ? [N.shapeText(K[0]).n, K[0], 31 * u] : null; // the spell's name sits on top of its count
         if (K.length > 1) A.play('many', K.length); if (e.n >= 2) pop(s('hitN', { n: e.n }), e.x, 3.2, e.z, (30 + Math.min(62, e.n * 3.1)) * u, e.n >= 10 ? 'g big' : 'n big', top); else if (top) pop(top[0], e.x, 3.6, e.z, top[2], 'big ' + top[1]); } break;
       case 'hurt': A.play('hurt'); pop(s('lost', { n: yrs(e.v) }), p.x, 2.8, p.z, 27 * unit(), 'r'); kick('life', 'ouch'); break; case 'ward': A.play('ward'); pop(s('ward'), p.x, 2.8, p.z, 26 * unit(), 'g'); break;

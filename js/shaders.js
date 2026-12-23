@@ -209,6 +209,8 @@ void main(){
     float red=smoothstep(.045,.015,abs(max(abs(p.x)/.60,abs(p.y)/.93)-.86)*.75), g=glyph((p+vec2(0.,.04))/.60,vK.w)*.60, ink=smoothstep(.125,.075,g+n*.05); float tag=step(.70,p.y)*step(abs(p.x),.12);
     vec3 b=vec3(.93,.70,.24)*(.92+n*.35); b=mix(b,vec3(.60,.05,.03),max(red*.8,tag)); b=mix(b,vec3(.34,.012,.008),ink); b*=.62+.38*lit.rgb+.25*CHARGE;
     vec3 h=c*(.55+exp(-g*7.)*2.4)+vec3(.10,.08,.04); h=mix(h,vec3(2.6)+c*2.,ink); float fl=smoothstep(.0,1.,m); b=mix(b,h,fl); if(CUT>.5) b=mix(vec3(1.3),vec3(0.),max(ink,red)); o=vec4(b*a,a); }
+  else if(ty>14.5){ // a thick skin: one piece of the ring for every hit it still takes
+    float k=fract(atan(vU.y,vU.x)*.15915+.25)*vK.w, f=abs(fract(k)-.5), s=smoothstep(.13,.05,abs(r-.82))*smoothstep(.47,.40,f), on=step(floor(k)+.5,vK.z); o=vec4(c*s*mix(.10,1.,on),s*mix(.35,.85,on)); }
   else if(ty>13.5){ // the shape itself, burned into the clouds
     float g=glyph(vU/.92,vK.z)*.92, w=.055+.05*(1.-a), s=smoothstep(w,w*.35,g)+exp(-g*13.)*.55; s*=(1.-a)*(1.-a)*smoothstep(1.,.86,max(abs(vU.x),abs(vU.y))); o=vec4(c*s,0.); }
   else { // a warning on the ground: fills up, then it lands
@@ -244,6 +246,7 @@ void main(){
   else k=vec3(texture(uA,uv+c*uX.w).r,texture(uA,uv).g,texture(uA,uv-c*uX.w).b);
   vec3 h=texture(uB,uv).rgb*uZ.w; float hm=max(h.r,max(h.g,h.b)); k=(k+h)/(1.+2.1*smoothstep(.10,1.,hm)+1.3*max(0.,hm-.5)); // where a lot of light has gathered the eye narrows, so late storms stay readable
   float km=max(k.r,max(k.g,k.b)); if(km>1.) k*=(1.+.42*log(km))/km; // too bright keeps its colour instead of turning white
+  if(uY.w>0.) k/=1.+uY.w*exp(-dot(c*as,c*as)*80.)*2.2*max(0.,dot(k,vec3(.3,.59,.11))-.30); // and narrower still right where you are
   float g=texture(uN,uv*as*2.3).a*.5+texture(uN,uv*as*vec2(9.,14.)).a*.5; k*=.90+.2*g;
   k*=1.-uX.z*smoothstep(.36,1.02,r); k=mix(k,vec3(dot(k,vec3(.3,.59,.11))),uZ.y);
   k=k*(2.51*k+.03)/(k*(2.43*k+.59)+.14); k=pow(clamp(k,0.,1.),vec3(1./2.2));
