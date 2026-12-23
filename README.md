@@ -28,6 +28,7 @@
 - **五境一局，约 8 分钟：** 炼气、筑基、金丹、元婴、化神，渡过第五场天劫就白日飞升。
 - **越往后越快：** 境界越高，预警越短，技能冷却也越短。
 - **五个英雄，各有各的 J 和 K：** 一线（剑）、半影（影）、不响（钟）、采采（花）、惊蛰（雷）。
+- **鬼怪只要死了就算经验，** 雷劈的、钟弹回去的都一样。
 - **寿元就是血条。** 用完了可以向来世借，欠的由下一世来还。
 - **三档难度：** 红圈预警从半秒、0.2 秒到完全没有。
 
@@ -56,6 +57,7 @@ The bolt picks the spot you're heading for. Turn away in time and let the ghosts
 - **Five realms in about eight minutes.** Survive the fifth storm and you ascend.
 - **It keeps getting quicker.** Every realm gives you less warning, and brings your skills back sooner.
 - **Five heroes,** each with a J and a K of their own.
+- **Every ghost that dies counts as XP,** however it died.
 - **Your years are your health.** Run out and you can borrow from your next life, which has to pay it back.
 - **Three difficulty levels,** from half a second of warning to none at all.
 
@@ -73,6 +75,7 @@ No dependencies and no asset files: a hand-written WebGL2 renderer, with every m
 
 - `index.html` 直接打开就能玩 / open it to play
 - `js/core.js` 规则与数值 / rules and numbers · `js/view.js` 画面 / drawing · `js/audio.js` 声音 / sound · `js/text.js` 双语文案 / both languages
+- `js/sculpt.js` 建模工具 / modelling tools · `js/heroes.js` 英雄 / heroes · `js/ghosts.js` 鬼怪 / ghosts · `js/land.js` 山石 / peaks
 - `python3 tools/build.py` 打包成单文件和 itch.io 用的 zip / packs one file and a zip for itch.io in `dist/`
 - `tools/bots.js` 机器人试玩，用来调平衡 / bots that play the game, for balancing
 

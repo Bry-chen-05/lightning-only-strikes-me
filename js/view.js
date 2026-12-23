@@ -31,11 +31,11 @@
   const DUSK = [0.46, 0.20, 1.0], SOUL = [0.60, 0.26, 1.0], PINK = [1.0, 0.36, 0.52], SPARK = [1.0, 0.90, 0.42];
   /** What trails behind each of the five: what colour their line runs to, what flutters off them, and where it's tied on. */
   const WEAR = {
-    sword: { line: null, a: [0.80, 0.05, 0.03], b: [0.022, 0.022, 0.03], at: [[0.10, 1.40, -0.10], [-0.12, 1.38, -0.08], [0, 1.86, -0.16]] },
-    shade: { line: DUSK, a: [0.26, 0.08, 0.66], b: [0.72, 0.72, 0.70], at: [[0.16, 1.34, -0.24], [-0.16, 1.34, -0.24], [0, 1.02, -0.70]] },
-    bell: { line: [1.0, 0.58, 0.22], a: [0.80, 0.30, 0.05], b: null, at: [[0.34, 0.86, -0.34], [-0.34, 0.86, -0.34], [0, 0, 0]] },
-    bloom: { line: PINK, a: [1.0, 0.34, 0.46], b: null, at: [[0.20, 1.80, -0.06], [-0.20, 1.80, -0.06], [0, 0, 0]] },
-    storm: { line: SPARK, a: [0.92, 0.60, 0.12], b: null, at: [[0.10, 0.03, -1.04], [-0.10, 0.03, -1.04], [0, 0, 0]] }
+    sword: { line: null, a: [0.80, 0.05, 0.03], at: [[0.09, 1.02, -0.14], [-0.09, 1.02, -0.14]] },
+    shade: { line: DUSK, a: [0.26, 0.08, 0.66], at: [[0.16, 1.34, -0.24], [-0.16, 1.34, -0.24]] },
+    bell: { line: [1.0, 0.58, 0.22], a: [0.80, 0.30, 0.05], at: [[0.34, 0.86, -0.34], [-0.34, 0.86, -0.34]] },
+    bloom: { line: PINK, a: [0.275, 0.716, 0.479], at: [[0.72, 0.70, -0.44], [-0.86, 0.605, -0.46]] },
+    storm: { line: SPARK, a: [0.87, 0.47, 0.05], at: [[0.72, 0.14, -1.94], [-0.72, 0.14, -1.94]] }
   };
   const lineC = (S) => { const c = pal.glow, t = WEAR[S.hero].line; return t ? [mix(c[0], t[0], 0.62), mix(c[1], t[1], 0.62), mix(c[2], t[2], 0.62)] : c; };
 
@@ -43,7 +43,7 @@
   V.init = function (canvas) {
     cv = canvas; gl = G.start(cv); if (!gl) return false;
     lite = V.lite = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)); build();
-    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); V.lost = true; }); cv.addEventListener('webglcontextrestored', () => { V.lost = false; G.start(cv); T = null; build(); V.resize(true); if (V.peakList) V.setPeaks(V.peakList, V.peakSeed); });
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); V.lost = true; }); cv.addEventListener('webglcontextrestored', () => { V.lost = false; G.start(cv); T = null; lands = {}; build(); V.resize(true); if (V.peakList) V.setPeaks(V.peakList, V.peakSeed); });
     V.resize(true); return true;
   };
   function build() {
@@ -53,12 +53,18 @@
     // the sea: a grid that is fine near you and coarse at the horizon
     const K = lite ? 130 : 230, a = [], ix = []; for (let j = 0; j <= K; j++) for (let i = 0; i <= K; i++) a.push((i / K) * 2 - 1, (j / K) * 2 - 1); for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const p = j * (K + 1) + i; ix.push(p, p + K + 1, p + 1, p + 1, p + K + 1, p + K + 2); }
     sea = { va: gl.createVertexArray(), n: ix.length }; gl.bindVertexArray(sea.va); let b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ix), gl.STATIC_DRAW);
-    const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 8); mk('chief', 12); mk('sword', 170); mk('bell', 4); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); KM = [MS.imp, MS.lancer, MS.brute, MS.lamp, MS.drum, MS.chief];
-    part = pbuf(PMAX); decal = pbuf(300); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(260); topS = strip(3600);
+    const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; G.coarse = lite ? 1.5 : 1; /* a phone draws a hundred ghosts an inch tall: carve those a little rougher, never the five */ mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 8); mk('chief', 12); mk('sword', 170); G.coarse = 1; mk('bell', 4); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); KM = [MS.imp, MS.lancer, MS.brute, MS.lamp, MS.drum, MS.chief];
+    part = pbuf(PMAX); decal = pbuf(300); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(900); topS = strip(3600);
     const w = lite ? 512 : 1024; W = [G.target(w, w), G.target(w, w)]; W.n = w; [0, 1].forEach((i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, W[i].b); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); });
   }
   let KM, HM, decal, signs, stampBuf, glowS, clothS, topS;
-  V.setPeaks = function (list, seed) { V.peakList = list; V.peakSeed = seed; if (MS.peaks) { gl.deleteVertexArray(MS.peaks.va); gl.deleteBuffer(MS.peaks.nb); } MS.peaks = N.models.peaks(list, seed).done(1); };
+  /** Valleys, kept while they might be wanted: the first one (every life starts there), this one, and the next, built a bit at a time while the fight stands still. */
+  let lands = {}, soon = 0, sown = 0;
+  function land(list, seed) {
+    return lands[seed] || (lands[seed] = { job: N.models.valley(list, seed), L: [], set n(v) { this.L.forEach((o) => { o.n = v; }); }, put(...a) { this.L.forEach((o) => o.put(...a)); }, send() { this.L.forEach((o) => o.send()); }, draw() { this.L.forEach((o) => o.draw()); }, free() { this.L.forEach((o) => o.free()); }, step() { G.coarse = lite ? 1.4 : 1; const o = this.job.step(); G.coarse = 1; if (o) this.L.push(o.done(1)); } });
+  }
+  V.sow = function (list, seed) { land(list, seed); soon = seed; };
+  V.setPeaks = function (list, seed) { V.peakList = list; V.peakSeed = seed; soon = 0; const l = land(list, seed); while (l.job.more()) l.step(); Object.keys(lands).forEach((k) => { if (+k !== 1 && +k !== seed && +k !== seed + 1) { lands[k].free(); delete lands[k]; } }); MS.peaks = l; if (seed <= N.LAST) V.sow(N.peaks(seed + 1), seed + 1); };
 
   /** Instanced quads: particles, ground marks, wake stamps. */
   function pbuf(cap, stride) {
@@ -341,12 +347,19 @@
 
   /* ------------------------------- cloth ---------------------------- */
   function chain(n, seg) { return { n, seg, p: new Float32Array(n * 3), q: new Float32Array(n * 3), on: false }; }
-  const cloth = [chain(16, 0.22), chain(14, 0.20), chain(8, 0.15)];
+  const cloth = [chain(16, 0.22), chain(14, 0.20)];
   function pull(c, x, y, z, wx, wy, wz, dt) {
     const p = c.p, q = c.q; if (!c.on || Math.hypot(p[0] - x, p[1] - y, p[2] - z) > 9) { for (let i = 0; i < c.n; i++) { p[i * 3] = q[i * 3] = x; p[i * 3 + 1] = q[i * 3 + 1] = y; p[i * 3 + 2] = q[i * 3 + 2] = z + i * c.seg; } c.on = true; }
     p[0] = x; p[1] = y; p[2] = z; const dr = Math.exp(-2.6 * dt);
     for (let i = 1; i < c.n; i++) for (let k = 0; k < 3; k++) { const j = i * 3 + k, v = (p[j] - q[j]) * dr; q[j] = p[j]; p[j] += v + [wx, wy, wz][k] * dt * dt * (0.6 + i * 0.07); }
     for (let it = 0; it < 4; it++) for (let i = 1; i < c.n; i++) { const a = (i - 1) * 3, b = i * 3, dx = p[b] - p[a], dy = p[b + 1] - p[a + 1], dz = p[b + 2] - p[a + 2], L = Math.hypot(dx, dy, dz) || 1, k = (L - c.seg) / L; if (i === 1) { p[b] -= dx * k; p[b + 1] -= dy * k; p[b + 2] -= dz * k; } else { p[b] -= dx * k * 0.55; p[b + 1] -= dy * k * 0.55; p[b + 2] -= dz * k * 0.55; p[a] += dx * k * 0.45; p[a + 1] += dy * k * 0.45; p[a + 2] += dz * k * 0.45; } }
+  }
+
+  /** One length of silk, smoothed between the links of its chain and cut to a point. */
+  function silk(c, w, a, i) {
+    const p = c.p, n = c.n, D = 4; let k = 0;
+    for (let j = 0; j < n - 1; j++) for (let h = 0; h < (j === n - 2 ? D + 1 : D); h++) { const t = h / D, A = Math.max(0, j - 1) * 3, B = j * 3, E = B + 3, F = Math.min(n - 1, j + 2) * 3; for (let x = 0; x < 3; x++) P[k++] = 0.5 * (2 * p[B + x] + (p[E + x] - p[A + x]) * t + (2 * p[A + x] - 5 * p[B + x] + 4 * p[E + x] - p[F + x]) * t * t + (3 * p[B + x] - p[A + x] - 3 * p[E + x] + p[F + x]) * t * t * t); }
+    ribbon(clothS, k / 3, (_, u) => w * Math.min(1, 0.66 + u * 3) * Math.min(1, (1 - u) * 9 + 0.02) * (1 + 0.14 * Math.sin(u * 11 - time * 7 + i)), () => set(a[0], a[1], a[2], 0.06), 2);
   }
 
   /* ------------------------------- camera --------------------------- */
@@ -358,7 +371,7 @@
   const snap = () => ({ e: cam.eye.slice(), t: cam.tgt ? cam.tgt.slice() : [0, 0, 0], fov: cam.fov || 46, roll: 0 });
   function pose(S, m) {
     const p = S.p, asp = V.w / V.h, k = Math.max(1, Math.pow(1.2 / asp, 0.72)), t = look.t;
-    if (m === 'title') { const c = V.HOME, dx = p.x - c.x, dz = p.z - c.z, L = Math.hypot(dx, dz) || 1, u = dx / L, w = dz / L, q = 6.7 * k, o = 0.195 * q * asp * clamp((asp - 0.6) / 0.3, 0, 1), tall = clamp((1.2 - asp) / 0.7, 0, 1), up = Math.tan(mix(0.148 + 0.14 * tall, 0.148 - 0.24 * tall, look.pick = mix(look.pick || 0, look.who ? 1 : 0, 0.12))) * q; return { e: [p.x - u * q, 1.75 + Math.sin(time * 0.31) * 0.2, p.z - w * q], t: [p.x + w * o, 1.75 + up, p.z - u * o], fov: 52 }; } // from inside the circle you fly, looking out
+    if (m === 'title') { const c = V.HOME, dx = p.x - c.x, dz = p.z - c.z, L = Math.hypot(dx, dz) || 1, u = dx / L, w = dz / L, q = 6.7 * k, o = 0.195 * q * asp * clamp((asp - 0.6) / 0.3, 0, 1), tall = clamp((1.2 - asp) / 0.7, 0, 1), up = Math.tan(mix(0.148 + 0.14 * tall, 0.148 - 0.24 * tall, look.pick = mix(look.pick || 0, look.who ? 1 : 0, 0.12))) * q, a = mix(0.42, 0.86, look.pick), ca = Math.cos(a), sa = Math.sin(a), bx = -u * ca + w * sa, bz = -w * ca - u * sa; return { e: [p.x + bx * q, 1.75 + Math.sin(time * 0.31) * 0.2, p.z + bz * q], t: [p.x - bz * o, 1.75 + up, p.z + bx * o], fov: 52 }; } // from inside the circle you fly, looking out
     if (m === 'omen') { const u = ease(t / 1.9); return { e: [p.x, 1.5 + u * 0.7, p.z + 7.4 - u * 1.2], t: [p.x, 5.2 + u * 1.6, p.z - 7], fov: 62 }; }
     if (m === 'rise') { const a = t * 0.9 - 0.4; return { e: [p.x + Math.sin(a) * 8.5, 2.6 + t * 1.5, p.z + Math.cos(a) * 8.5], t: [p.x, 2.0, p.z], fov: 52 }; }
     if (m === 'ascend') { const h = lifted(), a = 0.55 * (1 - ease(t / 3)); return { e: [p.x + Math.sin(a) * (9.5 + t), 1.9 + h * 0.60, p.z + Math.cos(a) * (9.5 + t)], t: [p.x, 2.1 + h, p.z], fov: 54 }; } // from under you, watching you go
@@ -394,7 +407,7 @@
 
   V.big = 1;
   V.draw = function (S, dt, o) {
-    if (!gl || V.lost) return; o = o || {}; const p = S.p, st = S.strike, hold = S.hold > 0 || S.pend > 0; dt = Math.min(dt, 0.05); time += dt * (o.held ? 0.25 : 1);
+    if (!gl || V.lost) return; o = o || {}; if (soon && lands[soon] && (S.phase === 'choose' || S.phase === 'rise') && ++sown % 4 === 0) { lands[soon].step(); if (!lands[soon].job.more()) soon = 0; } const p = S.p, st = S.strike, hold = S.hold > 0 || S.pend > 0; dt = Math.min(dt, 0.05); time += dt * (o.held ? 0.25 : 1);
     slow += ((hold ? 0.08 : o.held ? 0.15 : 1 - 0.55 * S.fk) - slow) * (hold ? 1 : damp(14, dt)); const fdt = o.still ? 0 : dt * slow;
     // palette eases towards the realm, and towards storm when the drums are out
     const top = S.realm === N.LAST, want = PAL[look.mode === 'title' ? SKY.title : S.phase === 'trib' ? (top ? SKY.last : S.realm + 9) : S.phase === 'rise' && top ? SKY.clear : S.realm], kq = damp(o.still ? 0 : S.phase === 'rise' ? 2.6 : 1.6, dt); V.up = S.phase === 'rise' && top ? (V.up || 0) + dt : 0; KEYS.forEach((k) => { for (let i = 0; i < 3; i++) pal[k][i] += (want[k][i] - pal[k][i]) * kq; });
@@ -407,7 +420,7 @@
     /* ---- uniforms ---- */
     const L0 = fx.L[0], L1 = fx.L[1], put = (i, a, w) => { U[i] = a[0]; U[i + 1] = a[1]; U[i + 2] = a[2]; U[i + 3] = w; };
     const gw = p.live > 0 || S.phase === 'rise' ? GOLD : pal.glow, sf = 1 - fx.storm * 0.25;
-    U.set(cam.vp, 0); put(16, cam.eye, time); put(20, cam.r, fx.charge); put(24, cam.u, fx.storm); const cut = Math.abs(fx.x) > 0.6 ? 1 : 0, dm = fx.dim; put(28, cam.f, cut); put(32, [p.x, 1.5, p.z], p.live); put(36, pal.sun, pal.far[0]); put(40, pal.lit.map((v) => v * sf * dm), pal.far[1]); put(44, pal.shd.map((v) => v * dm), 0); put(48, pal.deep, 0); put(52, look.mode === 'scroll' ? PAPER : pal.fog.map((v) => v * dm), look.mode === 'title' ? 58 : look.mode === 'scroll' ? Math.max(40, cam.eye[1] * 0.88) : 66); put(56, pal.sky.map((v) => v * dm), 0); put(60, pal.sunc, 0); put(64, pal.glow, 0); put(68, [L0.x, L0.y, L0.z], L0.i); put(72, L0.c, 0); const idle = L1.i < 0.6; put(76, idle ? [p.x, 1.2, p.z] : [L1.x, L1.y, L1.z], idle ? 0.55 + fx.charge * 0.9 + fx.live : L1.i); put(80, idle ? gw : L1.c, 0); put(84, [C.arena, 1 / 132, 0], 1);
+    U.set(cam.vp, 0); put(16, cam.eye, time); put(20, cam.r, fx.charge); put(24, cam.u, fx.storm); const cut = Math.abs(fx.x) > 0.6 ? 1 : 0, dm = fx.dim; put(28, cam.f, cut); put(32, [p.x, 1.5, p.z], p.live); put(36, pal.sun, pal.far[0]); put(40, pal.lit.map((v) => v * sf * dm), pal.far[1]); put(44, pal.shd.map((v) => v * dm), 0); put(48, pal.deep, 0); put(52, look.mode === 'scroll' ? PAPER : pal.fog.map((v) => v * dm), look.mode === 'title' ? 58 : look.mode === 'scroll' ? Math.max(40, cam.eye[1] * 0.88) : 66); put(56, pal.sky.map((v) => v * dm), 0); put(60, pal.sunc, 0); put(64, pal.glow, 0); put(68, [L0.x, L0.y, L0.z], L0.i); put(72, L0.c, 0); const idle = L1.i < 0.6; put(76, idle ? [p.x, 1.2, p.z] : [L1.x, L1.y, L1.z], idle ? 0.55 + fx.charge * 0.9 + fx.live : L1.i); put(80, idle ? gw : L1.c, 0); put(84, [C.arena, 1 / 132, 0], sf * dm);
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, U);
 
     /* ---- gather ---- */
@@ -428,7 +441,7 @@
     gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
     const su = PG.solid.u; use('solid'); gl.uniform1f(su.uHull, 0); gl.uniform1f(su.uGrow, 1); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uCut, look.mode === 'play' ? 1 : 0); gl.uniform1f(su.uDuck, look.duck < 0.01 ? 0 : look.duck); look.sink += (1 - S.land - look.sink) * damp(3.2, dt); gl.uniform1f(su.uSink, look.sink < 0.002 ? 0 : look.sink); if (MS.peaks && look.sink < 0.97) { MS.peaks.send(); MS.peaks.draw(); } gl.uniform1f(su.uCut, 0); gl.uniform1f(su.uDuck, 0); gl.uniform1f(su.uSink, 0);
     gl.uniform1f(su.uLean, look.lean); gl.uniform1f(su.uSway, 1); KM.forEach((m, i) => { if (i < 4) { m.send(); m.draw(); } }); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); MS.drum.send(); MS.drum.draw(); gl.uniform1f(su.uSway, 0.6); gl.uniform1f(su.uLean, look.lean); MS.chief.send(); MS.chief.draw(); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); MS.sword.send(); MS.sword.draw(); gl.uniform1f(su.uLean, look.lean); gl.uniform1f(su.uGrow, 1 + fx.charge * 0.4 + fx.live * 1.8); us((m) => { m.send(); m.draw(); }); gl.uniform1f(su.uGrow, 1); MS.bell.send(); MS.bell.draw();
-    gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1f(su.uHull, look.mode === 'play' ? 0.035 : 0.02); us((m) => m.draw()); gl.uniform1f(su.uSway, 0.6); MS.chief.draw(); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); gl.uniform1f(su.uHull, 0.03); MS.drum.draw(); gl.disable(gl.CULL_FACE);
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); const px = (look.mode === 'play' ? 1.15 : 1.5) * Math.max(1, T.h / 900) * 2 * cam.tany / T.h; gl.uniform1f(su.uHull, px); us((m) => m.draw()); gl.uniform1f(su.uSway, 1); KM.forEach((m, i) => { if (i < 4) m.draw(); }); gl.uniform1f(su.uSway, 0.6); MS.chief.draw(); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); if (MS.peaks && look.sink < 0.97) { gl.uniform1f(su.uCut, look.mode === 'play' ? 1 : 0); gl.uniform1f(su.uDuck, look.duck < 0.01 ? 0 : look.duck); gl.uniform1f(su.uSink, look.sink < 0.002 ? 0 : look.sink); MS.peaks.draw(); gl.uniform1f(su.uCut, 0); gl.uniform1f(su.uDuck, 0); gl.uniform1f(su.uSink, 0); } MS.drum.draw(); gl.disable(gl.CULL_FACE);
     use('strip'); clothS.send(); clothS.draw();
     gl.enable(gl.BLEND); gl.depthMask(false); glowS.send(); glowS.draw(); use('part'); part.send(); part.draw(); gl.disable(gl.DEPTH_TEST); use('strip'); topS.send(); topS.draw(); if (signs.n) { use('part'); signs.send(); signs.draw(); } gl.disable(gl.BLEND); gl.depthMask(true);
 
@@ -486,8 +499,8 @@
     if (p.live > 0 && !o.still && R() < dt * 50) { const a = R() * TAU; bolt([p.x, 1.6, p.z], [p.x + Math.cos(a) * 2.2, rr(0.2, 2.6), p.z + Math.sin(a) * 2.2], 0.09, 0.1, GOLD, { k: 3, amp: 0.5, n: 6 }); }
     // scarf and hair, thrown about by the turn
     const c = Math.cos(yaw), s = Math.sin(yaw), at = ([x, h, z]) => { const rx = x * Math.cos(V.roll) - h * Math.sin(V.roll), ry = x * Math.sin(V.roll) + h * Math.cos(V.roll); return [p.x + (rx * c + z * s) * 1.16, y + ry * 1.16, p.z + (-rx * s + z * c - ry * look.lean) * 1.16]; };
-    if (dt > 0) { const wx = -p.vx * 3.2 + Math.sin(time * 5) * 14, wz = -p.vz * 3.2 + Math.cos(time * 4.3) * 14; [[at(wear.at[0]), 9], [at(wear.at[1]), 3], [at(wear.at[2]), -4]].forEach(([a, lift], i) => { if (i > 1 && !wear.b) return; const n = Math.max(1, Math.round(Math.min(dt, 0.034) / 0.008)); for (let j = 0; j < n; j++) pull(cloth[i], a[0], a[1], a[2], wx + p.hz * Math.sin(time * 13 + i * 2.4) * 30, lift + Math.sin(time * 9 + i * 2) * 22, wz - p.hx * Math.sin(time * 13 + i * 2.4) * 30, dt / n); }); }
-    if (V.mist < 0.5) cloth.forEach((q, i) => { if (i > 1 && !wear.b) return; P.set(q.p, 0); ribbon(clothS, q.n, i < 2 ? (j, k) => (0.045 + 0.085 * Math.sin(Math.min(1, k * 1.25) * 2.6)) * (0.8 + 0.35 * Math.sin(j * 1.1 - time * 11 + i)) : (_, k) => 0.13 * (1 - k * 0.8), i < 2 ? () => set(wear.a[0], wear.a[1], wear.a[2], 0.10) : () => set(wear.b[0], wear.b[1], wear.b[2], 0), 2); });
+    if (dt > 0) { const wx = -p.vx * 3.2 + Math.sin(time * 5) * 14, wz = -p.vz * 3.2 + Math.cos(time * 4.3) * 14; [[at(wear.at[0]), 9], [at(wear.at[1]), 3]].forEach(([a, lift], i) => { const n = Math.max(1, Math.round(Math.min(dt, 0.034) / 0.008)); for (let j = 0; j < n; j++) pull(cloth[i], a[0], a[1], a[2], wx + p.hz * Math.sin(time * 13 + i * 2.4) * 30, lift + Math.sin(time * 9 + i * 2) * 22, wz - p.hx * Math.sin(time * 13 + i * 2.4) * 30, dt / n); }); }
+    if (V.mist < 0.5) cloth.forEach((q, i) => silk(q, i ? 0.085 : 0.10, wear.a, i));
     if (S.soul && !o.still) gift(S, fdt, me, dq); else if (S.soul) me.put(S.soul.x, 1.5, S.soul.z, 0.92, S.soul.yaw, 0.12, 0, 0, 0, 0, 3, 0.7); if (S.realm > 1 && S.phase !== 'rise') bead(S, dt);
     if (S.ghost && S.ghost.on && S.ghost.px !== undefined) { const g = S.ghost, dx = g.x - g.px, dz = g.z - g.pz; if (dx || dz) g.yaw = Math.atan2(dx, dz); (HM[g.hero] || me).put(g.x, 1.1, g.z, 1.16, g.yaw || 0, 0.1, 0, 0, 0, 0, 0.9, 0.62); stamp(g.x, g.z, 1.5, 3.5 * fdt, 0, fdt); if (R() < fdt * 14) puff(g.x, rr(0.6, 2.4), g.z, 0.05, 0, rr(1, 3), 0, 1, GOLD, 0.5, { k: 3 }); }
   }

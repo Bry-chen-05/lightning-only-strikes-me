@@ -16,7 +16,7 @@
     jName: { keys: ['J', 'J'], mouse: ['左键', 'the left button'], pad: ['A', 'A'] }, kName: { keys: ['K', 'K'], mouse: ['右键', 'the right button'], pad: ['X', 'X'] }, quoted: ['「{n}」', '“{n}”'], jShort: { keys: 'J', mouse: ['左键', 'L'], pad: 'A' }, kShort: { keys: 'K', mouse: ['右键', 'R'], pad: 'X' },
     other: ['EN', '中文'], sound: ['声音', 'Sound'], calmFx: ['少闪屏', 'Fewer flashes'], diff: ['难度', 'Difficulty'], levels: [['简单', '中等', '困难'], ['Easy', 'Normal', 'Hard']], levelD: [['落雷前红圈闪半秒，境界越高闪得越短', '红圈只闪 0.2 秒，境界越高闪得越短', '没有预警，听拍子躲，境界越高落得越急'], ['Red for half a second first, and less in every new realm', 'Red for a fifth of a second, and less in every new realm', 'No warning. Go by the beat, and it keeps getting quicker']], full: ['全屏', 'Full screen'], on: ['开', 'on'], off: ['关', 'off'],
     paused: ['停一停', 'Paused'], resume: ['接着飞', 'Keep flying'], quit: ['回到标题', 'Quit to title'],
-    who: ['第 {n} 世 · {h}<br>{r}', 'Life {n} · {h}<br>{r}'], realms: [['炼气', '筑基', '金丹', '元婴', '化神'], ['First Breath', 'Foundation', 'Golden Core', 'Nascent Soul', 'Divinity']], yr: ['年', (p) => (p.n === 1 ? 'year' : 'years')],
+    xp: ['经验', 'XP'], who: ['第 {n} 世 · {h}<br>{r}', 'Life {n} · {h}<br>{r}'], realms: [['炼气', '筑基', '金丹', '元婴', '化神'], ['First Breath', 'Foundation', 'Golden Core', 'Nascent Soul', 'Divinity']], yr: ['年', (p) => (p.n === 1 ? 'year' : 'years')],
     flow: ['连躲 <b>{n}</b>', '<b>{n}</b> in a row'], ready: ['渡劫', 'Ascend'],
 
     /* first steps */

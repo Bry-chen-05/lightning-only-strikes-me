@@ -52,7 +52,7 @@
     slowmo: 0.36,
     heat: [0, 1, 1.8, 2.4, 2.9],                  // how hard each realm leans on you. Everything that grows with the realm grows with this, and it flattens out, so the sky never fills up and nothing ever outruns you
     cd: [1, 0.88, 0.77, 0.67, 0.58],              // the less warning there is, the sooner J and K come back
-    bar: [260, 620, 1100, 1750, 2300], need: [13, 8.5, 0.5],
+    bar: [260, 620, 1100, 1750, 2300], head: 0.3, need: [13, 8.5, 0.5],
     signs: [0, 0.35, 0.9, 1.3, 1.6], drums: [4, 6, 8, 10, 12], ring: [3, 4, 5, 5, 6],    // extra signs on a captain, on average; signs shared out among the drums; how many drums
     pearl: { need: 2, r: 8.5, dmg: 3, col: 4.2 },                           // dodges to fill it; how wide it goes off; the bolt that follows a beat later
     soul: { trail: 0.42, reach: 15, dmg: 2, w: 1.7, over: 3.5 },            // its line, next to yours; how far it lunges after a close dodge, how hard, how wide, how far past
@@ -384,7 +384,11 @@
     S.foes.push(f); return f;
   }
   N.add = add;
-  function kill(S, f, how) { f.dead = true; const w = KIND[f.k].w; S.kills++; S.xp += w; if (S.phase === 'play' && !S.tut) S.bar += w; ev(S, 'kill', { f, how }); }
+  /** Whatever dies counts, and however it died: towards the next art, and towards the next realm. */
+  function count(S, f) { const w = KIND[f.k].w; f.dead = true; S.kills++; S.xp += w; if (!S.tut) S.bar += w; return w; }
+  function kill(S, f, how) { const w = count(S, f); ev(S, 'kill', { f, how, w }); }
+  /** The sky clears the board. They count too. */
+  function sweep(S) { S.foes.forEach((f) => { if (!f.dead) { const w = count(S, f); ev(S, 'sweep', { f, w }); } }); S.foes = []; }
   function hurt(S, f, dmg, how) {
     f.fl = 1; if (f.sigs) return false; f.hp -= dmg;
     if (f.hp > 0) { ev(S, 'hit', { f, how }); return false; }
@@ -724,7 +728,7 @@
   function openGate(S) { const p = S.p, a = Math.atan2(-p.z, -p.x) + rr(-0.5, 0.5); S.gate = { x: clamp(p.x + Math.cos(a) * 16, -38, 38), z: clamp(p.z + Math.sin(a) * 16, -38, 38), t: 0 }; ev(S, 'gate', S.gate); }
   function startTrib(S) {
     S.phase = 'trib'; S.gate = null; S.cols = []; S.orbs = []; S.blade = null; S.shade = null; S.p.kT = 0; S.fields = []; const n = CFG.ring[S.realm], r = heat(S), p = S.p;
-    ev(S, 'trib', { n }); S.foes.forEach((f) => { f.dead = true; ev(S, 'sweep', { f }); }); S.foes = []; S.seeds = []; wipe(S); S.cores = n; const all = N.open(S).filter((k) => S.known.includes(k) || k !== 'eight'); let turn = Math.floor(rnd() * all.length); S.signs = CFG.drums[S.realm];
+    ev(S, 'trib', { n }); S.bar = 0; sweep(S); S.seeds = []; wipe(S); S.cores = n; const all = N.open(S).filter((k) => S.known.includes(k) || k !== 'eight'); let turn = Math.floor(rnd() * all.length); S.signs = CFG.drums[S.realm];
     const cx = p.x * 0.5, cz = p.z * 0.5; S.eye = { x: cx, z: cz };
     for (let i = 0; i < n; i++) { const a = (i / n) * TAU + 0.6; add(S, 4, cx + Math.cos(a) * 15, cz + Math.sin(a) * 15, { sigs: Array.from({ length: Math.floor((S.signs + n - 1 - i) / n) }, () => all[turn++ % all.length]), max: Math.floor((S.signs + n - 1 - i) / n), a, nx: S.beat + 8 + Math.round(r) + i * (8 / n) }); }
     S.strike = { from: S.beat, at: Math.ceil(S.beat) + 7 + Math.round(r), led: false }; S.n = 0; S.grace = 2.8; p.inv = 2.8; // time to look around
@@ -752,13 +756,13 @@
     if (S.realm === LAST) open(S);
     S.cores = 0; let imps = 0; S.foes.forEach((f) => { if (f.k === 4) S.cores++; else imps++; });
     S.spawn.acc += dt * (1.5 + heat(S) * 0.8); if (S.spawn.acc > 6 && imps < 22 + heat(S) * 8) { S.spawn.acc = 0; const s = spot(S, rnd() * TAU, 26); for (let i = 0; i < 6; i++) add(S, 0, s[0] + rr(-2, 2), s[1] + rr(-2, 2)); }
-    if (!S.cores && !S.dis) { S.phase = 'rise'; S.riseT = S.riseN = S.realm === LAST ? 4.2 : 3; S.fields = []; S.strike = null; S.cols = []; S.orbs = []; S.foes.forEach((f) => { f.dead = true; ev(S, 'sweep', { f }); }); S.foes = []; ev(S, 'rise', { realm: S.realm + 1 }); }
+    if (!S.cores && !S.dis) { S.phase = 'rise'; S.riseT = S.riseN = S.realm === LAST ? 4.2 : 3; S.fields = []; S.strike = null; S.cols = []; S.orbs = []; sweep(S); ev(S, 'rise', { realm: S.realm + 1 }); }
   }
   function rise(S, dt) {
     S.p.inv = 1; S.riseT -= dt; const to = Math.min(LAST, S.realm + 1), gain = CFG.cap[to] - CFG.cap[S.realm]; S.years = Math.min(CFG.cap[to], S.years + (gain * dt) / S.riseN);
     if (S.riseT > 0) return;
     if (S.realm === LAST) { S.phase = 'won'; ev(S, 'won'); return; }
-    S.realm++; recalc(S); N.level(S, S.level); S.cap = CFG.cap[S.realm]; S.rt = 0; S.bar = 0; S.barNeed = CFG.bar[S.realm]; S.pending++; S.debut = Object.keys(GIFT).find((k) => GIFT[k] === S.realm) || null; S.phase = 'play'; S.peaks = N.peaks(S.realm + 1); S.n = 0;
+    S.realm++; recalc(S); N.level(S, S.level); S.cap = CFG.cap[S.realm]; S.rt = 0; S.barNeed = CFG.bar[S.realm]; S.bar = Math.min(S.bar, S.barNeed * CFG.head); S.pending++; S.debut = Object.keys(GIFT).find((k) => GIFT[k] === S.realm) || null; S.phase = 'play'; S.peaks = N.peaks(S.realm + 1); S.n = 0;
     S.spawn = { acc: 6, wait: 1, brute: 12, ring: 30, chief: 3 }; S.seeds = []; S.blade = null; S.shade = null; wipe(S); if (S.debut) S.chooseT = 7; const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 6, led: false }; ev(S, 'realm', { realm: S.realm, gift: S.debut }); // long enough to see the new gift at work before you're asked about it
   }
 

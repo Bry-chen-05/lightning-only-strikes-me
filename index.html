@@ -11,8 +11,8 @@
 <body>
 <canvas id="c" aria-label="game"></canvas>
 <div id="hud" class="off">
-  <div id="life"><div class="num"><b id="yr">84</b><i id="yu"></i></div><div class="bar"><span id="bank"></span><span id="fill"></span></div><div class="bar thin"><span id="prog"></span></div></div>
-  <div id="who"></div>
+  <div id="life"><div class="num"><b id="yr">84</b><i id="yu"></i></div><div class="bar"><span id="bank"></span><span id="fill"></span></div><div class="xp" id="xpb"><i id="xl"></i><div class="bar"><span id="prog"></span></div><em id="xn"></em></div></div>
+  <div id="who"><div id="whoT"></div><div class="bar"><span id="rp"></span></div></div>
   <div id="flow"></div>
   <div id="arts"></div>
   <div id="jk"><button id="bJ" class="jk" tabindex="-1"></button><button id="bK" class="jk" tabindex="-1"></button></div>
@@ -23,12 +23,15 @@
 <div id="say"><p></p><small></small></div>
 <div id="pops"></div>
 <div id="stick" class="off"><i></i></div>
-<div id="panel"></div>
+<div id="panel" class="on"><div class="line" style="animation:none">聚雷中…<br><small>Gathering thunder…</small></div></div>
 <script src="js/core.js"></script>
 <script src="js/text.js"></script>
 <script src="js/gl.js"></script>
 <script src="js/shaders.js"></script>
-<script src="js/models.js"></script>
+<script src="js/sculpt.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/ghosts.js"></script>
+<script src="js/land.js"></script>
 <script src="js/view.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/main.js"></script>
