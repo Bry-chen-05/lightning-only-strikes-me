@@ -29,12 +29,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wn { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 7px; min-height: 22px; } #life .wn b { font-size: clamp(14px, 2.1vh, 19px); font-weight: 400; line-height: 1.2; color: #d9f3ff; white-space: nowrap; animation: none; } #gems { display: flex; gap: 6px; } #life #gems i { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: rgba(8, 11, 18, .62); box-shadow: inset 0 0 0 1.5px rgba(180, 255, 214, .5); color: #a5efc6; } #gems .ic { width: 18px; height: 18px; stroke-width: 1.9; opacity: .75; } #life #gems i.got { color: #1c140a; background: var(--gold); box-shadow: 0 0 10px rgba(255, 207, 122, .8); } #gems .got .ic { opacity: 1; }
 #way.hit .bar { animation: xp .22s; } @keyframes xp { 30% { transform: scaleY(1.5); } } #way.full #prog { background: #fff !important; } #way.full #xn { color: var(--gold) !important; } #folds { position: absolute; inset: 2px 3px; display: flex; gap: 2px; text-decoration: none; } #life #way #folds i { flex: 1; border-radius: 3px; background: #c9a4ff; box-shadow: 0 0 7px rgba(190, 140, 255, .8); transition: opacity .25s; } #life #way #folds i.x { opacity: .12; box-shadow: none; } #way.trib .wl > i, #way.trib #xn { color: #e2ccff !important; } #hud #way.trib .bar { box-shadow: 0 0 0 1.5px rgba(210, 176, 255, .6); }
 /* manuals: one spine each */
-#books { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; max-width: 190px; } #books i, .mans i { --t: #d9b44a; width: 29px; height: 33px; display: grid; place-items: center; font: 600 18px/1 var(--cn); font-style: normal; color: #1b1712; background: var(--t); border-radius: 2px 4px 4px 2px; box-shadow: inset 4px 0 0 rgba(20, 16, 12, .3), 0 2px 6px rgba(5, 8, 14, .5); text-shadow: none; } .t0 { --t: #dcbb5a !important; } .t1 { --t: #8fa3c4 !important; } .t2 { --t: #d28a52 !important; } .t3 { --t: #6fd0f0 !important; } .t4 { --t: #fff3d2 !important; } #books i.dk, .mans i.dk { color: #fff; background: #a3121f; box-shadow: inset 4px 0 0 var(--t), 0 2px 8px rgba(160, 10, 25, .6); } #who b { color: #ff7d6b; font-weight: 600; }
+#books { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; max-width: 190px; } #books i, .mans i { --t: #d9b44a; width: 29px; height: 33px; display: grid; place-items: center; font: 600 18px/1 var(--cn); font-style: normal; color: #1b1712; background: var(--t); border-radius: 2px 4px 4px 2px; box-shadow: inset 4px 0 0 rgba(20, 16, 12, .3), 0 2px 6px rgba(5, 8, 14, .5); text-shadow: none; } .t0 { --t: #dcbb5a !important; } .t1 { --t: #8fa3c4 !important; } .t2 { --t: #d28a52 !important; } .t3 { --t: #6fd0f0 !important; } .t4 { --t: #fff3d2 !important; }
 .book.mans { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(236, 230, 216, .3); } .mans i { flex: none; width: 38px; height: 44px; font-size: 24px; }
 #tags .gm b { background: #123528; box-shadow: 0 0 0 2px #7fe9b6, 0 2px 12px rgba(0, 0, 0, .55); border-radius: 50%; } #tags .gm .ic { color: #b6ffd9; stroke-width: 2; } #tags .gm i::after { border-left-color: #7fe9b6; } #tags .gm.now b { animation: beatc .4s infinite alternate; } @keyframes beatc { to { box-shadow: 0 0 0 4px #7fe9b6, 0 0 22px #7fe9b6; } } #tags .bk { --t: #dcbb5a; } #tags .bk b { background: #211a12; box-shadow: 0 0 0 2px var(--t), 0 2px 12px rgba(0, 0, 0, .55); } #tags .bk .ic { color: var(--t); stroke-width: 2; } #tags .bk i::after { border-left-color: var(--t); }
 /* study it, or leave it */
-.study { --t: #dcbb5a; } .tome { display: flex; gap: 26px; align-items: center; margin: 3vh auto 0; max-width: 640px; text-align: left; } .cov { flex: none; width: 150px; height: 206px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #1b1712; background: var(--t); border-radius: 3px 7px 7px 3px; box-shadow: inset 13px 0 0 rgba(20, 16, 12, .28), inset 0 0 0 2px rgba(20, 16, 12, .35), 0 12px 38px rgba(4, 7, 13, .6), 0 0 46px -6px var(--t); animation: deal .34s backwards cubic-bezier(.2, 1.1, .4, 1); } .cov b { font-family: var(--cn); font-size: 92px; line-height: 1; font-weight: 600; padding-left: 10px; } .cov i { font-style: normal; font-size: 17px; line-height: 1.15; text-align: center; padding: 0 6px 0 18px; } .study.dk .cov { color: #fff1e4; background: linear-gradient(160deg, #b01524, #4c0710); box-shadow: inset 13px 0 0 var(--t), 0 12px 38px rgba(4, 7, 13, .6), 0 0 56px rgba(200, 20, 40, .55); }
-.tome h3 { font-size: clamp(26px, 4.4vh, 38px); font-weight: 600; line-height: 1.15; } .tome p { font-size: clamp(17px, 2.6vh, 22px); line-height: 1.45; margin-top: 9px; text-wrap: pretty; text-shadow: 0 1px 8px rgba(6, 9, 15, .8); } .tome .w { font-size: clamp(15px, 2.2vh, 18px); color: var(--gold); } .study.dk .w { color: #ff9d8c; } .duo.two button { padding: 13px 18px; width: min(240px, 44vw); } .duo.two .yes { background: var(--paper); color: var(--ink); box-shadow: none; } .duo.two .yes:hover, .duo.two .yes.sel { background: #fff; } .duo.two button.sel { box-shadow: 0 0 0 3px var(--gold); } .duo.two kbd { margin-left: .6em; font-size: .7em; }
+.study { --t: #dcbb5a; } .tome { display: flex; gap: 26px; align-items: center; margin: 3vh auto 0; max-width: 640px; text-align: left; } .cov { flex: none; width: 150px; height: 206px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #1b1712; background: var(--t); border-radius: 3px 7px 7px 3px; box-shadow: inset 13px 0 0 rgba(20, 16, 12, .28), inset 0 0 0 2px rgba(20, 16, 12, .35), 0 12px 38px rgba(4, 7, 13, .6), 0 0 46px -6px var(--t); animation: deal .34s backwards cubic-bezier(.2, 1.1, .4, 1); } .cov b { font-family: var(--cn); font-size: 92px; line-height: 1; font-weight: 600; padding-left: 10px; } .cov i { font-style: normal; font-size: 17px; line-height: 1.15; text-align: center; padding: 0 6px 0 18px; }
+.tome h3 { font-size: clamp(26px, 4.4vh, 38px); font-weight: 600; line-height: 1.15; } .tome p { font-size: clamp(17px, 2.6vh, 22px); line-height: 1.45; margin-top: 9px; text-wrap: pretty; text-shadow: 0 1px 8px rgba(6, 9, 15, .8); } .tome .w { font-size: clamp(15px, 2.2vh, 18px); color: var(--gold); } .duo.two button { padding: 13px 18px; width: min(240px, 44vw); } .duo.two .yes { background: var(--paper); color: var(--ink); box-shadow: none; } .duo.two .yes:hover, .duo.two .yes.sel { background: #fff; } .duo.two button.sel { box-shadow: 0 0 0 3px var(--gold); } .duo.two kbd { margin-left: .6em; font-size: .7em; }
 #life.year b { color: var(--gold); } #life.low b { color: #ff6a55; animation: beat .5s infinite alternate; } #life.low #fill { background: #ff5a45; } #life.ouch { animation: ouch .28s; }
 @keyframes beat { to { transform: scale(1.07); } } @keyframes ouch { 25% { transform: translateX(calc(-50% - 9px)); } 60% { transform: translateX(calc(-50% + 7px)); } }
 #life b { display: inline-block; }
@@ -81,7 +81,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 .five { display: flex; gap: 12px; margin: 3vh 0 2.6vh; } .face { --h: #e8e2d4; width: 78px; height: 92px; padding: 6px 0 0; border-radius: 4px; background: rgba(12, 16, 24, .6); box-shadow: inset 0 0 0 1.5px rgba(236, 230, 216, .34); color: var(--h); transition: transform .12s, background .12s, box-shadow .12s; } .face b { display: block; font-family: var(--cn); font-size: 46px; line-height: 1.15; font-weight: 600; } .face small { font-size: 15px; color: var(--paper); opacity: .85; } .face.sel { box-shadow: inset 0 0 0 2px var(--h); outline: none; } .face.me { transform: translateY(-7px); background: var(--h); color: var(--ink); box-shadow: 0 8px 26px rgba(4, 7, 13, .5); } .face.me small { color: var(--ink); opacity: 1; }
 .art.gift b { font-family: var(--cn); font-size: .82em; font-weight: 600; opacity: .6; } .art.gift { color: #ffd88a; width: 42px; height: 42px; align-self: center; } .art.gift.soul { color: #c9a6ff; } .art.gift.on b { opacity: 1; } .book .gift i { font-family: var(--cn); font-style: normal; font-size: 34px; line-height: 1.15; width: 40px; text-align: center; flex: none; color: #ffd88a; } .card.gift { box-shadow: 0 10px 34px rgba(4, 7, 13, .5), inset 0 0 0 3px rgba(184, 121, 0, .6); } .card.gift .g, .card.gift .for { color: #a86c00; }
 .lvls { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; margin-top: 2vh; min-height: 40px; text-shadow: 0 1px 6px rgba(6, 9, 15, .9); } .lvls > span { margin-right: 8px; font-size: clamp(15px, 2.1vh, 18px); opacity: .85; } .lvl.txt { min-height: 36px; padding: 5px 13px; border-radius: 3px; opacity: .8; } .lvl.txt.me { opacity: 1; background: rgba(236, 230, 216, .92); color: var(--ink); text-shadow: none; text-decoration: none; } .lvls small { font-size: clamp(14px, 2vh, 17px); color: var(--gold); margin-left: 8px; }
-.face.fiend, .bio.fiend { --h: #ff6a5e; } .row { padding-left: 11px; margin-left: -14px !important; border-left: 3px solid transparent; } body.keys .row.at, body.pad .row.at { border-left-color: var(--gold); } .title .egg, .fin .egg { color: var(--gold); font-size: clamp(14px, 2vh, 17px); } .title .egg { position: absolute; left: 7vw; bottom: 5vh; text-shadow: 0 1px 5px #000; } .fin .egg { color: var(--red); margin: 0 0 6px; animation: said .8s 3.4s both; } .fin.dark { color: #f3e4d6; background: linear-gradient(90deg, rgba(38, 6, 10, 0), rgba(38, 6, 10, .92) 13%); } .fin.dark .stats div { border-bottom-color: rgba(243, 228, 214, .25); } .fin.dark .the { color: #ff6a5e; }
+.row { padding-left: 11px; margin-left: -14px !important; border-left: 3px solid transparent; } body.keys .row.at, body.pad .row.at { border-left-color: var(--gold); }
 .face.shade, .bio.shade { --h: #c3a4ff; } .face.bell, .bio.bell { --h: #ffb765; } .face.bloom, .bio.bloom { --h: #ff9fb0; } .face.storm, .bio.storm { --h: #ffe27a; } .bio { --h: #e8e2d4; width: min(520px, 50vw); } .bio h3 { font-size: clamp(24px, 4vh, 36px); font-weight: 600; color: var(--h); line-height: 1.15; text-shadow: 0 2px 12px rgba(6, 9, 15, .8); } .bio h3 small { display: block; font-size: clamp(15px, 2.2vh, 19px); font-weight: 400; color: var(--paper); opacity: .9; margin-top: 5px; line-height: 1.4; }
 .bio > div { display: flex; gap: 15px; align-items: center; margin-top: 2vh; min-height: 66px; text-shadow: 0 1px 6px rgba(6, 9, 15, .9); } .bio .ic { flex: none; width: 50px; height: 50px; padding: 8px; border-radius: 50%; color: var(--h); background: rgba(12, 16, 24, .62); stroke-width: 1.9; } .bio b { font-size: clamp(18px, 2.7vh, 23px); font-weight: 600; } .bio b kbd { margin: 0 .5em 0 0; } .bio span small { display: block; font-size: clamp(15px, 2.1vh, 18px); line-height: 1.42; margin-top: 4px; opacity: .94; text-wrap: pretty; }
 .act { display: flex; align-items: center; gap: 14px; margin-top: 3vh; flex-wrap: wrap; } .act em { font-style: normal; color: var(--gold); font-size: clamp(15px, 2.1vh, 18px); text-shadow: 0 1px 6px #000; } .title.who .ctl { margin: 2vh 0 auto; } .title.who:not(.still) .bio, .title.who:not(.still) .five { animation: rise .5s backwards; }
@@ -116,9 +116,9 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 @media (max-height: 460px) { .title.who .lvls small { max-width: 20em; line-height: 1.25; text-wrap: balance; } .title.who { padding: 10px 4vw; } .title.who h2 { font-size: 24px !important; } .five { margin: 10px 0 8px; gap: 8px; } .face { width: 58px; height: 60px; padding-top: 2px; } .face b { font-size: 28px; } .face small { font-size: 12px; } .bio { width: min(430px, 54vw); } .bio h3 { font-size: 21px; } .bio h3 small { display: none; } .bio > div { min-height: 48px; margin-top: 6px; } .bio .ic { width: 38px; height: 38px; padding: 6px; } .bio b { font-size: 16px; } .bio span small { font-size: 13.5px; line-height: 1.3; margin-top: 2px; } .act { margin-top: 8px; } .title.who .ctl { display: none; } .jk { width: 66px; height: 66px; } .jk .ic { left: 15px; top: 15px; width: 36px; height: 36px; } #jk { bottom: 32px; } body.touch #bJ { width: 88px; height: 88px; } body.touch #bJ .ic { left: 22px; top: 18px; width: 44px; height: 44px; } .book { gap: 4px 22px; margin-top: 8px; } .book .ic { font-size: 26px; } .book b { font-size: 16px; } .book small { font-size: 13px; line-height: 1.25; } .art { width: 38px; height: 38px; font-size: 21px; } .card { min-height: 0; width: 200px; padding: 10px 12px; } .card .g { font-size: 52px; } .card .n { font-size: 19px; } .card .d { font-size: 14px; margin-top: 3px; } .cards { margin-top: 12px; gap: 12px; } #panel h2 { font-size: 26px; } .title h1 { font-size: 58px; } .title .ctl { margin-top: 8px; } #say { bottom: 62px; padding: 0 210px; } .title .credit { display: none; } .over { width: 54vw; padding: 10px 20px 14px; } .over h2 { font-size: 21px !important; } .over h3 { font-size: 16px; margin-bottom: 0; } .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin: 4px 0 8px; font-size: 14px; } .stats div { padding: 1px 0; } .take { padding: 5px 10px; margin-top: 5px; gap: 10px; } .take .g { font-size: 30px; width: 34px; } .take b { font-size: 16px; } .take small { font-size: 13px; line-height: 1.25; } .duo { margin-top: 14px; } .duo button { padding: 11px; } }
 @media (prefers-reduced-motion: reduce) { .card, .line, #pops em { animation-duration: .01s; } #pops em { animation: fadeonly 1s forwards; } @keyframes fadeonly { 0%, 70% { opacity: 1; } 100% { opacity: 0; } } }
 
-body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.6) brightness(.8); } body.up.dk #say { color: #ffe2d2; text-shadow: 0 0 10px rgba(30, 0, 4, .95), 0 0 34px rgba(120, 0, 10, .9); }
+
 /* the way in, with six people, five storms and four worlds to choose from: everything has to fit, and nothing may sit on whoever you're looking at */
-@media (min-aspect-ratio: 1/1) and (min-height: 461px) { .title.who .lvls { width: min(560px, 48vw); } .title.who .lvls small { width: 100%; margin: 2px 0 0; line-height: 1.3; } }
+@media (min-aspect-ratio: 1/1) and (min-height: 461px) { .title.who .lvls { width: min(560px, 48vw); } .title.who .lvls small { width: 100%; margin: 2px 0 0; line-height: 1.3; } :root[lang="en"] .title.who .lvl.txt { padding-left: 8px; padding-right: 8px; } }
 @media (max-aspect-ratio: 1/1) { .title.who .lvls { gap: 2px; margin-top: 9px; } .title.who .lvls > span { margin-right: 4px; } .title.who .lvl.txt { padding: 4px 7px; min-height: 40px; } .title.who .lvls small { line-height: 1.3; } }
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) { .title.who { padding-top: 3.5vh; } .bio > div { margin-top: 7px; min-height: 50px; } .bio h3 { font-size: 24px; } .act { margin-top: 9px; } }
 @media (max-height: 460px) { .title.who .lvls { margin-top: 4px; min-height: 36px; } .title.who .lvl.txt { padding: 4px 9px; } .title.who .lvls small { position: absolute; right: 4vw; bottom: 74px; width: 36vw; max-width: none; margin: 0; text-align: right; text-shadow: 0 0 3px #06090f, 0 1px 8px #06090f, 0 0 18px #06090f; } .title.who .act { position: absolute; right: 4vw; bottom: 14px; margin: 0; flex-direction: row-reverse; } }
@@ -163,8 +163,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
  * lightning and nobody else. It draws one of the four shapes at you; draw the
  * same one back and the bolt goes home.
  * From the second world on you also have to find what heaven and earth have
- * grown for you, and now and then somebody's old manual turns up. Some of those
- * were written by the other side.
+ * grown for you, and now and then somebody's old manual turns up.
  */
 /* The shapes, by name: ring, fork, lance, eight. A ghost captain wears the one
  * that undoes it; seal the captain and its whole band goes with it.
@@ -193,8 +192,8 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   /** What heaven and earth grow, one or two or three to a realm from the second world on. */
   const GEMS = (N.GEMS = ['lingzhi', 'peach', 'lotus', 'ginseng', 'feather', 'star']);
   const gemsFor = (r) => (r < 5 ? 0 : r === 16 || r === 20 ? 3 : FOLDS[r] ? 2 : 1);
-  /** The manuals. Rank 0 to 14: five steps, three grades to a step. The last four are the other side's. */
-  const BOOKS = (N.BOOKS = ['body', 'devour', 'step', 'swords', 'thunder', 'frost', 'long', 'insight', 'quake']), DARK = (N.DARK = ['blood', 'banner', 'bone', 'defy']);
+  /** The manuals. Rank 0 to 14: five steps, three grades to a step. */
+  const BOOKS = (N.BOOKS = ['body', 'devour', 'step', 'swords', 'thunder', 'frost', 'long', 'insight', 'quake']);
 
   /* Every number that decides how the game feels lives here. */
   const CFG = (N.CFG = {
@@ -222,7 +221,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     bar: along([0, 45], [2, 74], [5, 98], [12, 116], [20, 128]), head: 0.35, each: 1.3,   // how much a realm takes: a few dozen ghosts, all the way up. `each`: what a ghost is worth, on average
     signs: along([0, 0], [4, 0.6], [10, 1.1], [20, 1.7]),    // extra signs on a captain, on average
     fold: { dodge: 1, close: 2, answer: 3, burn: 0.4 },      // folds of thunder broken by getting out of the way, by only just getting out, and by drawing heaven's own shape back at it; how fast years go meanwhile
-    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [22, 32], first: 12, stay: 24, dark: 0.3 },
+    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [22, 32], first: 12, stay: 24 },
     rift: { r: 9, t: 1.05, dmg: 3 }, titan: { every: 3, r: 8.5, dmg: 3 },
     pearl: { need: 2, r: 8.5, dmg: 3, col: 4.2 },                           // dodges to fill it; how wide it goes off; the bolt that follows a beat later
     soul: { trail: 0.42, reach: 15, dmg: 2, w: 1.7, over: 3.5 },            // its line, next to yours; how far it lunges after a close dodge, how hard, how wide, how far past
@@ -248,7 +247,6 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     bell: { speed: 14.5, years: 6, jcd: 1.3, kcd: 9.5, parry: 0.36, gong: 4.4, dome: 2.8, toll: 3.2 },   // J takes the bolt on a bell; K is a bigger bell
     bloom: { speed: 15, years: 0, jcd: 1.8, kcd: 6.2, mist: 0.55, sip: 1 },               // J comes apart in petals; K drinks whoever is on the line, and the line stays drawn for the bolt
     storm: { speed: 15.3, years: 4, jcd: 1.5, kcd: 0, len: 5.4, time: 0.11, cost: 0.9, bolt: 3.8, call: 1.7 },   // J twice in a row; K pays for one more bolt, right now, and that one gives back half as much again
-    fiend: { speed: 17.2, years: 4, jcd: 1.35, kcd: 6.5, len: 8.6, time: 0.15, thirst: 2.3, feast: 1.15, river: 2.8, toll: 1 }   // the other side. Faster than anyone, and it runs out faster too. J cuts through whoever is in the way and drinks; K turns the line into a river of blood, and later on what drowns in it gets up again on your side
   });
   N.HEROES = Object.keys(HERO);
 
@@ -260,11 +258,11 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     { id: 'core', hp: 99, r: 1.5, v: [2, 2], w: 0, hit: 2 },   // these two only come apart for the right shape
     { id: 'chief', hp: 99, r: 1.05, v: [3.7, 4.1], w: 6, hit: 2 }
   ]);
-  const UP = (N.UP = { net: 2, after: 2, crush: 1, branch: 2, coil: 1, seed: 1, pierce: 2, tri: 2, back: 1, tide: 1, bloom: 2, combo: 2, wind: 2, live: 2, eat: 2, ward: 1, cut: 1, relay: 2, decoy: 1, quick: 2, gong: 2, shell: 2, drift: 2, nectar: 2, third: 1, cheap: 2, fang: 2, legion: 2, pearl: 2, soul: 2, field: 2, rift: 2, titan: 2 });
+  const UP = (N.UP = { net: 2, after: 2, crush: 1, branch: 2, coil: 1, seed: 1, pierce: 2, tri: 2, back: 1, tide: 1, bloom: 2, combo: 2, wind: 2, live: 2, eat: 2, ward: 1, cut: 1, relay: 2, decoy: 1, quick: 2, gong: 2, shell: 2, drift: 2, nectar: 2, third: 1, cheap: 2, pearl: 2, soul: 2, field: 2, rift: 2, titan: 2 });
   /** Which shape each one belongs to. The rest are yours whatever you fly. */
   N.UPOF = { net: 'ring', after: 'ring', crush: 'ring', branch: 'fork', coil: 'fork', seed: 'fork', pierce: 'lance', tri: 'lance', back: 'lance', tide: 'eight', bloom: 'eight' };
   /** And these only mean something to one of the five: the first is about J, the second about K. */
-  N.HEROUP = { sword: ['cut', 'relay'], shade: ['decoy', 'quick'], bell: ['gong', 'shell'], bloom: ['drift', 'nectar'], storm: ['third', 'cheap'], fiend: ['fang', 'legion'] };
+  N.HEROUP = { sword: ['cut', 'relay'], shade: ['decoy', 'quick'], bell: ['gong', 'shell'], bloom: ['drift', 'nectar'], storm: ['third', 'cheap'] };
   /** The gifts you can make more of, and the realm they come with. Nobody can pick these before they have the gift. */
   const GIFT = (N.GIFT = { pearl: 2, soul: 3, field: 4, rift: 5, titan: 6 });
   const OWN = {}; N.HEROES.forEach((h) => N.HEROUP[h].forEach((k) => { OWN[k] = h; })); N.ownerOf = (k) => OWN[k];
@@ -295,11 +293,11 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
       speed: h.speed * (1 + 0.12 * u('wind') + by('step', 0.04, 0.14)), trail: CFG.trail, net: u('net'), after: u('after'), crush: u('crush'),
       fork: CFG.forkN + 2 * u('branch'), coil: u('coil'), seed: u('seed'), lance: CFG.lance * (1 + 0.5 * u('pierce')), lanceW: CFG.lanceW + 0.5 * u('pierce'), beams: 1 + 2 * u('tri'), back: u('back'),
       blast: CFG.blast + 2.5 * u('tide'), tide: u('tide'), bloom: u('bloom'), combo: u('combo'),
-      live: CFG.live + 0.8 * u('live'), fang: 1 + u('fang'), river: (h.river || 0) + 0.7 * u('legion'), kin: S.hero === 'fiend' && S.realm >= 4 ? 2 + Math.floor((S.realm - 4) / 4) + 2 * u('legion') : 0, eat: (h.feast || 1) * (1 + 0.25 * u('eat') + by('devour', 0.15, 0.7) + by('blood', 0.35, 1.1)) * (S.dark ? 1.25 : 1), ward: u('ward'), bolt: (h.bolt || 3) + 0.9 * u('cheap'),
+      live: CFG.live + 0.8 * u('live'), eat: 1 + 0.25 * u('eat') + by('devour', 0.15, 0.7), ward: u('ward'), bolt: (h.bolt || 3) + 0.9 * u('cheap'),
       pearlR: CFG.pearl.r + 1.8 * u('pearl'), pearlD: CFG.pearl.dmg + u('pearl'), pearlN: 1 + u('pearl'), soulT: CFG.trail * (CFG.soul.trail + 0.22 * u('soul')), soulD: CFG.soul.dmg + u('soul'), soulB: u('soul'), fieldR: CFG.field.r + 1.6 * u('field'), fieldT: CFG.field.t + 1.2 * u('field'), fieldY: 0.25 * u('field'),
       riftR: CFG.rift.r + 2 * u('rift'), riftD: CFG.rift.dmg + u('rift'), titanR: CFG.titan.r + 1.6 * u('titan'), titanN: has(S, 'giant') ? 1 : Math.max(1, CFG.titan.every - u('titan')),
-      armour: 1 - by('body', 0.12, 0.5), xp: 1 + by('insight', 0.1, 0.45), age: (1 - by('long', 0.15, 0.55)) * (1 + by('blood', 0.2, 0.35)), swords: Math.round(by('swords', 1, 6)), swordT: 2.6 - 1.3 * Math.max(0, bk('swords')), swordD: 1 + Math.round(by('swords', 0, 2)), after5: Math.round(by('thunder', 1, 6)),
-      frost: by('frost', 5, 9.5), cold: 1 - by('frost', 0.35, 0.65), quakeR: by('quake', 4, 7.5), quakeT: 5 - 2 * Math.max(0, bk('quake')), wraiths: Math.round(by('banner', 3, 12)), bone: by('bone', 0.18, 0.55), boneR: 2.2 + by('bone', 0, 1.8), harsh: S.arts.defy === undefined ? 0 : 1 + Math.floor(S.arts.defy / 7)
+      armour: 1 - by('body', 0.12, 0.5), xp: 1 + by('insight', 0.1, 0.45), age: 1 - by('long', 0.15, 0.55), swords: Math.round(by('swords', 1, 6)), swordT: 2.6 - 1.3 * Math.max(0, bk('swords')), swordD: 1 + Math.round(by('swords', 0, 2)), after5: Math.round(by('thunder', 1, 6)),
+      frost: by('frost', 5, 9.5), cold: 1 - by('frost', 0.35, 0.65), quakeR: by('quake', 4, 7.5), quakeT: 5 - 2 * Math.max(0, bk('quake'))
     };
   }
   function bpm(S) { return CFG.bpm[S.realm] + S.hot * 6; }
@@ -313,7 +311,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     meta = meta || {};
     const S = {
       meta, hero: HERO[meta.hero] ? meta.hero : 'sword', ev: [], phase: 'play', t: 0, real: 0, beat: 0, bps: CFG.bpm[0] / 60, fk: 0, slow: 0, mag: 0, hold: 0, ease: 0, dis: null, tut: null,
-      realm: 0, rt: 0, arts: {}, dark: 0, gems: null, book: null, bookT: CFG.book.first, folds: null, verse: null, rifts: [], titan: null, titanN: 0, dragon: null, reborn: -1, river: null, kin: [], kinT: 0, zapB: 0, swordT: 1, quakeT: 2, wrT: 0, pops: [], shaken: 0, years: Math.max(CFG.start - CFG.debtFloor, CFG.start + HERO[HERO[meta.hero] ? meta.hero : 'sword'].years - CFG.debtYears * (meta.debt || 0)), cap: CFG.cap[0], bank: 0, bankT: 0, bankV: 0,
+      realm: 0, rt: 0, arts: {}, gems: null, book: null, bookT: CFG.book.first, folds: null, verse: null, rifts: [], titan: null, titanN: 0, dragon: null, reborn: -1, zapB: 0, swordT: 1, quakeT: 2, shaken: 0, years: Math.max(CFG.start - CFG.debtFloor, CFG.start + HERO[HERO[meta.hero] ? meta.hero : 'sword'].years - CFG.debtYears * (meta.debt || 0)), cap: CFG.cap[0], bank: 0, bankT: 0, bankV: 0,
       loans: 0, hot: Math.min(2, meta.debt || 0), up: Object.assign({}, meta.up), stat: null, lv: 0, notch: 0, pending: 0, chooseT: 0, offer: null,
       kills: 0, best: 0, flow: 0, bestFlow: 0, n: 0, bar: 0, barNeed: CFG.bar[0], full: false, riseT: 0,
       p: { x: 0, z: 0, vx: 0, vz: 0, ax: 0, az: -1, hx: 0, hz: -1, turn: 0, buf: 0, dt: 0, dx: 0, dz: -1, ch: 1, cdT: 0, kbuf: 0, kT: 0, parry: 0, dome: 0, mist: 0, thread: 0, inv: 0, live: 0, stun: 0, wardT: 0, last: { b: -99, x: 0, z: 0, s: 0 } },
@@ -326,7 +324,6 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
       S.realm = WORLD[meta.from] || 0; S.cap = CAP[S.realm]; S.barNeed = CFG.bar[S.realm]; S.years = S.cap * CFG.start / 100; S.known = SHAPES.slice(); S.peaks = N.peaks(meta.from + 1); S.reborn = S.realm >= 7 ? meta.from : -1;
       for (let i = 0; i < [0, 9, 16, 26][meta.from]; i++) { const o = roll(S); if (!o.length) break; const k = o[Math.floor(rnd() * o.length)]; S.up[k] = (S.up[k] || 0) + 1; S.lv++; } const L = BOOKS.slice(), m = Math.round((S.realm / LAST) * 13); for (let i = 0; i < [0, 2, 4, 6][meta.from]; i++) S.arts[L.splice(Math.floor(rnd() * L.length), 1)[0]] = Math.max(0, m - 1 - i); if (S.realm >= 5) grow(S); S.from = S.realm; // and a few manuals
     }
-    if (S.hero === 'fiend') S.dark = 1; // born to it
     recalc(S); S.p.ch = S.stat.dashes; N.level(S, meta.level);
     S.strike = { from: 0, at: 6, led: false };
     return S;
@@ -365,7 +362,6 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     if (S.hero === 'shade') return S.shade ? 'go' : 'no';
     if (S.hero === 'bloom') return S.marked > 0 || (S.phase === 'trib' && S.trail.length > 20) ? 'go' : 'no'; // nobody to drink from in a tribulation, so it drinks the thunder
     if (S.hero === 'storm') return callAt(S) ? 'go' : 'no';
-    if (S.hero === 'fiend') return S.trail.length > 12 ? 'go' : 'no';
     return 'go';
   };
   function ask(S) { // the key went down
@@ -384,7 +380,6 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
       let y = 0, n = 0; S.foes.forEach((f) => { if (f.dead || !(f.mark || f.loop)) return; const k = (f.sigs ? 5 : f.k === 2 ? 3 : 1) * (f.loop ? 1.5 : 1); y += k; n++; if (!f.sigs) f.dry = 3.2; ev(S, 'sip', { f, k }); });
       y = Math.pow(y, 0.72) * S.stat.sip * CFG.soft[S.realm] * CFG.mul[S.realm] * S.stat.eat; if (S.phase === 'trib') { y = S.cap * 0.035 * S.stat.sip; n = 1; hush(S, S.p.x, S.p.z, 8); } pay(S, y); ev(S, 'drink', { n, y, x: S.p.x, z: S.p.z, trail: S.trail }); S.p.kT = S.stat.kcd;
     },
-    fiend(S) { S.river = { P: S.trail.filter((_, i) => i % 2 === 0).map((q) => [q.x, q.z]), t: 0, T: S.stat.river, tick: 0 }; S.p.kT = S.stat.kcd; ev(S, 'river', S.river); if (S.phase === 'trib' && S.stat.kin && S.kin.length < S.stat.kin) spawnKin(S, S.p.x, S.p.z); },
     storm(S) {
       const at = callAt(S), was = S.strike; S.years -= S.stat.cost * CFG.mul[S.realm];
       if (was.at - at < 1.2) { was.from = was.at; was.at += CFG.beats; } // the one that was coming anyway would land right behind it, so it waits a bar
@@ -421,7 +416,6 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   function hush(S, x, z, r) { S.cols = S.cols.filter((c) => { if (c.mine || hyp(c.x - x, c.z - z) > r + c.r * 0.5) return true; ev(S, 'fizzle', { x: c.x, z: c.z }); return false; }); }
   const worthy = (S) => CFG.pay[S.realm] * CFG.mul[S.realm];
   /** One of theirs, now one of yours. */
-  function spawnKin(S, x, z) { S.kin.push({ x, z, vx: 0, vz: 0, t: 0, cd: 0, yaw: 0, i: S.uid++ }); ev(S, 'kin', { x, z }); }
   /** Years for the ones that just came apart without a bolt. */
   function reap(S, k) { if (!k) return; pay(S, k * CFG.kill * S.stat.eat * worthy(S)); S.foes = S.foes.filter((f) => !f.dead); }
   /** Something ran into the bell while it was up. */
@@ -437,10 +431,9 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   /** Is this a good moment for K? The game uses it to point the key out, the test hands to decide. */
   N.worth = function (S) {
     const k = N.k(S), p = S.p; if (k === 'catch') return 9; if (k !== 'go') return 0;
-    if (S.phase === 'trib' && S.hero !== 'storm' && S.hero !== 'shade') return S.hero === 'fiend' ? +(S.kin.length < S.stat.kin || S.cols.length > 6) : S.hero === 'bloom' ? +(S.years + S.bank < S.cap * 0.9) : S.hero === 'sword' ? +(S.trail.length > 40) : +S.cols.some((c) => !c.mine && c.at - S.beat < 0.8 && hyp(c.x - p.x, c.z - p.z) < c.r + 0.5);
+    if (S.phase === 'trib' && S.hero !== 'storm' && S.hero !== 'shade') return S.hero === 'bloom' ? +(S.years + S.bank < S.cap * 0.9) : S.hero === 'sword' ? +(S.trail.length > 40) : +S.cols.some((c) => !c.mine && c.at - S.beat < 0.8 && hyp(c.x - p.x, c.z - p.z) < c.r + 0.5);
     if (S.hero === 'sword') return S.foes.reduce((n, f) => n + (f.mark && !f.sigs && !f.dead ? 1 : 0), 0) / 4;
     if (S.hero === 'shade') { const q = S.shade, dx = q.x - p.x, dz = q.z - p.z, L = hyp(dx, dz); let n = S.join ? S.join.c * 9 + S.join.n : 0; if (L > 7) S.foes.forEach((f) => { if (f.dead || f.mark || f.sigs) return; const u = ((f.x - p.x) * dx + (f.z - p.z) * dz) / (L * L); if (u > 0 && u < 1 && hyp(p.x + dx * u - f.x, p.z + dz * u - f.z) < 1.5) n++; }); return n / 5; }
-    if (S.hero === 'fiend') return S.marked / 5;
     if (S.hero === 'bell') return S.foes.reduce((n, f) => n + (!f.dead && !f.loop && hyp(f.x - p.x, f.z - p.z) < 5 ? 1 : 0), 0) / 5;
     if (S.hero === 'bloom') return S.years + S.bank < S.cap * 0.9 ? S.marked / 5 : 0;
     const R = S.read; if (!R) return 0; let n = S.marked; if (R.loop) n += R.loop.n * 1.2; if (R.lance) S.foes.forEach((f) => { if (inBeam(R.lance, f) >= 0) n++; }); if (R.eight) n += 3; S.foes.forEach((f) => { if (f.met && f.met.length) n += 7; }); if (S.verse && R.kinds.includes(S.verse.k)) n += 9; return n / 5;
@@ -461,7 +454,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     if (p.dt > 0) {
       const k = Math.min(dp, p.dt), v = HERO[S.hero].len / HERO[S.hero].time;
       p.x += p.dx * v * k; p.z += p.dz * v * k; p.dt -= dp; p.hx = p.dx; p.hz = p.dz; p.turn *= 0.8;
-      if (st.cut || S.hero === 'fiend') { const fang = S.hero === 'fiend' ? st.fang : 0; let n = 0; S.foes.forEach((f) => { if (!f.dead && !f.sigs && f.cutBy !== p.last.b && hyp(f.x - p.x, f.z - p.z) < 1.7 + f.r + fang * 0.25) { f.cutBy = p.last.b; if (hurt(S, f, Math.max(1, fang), fang ? 'fang' : 'blade')) n++; } }); reap(S, n * (1 + fang)); if (fang && n) p.cdT -= 0.1 * n; }
+      if (st.cut) { let n = 0; S.foes.forEach((f) => { if (!f.dead && !f.sigs && f.cutBy !== p.last.b && hyp(f.x - p.x, f.z - p.z) < 1.7 + f.r) { f.cutBy = p.last.b; if (hurt(S, f, 1, 'blade')) n++; } }); reap(S, n); }
       if (p.dt <= 0) { p.dt = 0; p.vx = p.dx * sp * 1.35; p.vz = p.dz * sp * 1.35; }
     } else {
       const k = 1 - exp(-CFG.grip * dp); p.vx += (p.ax * sp * mag - p.vx) * k; p.vz += (p.az * sp * mag - p.vz) * k;
@@ -576,7 +569,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   N.add = add;
   /** Whatever dies counts, and however it died, towards the next realm. */
   function count(S, f) { const w = KIND[f.k].w; f.dead = true; S.kills++; if (!S.tut) S.bar = Math.min(S.barNeed * (1 + CFG.head), S.bar + w * S.stat.xp); return w; }
-  function kill(S, f, how) { const w = count(S, f); ev(S, 'kill', { f, how, w }); if (S.stat.bone && how !== 'bone' && S.pops.length < 8 && rnd() < S.stat.bone) S.pops.push({ x: f.x, z: f.z }); }
+  function kill(S, f, how) { const w = count(S, f); ev(S, 'kill', { f, how, w }); }
   /** The sky clears the board. They count too. */
   function sweep(S) { S.foes.forEach((f) => { if (!f.dead) { const w = count(S, f); ev(S, 'sweep', { f, w }); } }); S.foes = []; }
   function hurt(S, f, dmg, how) {
@@ -679,7 +672,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   function crowd(S, x, z, R) { const F = S.foes.filter((f) => !f.dead && hyp(f.x - x, f.z - z) < R), step = Math.max(1, Math.floor(F.length / 24)); let b = null, m = 0; for (let i = 0; i < F.length; i += step) { let n = 0; for (const g of F) if (Math.abs(g.x - F[i].x) < 5 && Math.abs(g.z - F[i].z) < 5) n += g.sigs ? 3 : 1; if (n > m) { m = n; b = F[i]; } } return b && { x: b.x, z: b.z, n: m }; }
   /** You're in the circle and it's coming down. Does anything you did stop it? Only the shadow draws it away from wherever you are. */
   function guard(S, st) {
-    if (tamed(S)) return 'tame'; const p = S.p, inn = caught(S, st); if (S.hero === 'shade' && S.shade && p.last.b >= st.lockB - 0.12) return 'shade'; if (!inn) return 'out'; if (p.parry > 0) return 'bell'; if (p.mist > 0) return 'mist'; if (p.dt > 0 || ((S.hero === 'sword' || S.hero === 'storm' || S.hero === 'fiend') && dashOff(S, st) > -CFG.dashInv)) return 'dash'; return p.dome > 0 ? 'dome' : S.kin.length && S.t > S.kinT ? 'kin' : ''; // or one of your own steps into it, now and then
+    if (tamed(S)) return 'tame'; const p = S.p, inn = caught(S, st); if (S.hero === 'shade' && S.shade && p.last.b >= st.lockB - 0.12) return 'shade'; if (!inn) return 'out'; if (p.parry > 0) return 'bell'; if (p.mist > 0) return 'mist'; if (p.dt > 0 || ((S.hero === 'sword' || S.hero === 'storm') && dashOff(S, st) > -CFG.dashInv)) return 'dash'; return p.dome > 0 ? 'dome' : '';
   }
   /** Would J do any good right now? A dash or a shadow helps from the moment it locks, petals for as long as they last, a bell only at the very end. */
   N.jay = function (S) { const st = S.strike, h = S.stat; if (S.pend > 0) return true; if (!st || !st.spot || S.dis || S.p.dome > 0 || N.clear(S)) return false; const sec = (st.at - S.beat) / S.bps; return sec < (S.hero === 'bell' ? HERO.bell.parry - 0.04 : S.hero === 'bloom' ? h.mist - 0.04 : 9); };
@@ -733,7 +726,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   const PAT = [[4], [4, 4, 2], [4, 4, 2], [4, 4, 2, 4, 2], [4, 2, 4, 4, 2], [4, 2, 4, 2, 4, 4, 2, 2]]; // beats between bolts, for each of the six tribulations
   function strike(S, st) {
     const p = S.p, by = guard(S, st), dodged = !!by, key = dodged && p.last.b >= st.lockB, far = hyp(p.x - st.spot.x, p.z - st.spot.z) - CFG.spot, near = by === 'out' && far < CFG.shave, perfect = by !== 'dome' && (near || (key && dashOff(S, st) >= -CFG.perfect && hyp(p.last.x - st.spot.x, p.last.z - st.spot.z) < CFG.spot)), D = CFG.dmg, plus = perfect ? 1 : 0;
-    const kin = by === 'kin', at = by === 'shade' && S.shade ? S.shade : by === 'bell' || by === 'dome' || kin || !dodged ? p : st.spot, x = at.x, z = at.z, s = key ? p.last.s : S.ts, M = new Map(), kinds = new Set(), rung = by === 'bell' || by === 'dome'; let R = null; // it lands where it said it would, unless you hold up a bell or leave it a shadow
+    const at = by === 'shade' && S.shade ? S.shade : by === 'bell' || by === 'dome' || !dodged ? p : st.spot, x = at.x, z = at.z, s = key ? p.last.s : S.ts, M = new Map(), kinds = new Set(), rung = by === 'bell' || by === 'dome'; let R = null; // it lands where it said it would, unless you hold up a bell or leave it a shadow
     if (dodged) { // it takes the line as it stood when it locked, when you jumped or right now, whichever makes more of it
       const e = S.trail.length - 1, A = read(S, upTo(S, s)), B = read(S, e), C = read(S, upTo(S, st.s)), L = A.loop || B.loop || C.loop; if (L) grab(S, L, true); R = { forks: B.forks, lance: A.lance || B.lance || C.lance, loop: null, eight: eight(S, S.loops) };
     }
@@ -758,7 +751,6 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     wipe(S); if (S.ghost) S.ghost.trail = [];
     if (S.hero === 'shade' && dodged && S.shade && S.shade.t < 1.2) { S.trail.push({ x: S.shade.x, z: S.shade.z, s: S.ts, d: 2, c: 0 }); p.thread = 1; } // the new line starts at the feet of the one who took the bolt
     if (rung) clang(S, true); if (by === 'bell' || by === 'shade') gain(S); // a bolt that rings the bell, or falls for the shadow, leaves some years behind
-    if (kin) { const q = S.kin.shift(); S.flow = 0; S.kinT = S.t + 11; ev(S, 'martyr', { x: q.x, z: q.z }); }
     else if (dodged) { S.flow++; S.bestFlow = Math.max(S.bestFlow, S.flow); if (perfect) { p.live = S.stat.live; ev(S, 'live'); } }
     else { S.flow = 0; harm(S, CFG.struck, 'struck'); p.stun = 0.22; }
     if (st.called) { S.strike = st.next; return; } // one you asked for: the next one still comes when it was always going to
@@ -866,21 +858,12 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
       const D = S.dragon, v = 46; D.t += dt; let t = null, d = 15; S.foes.forEach((f) => { if (f.dead || f.sigs || D.hit.has(f)) return; const l = hyp(f.x - D.x, f.z - D.z); if (l < d) { d = l; t = f; } }); if (t && D.t > 0.12) { const a = Math.atan2(t.z - D.z, t.x - D.x), b = Math.atan2(D.dz, D.dx); let q = a - b; q -= Math.round(q / TAU) * TAU; const c = b + clamp(q, -15 * dt, 15 * dt); D.dx = Math.cos(c); D.dz = Math.sin(c); }
       D.x += D.dx * v * dt; D.z += D.dz * v * dt; D.P.push(D.x, D.z); if (D.P.length > 90) D.P.splice(0, 2); each(D.x, D.z, 1.5, (f) => { if (f.sigs || D.hit.has(f)) return; D.hit.add(f); if (hurt(S, f, 3, 'dragon')) k++; }); if (D.t > 1.5) S.dragon = null;
     }
-    if (S.river) { // whoever's in it can't get out, and what it takes from them it gives to you
-      const Q = S.river; Q.t += dt; Q.tick -= dt; if (Q.tick <= 0) { Q.tick = 0.24; let n = 0; if (S.phase === 'trib') { S.cols = S.cols.filter((c) => { if (c.mine || !Q.P.some((q) => hyp(q[0] - c.x, q[1] - c.z) < c.r)) return true; ev(S, 'fizzle', { x: c.x, z: c.z }); return false; }); } S.foes.forEach((f) => { if (f.dead || f.sigs || !Q.P.some((q) => hyp(q[0] - f.x, q[1] - f.z) < 1.5 + f.r * 0.5)) return; f.dry = Math.max(f.dry || 0, 0.5); f.bleed = (f.bleed || 0) + 1; if (f.bleed % 2 === 0 && hurt(S, f, 1, 'river')) { n++; if (S.kin.length < st.kin && rnd() < 0.4) spawnKin(S, f.x, f.z); } }); if (n) { reap(S, n * 1.6); } } if (Q.t >= Q.T) S.river = null;
-    }
-    if (S.kin.length) S.kin = S.kin.filter((q, i) => { // they go for whoever is near you, and come back when there's nobody
-      q.t += dt; q.cd -= dt; while (S.kin.length > 12) return false; let t = null, d = 13; if (S.phase === 'play') S.foes.forEach((f) => { if (f.dead || f.sigs || hyp(f.x - p.x, f.z - p.z) > 17) return; const l = hyp(f.x - q.x, f.z - q.z) + ((f.id + q.i) % 5) * 0.8; if (l < d) { d = l; t = f; } }); const a = (i / S.kin.length) * TAU + S.t * 0.6, tx = t ? t.x : p.x + Math.cos(a) * 3.2, tz = t ? t.z : p.z + Math.sin(a) * 3.2, dx = tx - q.x, dz = tz - q.z, l = hyp(dx, dz) || 1, v = t ? 17 : Math.min(20, l * 5), g = 1 - exp(-8 * dt); q.vx += ((dx / l) * v - q.vx) * g; q.vz += ((dz / l) * v - q.vz) * g; q.x += q.vx * dt; q.z += q.vz * dt; if (l > 0.2) q.yaw = Math.atan2(dx, dz);
-      if (t && q.cd <= 0 && hyp(t.x - q.x, t.z - q.z) < 1.3 + t.r) { q.cd = 0.42; ev(S, 'claw', { x: t.x, z: t.z }); if (hurt(S, t, 1 + (S.realm > 11 ? 1 : 0), 'kin')) k++; } return q.t < 16 || S.phase === 'trib';
-    });
     const near = (n, r) => S.foes.filter((f) => !f.dead && !f.sigs && hyp(f.x - p.x, f.z - p.z) < r).sort((a, b) => hyp(a.x - p.x, a.z - p.z) - hyp(b.x - p.x, b.z - p.z)).slice(0, n);
     if (has(S, 'armor') && Math.floor(S.beat) !== S.zapB && S.phase === 'play') { S.zapB = Math.floor(S.beat); near(3, 8.5).forEach((f) => { ev(S, 'zap', { f }); if (hurt(S, f, 2, 'zap')) k++; }); }
     if (S.phase === 'play' && !S.dis) {
       if (st.swords && (S.swordT -= dt) <= 0) { S.swordT = st.swordT; const F = near(st.swords, 19); if (F.length) ev(S, 'volley', { F: F.map((f) => [f.x, f.z]) }); F.forEach((f) => { if (hurt(S, f, st.swordD, 'swords')) k++; }); }
       if (st.quakeR && (S.quakeT -= dt) <= 0) { const c = crowd(S, p.x, p.z, 20); S.quakeT = c ? st.quakeT : 0.5; if (c) { ev(S, 'quake', { x: c.x, z: c.z, r: st.quakeR }); each(c.x, c.z, st.quakeR, (f) => { if (hurt(S, f, 3, 'quake')) k++; }); } }
-      if (st.wraiths && (S.wrT -= dt) <= 0) { S.wrT = 0.3; let n = Math.ceil(st.wraiths / 2.5); each(p.x, p.z, 4, (f) => { if (n > 0 && !f.sigs) { n--; ev(S, 'bite', { f }); if (hurt(S, f, 1, 'wraith')) k++; } }); }
     }
-    if (S.pops.length) { const L = S.pops; S.pops = []; L.forEach((q) => { ev(S, 'pyre', { x: q.x, z: q.z, r: st.boneR }); each(q.x, q.z, st.boneR, (f) => { if (!f.sigs && hurt(S, f, 1, 'bone')) k++; }); }); }
     reap(S, k);
   }
   /** Something with a blade went through the old part of your line. What's behind the cut is gone; a ring you've closed is not. */
@@ -976,15 +959,15 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
    * it, and the next bolt goes back up where it came from.
    */
   function startTrib(S) {
-    const p = S.p, t = TIER[S.realm], n = FOLDS[S.realm] + (S.dark ? 3 : 0), b = Math.ceil(S.beat); S.phase = 'trib'; S.full = false; S.cols = []; S.orbs = []; S.blade = null; S.shade = null; p.kT = 0; S.fields = []; S.rifts = []; S.dragon = S.titan = S.book = S.gems = S.river = null;
+    const p = S.p, t = TIER[S.realm], n = FOLDS[S.realm], b = Math.ceil(S.beat); S.phase = 'trib'; S.full = false; S.cols = []; S.orbs = []; S.blade = null; S.shade = null; p.kT = 0; S.fields = []; S.rifts = []; S.dragon = S.titan = S.book = S.gems = null;
     S.folds = { n, left: n, t: 0, x: p.x, z: p.z, tier: t }; S.verse = null; ev(S, 'trib', { n, tier: t }); sweep(S); S.seeds = []; wipe(S); S.eye = t > 3 ? { x: p.x * 0.5, z: p.z * 0.5, nx: b + 17, w: 0 } : null;
     S.strike = { from: S.beat, at: b + 9, led: false }; S.n = 0; S.grace = 2.8; p.inv = 2.8; // time to look around
   }
   /** Some folds of it are gone. The last one opens the sky. */
   function fold(S, n, k, x, z) { const F = S.folds; if (!F || F.left <= 0) return; n = Math.min(n, F.left); F.left -= n; ev(S, 'fold', { n, k, x, z, left: F.left }); }
   function verdict(S, D) {
-    const V = S.verse, C = CFG.fold, by = V && D.made.includes(V.k); if (!D.dodged || D.by === 'kin') { S.verse = null; return; }
-    fold(S, (by ? C.answer + S.stat.harsh : D.perfect ? C.close : C.dodge), by ? V.k : null, D.x, D.z); if (by) { pay(S, S.cap * 0.03); if (!S.known.includes(V.k)) { S.known.push(V.k); ev(S, 'learn', { k: V.k }); } } if (V && (by || --V.n <= 0)) S.verse = null;
+    const V = S.verse, C = CFG.fold, by = V && D.made.includes(V.k); if (!D.dodged) { S.verse = null; return; }
+    fold(S, (by ? C.answer : D.perfect ? C.close : C.dodge), by ? V.k : null, D.x, D.z); if (by) { pay(S, S.cap * 0.03); if (!S.known.includes(V.k)) { S.known.push(V.k); ev(S, 'learn', { k: V.k }); } } if (V && (by || --V.n <= 0)) S.verse = null;
   }
   /** What heaven writes, in steps along the way you're going and to the side of it: where the thunder comes down and when, and the way through. */
   const VERSE = {
@@ -1020,7 +1003,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   }
   function rise(S, dt) {
     S.p.inv = 1; S.riseT -= dt; S.years = Math.min(S.cap, S.years + (S.heal * dt) / (S.riseN * 0.8)); if (S.riseT > 0) return;
-    if (S.realm === LAST) { S.phase = 'won'; ev(S, 'won', { dark: S.dark > 0 }); return; }
+    if (S.realm === LAST) { S.phase = 'won'; ev(S, 'won'); return; }
     S.phase = 'play'; S.folds = null; S.pending++; S.lv++; S.chooseT = 1.6; S.spawn = { acc: 8, wait: 0.8, brute: 12, ring: 30, chief: 3 }; S.seeds = []; S.shade = null; wipe(S); const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 6, led: false }; S.n = 0; S.bookT = Math.min(S.bookT, 9); up(S, false);
   }
   /** One realm further. You keep the share of a life you had. */
@@ -1039,7 +1022,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     const p = S.p, G = S.gems; if (!G || dt <= 0) return;
     G.L = G.L.filter((g) => {
       g.t += dt; const dx = g.x - p.x, dz = g.z - p.z, d = hyp(dx, dz) || 1;
-      if (g.k === 'feather') { g.a += dt * 0.55; g.x = g.x0 + Math.cos(g.a) * 8; g.z = g.z0 + Math.sin(g.a) * 8; } // on the wind
+      if (g.k === 'feather') { g.a += dt * 0.55; g.x = g.x0 + Math.cos(g.a) * 8; g.z = g.z0 + Math.sin(g.a) * 8; const R = hyp(g.x, g.z), e = CFG.arena - 4; if (R > e) { g.x *= e / R; g.z *= e / R; } } // on the wind, and never off the edge
       else if (g.k === 'ginseng') { // it has legs, and it has seen you
         const run = d < 12 && g.legs > 0; g.legs = run ? g.legs - dt : Math.min(2.4, g.legs + dt * (g.legs <= 0 ? 0.8 : 0.5)); if (g.legs <= 0) g.legs = -0.9; if (run) { let ux = dx / d, uz = dz / d; const R = hyp(g.x, g.z); if (R > 34) { ux -= (g.x / R) * 1.3; uz -= (g.z / R) * 1.3; } const s = Math.sin(g.t * 5) * 0.5, l = hyp(ux, uz) || 1, vx = (ux / l) - (uz / l) * s, vz = (uz / l) + (ux / l) * s; g.x += vx * 12 * dt; g.z += vz * 12 * dt; g.yaw = Math.atan2(vx, vz); g.run = 1; } else { g.run = 0; g.yaw = Math.atan2(-dx, -dz); } if (S.land > 0) S.peaks.forEach((q) => { const ax = g.x - q.x, az = g.z - q.z, L = hyp(ax, az) || 1, m = q.r + 1.4; if (L < m) { g.x = q.x + (ax / L) * m; g.z = q.z + (az / L) * m; } });
       } else if (g.k === 'star' && S.beat > g.nx && d < 30) { g.nx = Math.ceil(S.beat) + 4; const a = rnd() * TAU; for (let i = 0; i < 5; i++) S.cols.push({ x: g.x + Math.cos(a + (i / 5) * TAU) * 4.4, z: g.z + Math.sin(a + (i / 5) * TAU) * 4.4, r: 1.7, from: S.beat, at: g.nx - 2 + i * 0.12 }); } // it fell out of a storm, and brought some of it along
@@ -1050,15 +1033,15 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
   /** Every so often somebody's old manual turns up, better ones the higher you go. */
   function library(S, dt) {
     const B = S.book, C = CFG.book, p = S.p; if (dt <= 0) return;
-    if (!B) { if ((S.bookT -= dt) > 0) return; S.bookT = rr(C.wait[0], C.wait[1]); const dark = S.hero === 'fiend' ? rnd() < 0.5 : S.realm > 0 && rnd() < (S.dark ? 0.55 : C.dark), L = (dark ? DARK : BOOKS).filter((k) => S.arts[k] === undefined || S.arts[k] < 14); if (!L.length) return;
-      const id = L[Math.floor(rnd() * L.length)], q = scatter(S, 13, 24, S.gems ? S.gems.L : []); let rank = clamp(Math.round((S.realm / LAST) * 13 + rr(-1.4, 1.9)), 0, 14); if (S.arts[id] !== undefined) rank = Math.min(14, Math.max(rank, S.arts[id] + 1)); S.book = { id, rank, dark, x: q[0], z: q[1], t: 0 }; ev(S, 'book', S.book); return; }
+    if (!B) { if ((S.bookT -= dt) > 0) return; S.bookT = rr(C.wait[0], C.wait[1]); const L = BOOKS.filter((k) => S.arts[k] === undefined || S.arts[k] < 14); if (!L.length) return;
+      const id = L[Math.floor(rnd() * L.length)], q = scatter(S, 13, 24, S.gems ? S.gems.L : []); let rank = clamp(Math.round((S.realm / LAST) * 13 + rr(-1.4, 1.9)), 0, 14); if (S.arts[id] !== undefined) rank = Math.min(14, Math.max(rank, S.arts[id] + 1)); S.book = { id, rank, x: q[0], z: q[1], t: 0 }; ev(S, 'book', S.book); return; }
     B.t += dt; if (B.t > C.stay) { ev(S, 'bookGone', B); S.book = null; return; }
     if (B.t > 0.6 && hyp(B.x - p.x, B.z - p.z) < C.r && !S.dis && !(S.strike && S.strike.spot) && S.hold <= 0) { S.found = B; S.book = null; S.resume = S.phase; S.phase = 'book'; ev(S, 'found', B); }
   }
   /** You've read the first page. Do you go on? */
   N.study = function (S, yes) {
     const B = S.found; S.found = null; S.phase = S.resume || 'play'; S.ease = 0.5; S.p.inv = Math.max(S.p.inv, 0.8); if (!B || !yes) { ev(S, 'left', B); return; }
-    const first = B.dark && !S.dark; S.arts[B.id] = B.rank; if (B.dark) S.dark++; recalc(S); S.p.ch = S.stat.dashes; ev(S, 'learnt', { id: B.id, rank: B.rank, dark: B.dark, first }); if (first) { shock(S, S.p.x, S.p.z, 12, 3, 'fall'); shove(S, 20, 20); }
+    S.arts[B.id] = B.rank; recalc(S); S.p.ch = S.stat.dashes; ev(S, 'learnt', { id: B.id, rank: B.rank });
   };
 
   /* ------------------------------ first steps ----------------------- */
@@ -1171,11 +1154,11 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     jName: { keys: ['J', 'J'], mouse: ['左键', 'the left button'], pad: ['A', 'A'] }, kName: { keys: ['K', 'K'], mouse: ['右键', 'the right button'], pad: ['X', 'X'] }, quoted: ['「{n}」', '“{n}”'], jShort: { keys: 'J', mouse: ['左键', 'L'], pad: 'A' }, kShort: { keys: 'K', mouse: ['右键', 'R'], pad: 'X' },
     other: ['EN', '中文'], sound: ['声音', 'Sound'], calmFx: ['少闪屏', 'Fewer flashes'], diff: ['难度', 'Difficulty'], levels: [['简单', '中等', '困难', '逆天', '死劫'], ['Easy', 'Normal', 'Hard', 'Defiant', 'Doom']], levelD: [['落雷前红圈闪半秒。渡完劫回血 50%', '红圈只闪 0.2 秒。渡完劫回血 40%', '没有红圈，听拍子躲。渡完劫回血 30%', '没有红圈，雷常常连劈两道。渡完劫回血 20%', '雷最急，鬼最凶，也没人借寿给你。渡完劫只回 10%'], ['Red for half a second before it lands. A tribulation gives back 50% of your life', 'Red for a fifth of a second. A tribulation gives back 40%', 'No warning, go by the beat. A tribulation gives back 30%', 'No warning, and the bolt often comes twice. A tribulation gives back 20%', 'Quickest bolts, fiercest ghosts, nobody to borrow from. A tribulation gives back only 10%']], full: ['全屏', 'Full screen'], on: ['开', 'on'], off: ['关', 'off'],
     paused: ['停一停', 'Paused'], resume: ['接着飞', 'Keep flying'], quit: ['回到标题', 'Quit to title'],
-    who: ['第 {n} 世 · {h}<br>{w}', 'Life {n} · {h}<br>{w}'], yr: ['年', (p) => (p.n === 1 ? 'year' : 'years')], thr: ['魔道', 'The Dark Path'],
+    who: ['第 {n} 世 · {h}<br>{w}', 'Life {n} · {h}<br>{w}'], yr: ['年', (p) => (p.n === 1 ? 'year' : 'years')],
     realms: [['炼气', '筑基', '金丹', '元婴', '化神', '炼虚', '合体', '涅槃', '大帝', '人仙', '地仙', '玄仙', '金仙', '太乙金仙', '大罗金仙', '道元', '混元', '天神', '神王', '神皇', '主宰'], ['First Breath', 'Foundation', 'Golden Core', 'Nascent Soul', 'Divinity', 'Void', 'Union', 'Nirvana', 'Great Emperor', 'Mortal Immortal', 'Earth Immortal', 'Arcane Immortal', 'Golden Immortal', 'Taiyi Immortal', 'Daluo Immortal', 'Dao Origin', 'Primal Chaos', 'Celestial', 'God King', 'God Emperor', 'Sovereign']],
     worlds: [['凡界', '灵界', '仙界', '神界'], ['Mortal World', 'Spirit World', 'Immortal World', 'Divine World']],
     /* the one bar */
-    left: ['还差约 {n} 只', 'about {n} ghosts to go'], leftD: ['还差约 {n} 人', 'about {n} to go'], lacks: ['修为满了，还差 {n} 件天材地宝', (p) => 'Ready. ' + pl(p.n, 'treasure', 'treasures') + ' to find'], ready: ['晋级！', 'Through!'], folds: ['雷劫还剩 {n} 重', (p) => pl(p.n, 'fold', 'folds') + ' of thunder left'], toTop: ['飞升', 'Ascend'], toDark: ['魔主', 'Dark Lord'], trib: ['渡劫', 'Tribulation'],
+    left: ['还差约 {n} 只', 'about {n} ghosts to go'], lacks: ['修为满了，还差 {n} 件天材地宝', (p) => 'Ready. ' + pl(p.n, 'treasure', 'treasures') + ' to find'], ready: ['晋级！', 'Through!'], folds: ['雷劫还剩 {n} 重', (p) => pl(p.n, 'fold', 'folds') + ' of thunder left'], toTop: ['飞升', 'Ascend'], trib: ['渡劫', 'Tribulation'],
     limit: ['寿限 {n} 年', 'You may live {n} years'], flyUp: ['飞升 · {w}', 'Ascending to the {w}'], healed: ['回血 {n}%', '+{n}% life'],
     flow: ['连躲 <b>{n}</b>', '<b>{n}</b> in a row'],
 
@@ -1196,14 +1179,13 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     k_shade: ['影子还在那边。按 {k}！', 'Your shadow is still over there. Press {k}!'], k_shade2: ['和它换位，圈当场合上', 'Trade places with it and the ring snaps shut'],
     k_bell: ['被围住了。按 {k}！', 'You’re surrounded. Press {k}!'], k_bell2: ['三秒里谁也伤不到你，撞谁谁散', 'For three seconds nothing can hurt you. Ram them'],
     k_bloom: ['线上有鬼了。按 {k}！', 'There are ghosts on your line. Press {k}!'], k_bloom2: ['把它们的寿元吸过来，线还留着，等雷来劈', 'Drink their years. The line stays for the bolt to follow'],
-    k_fiend: ['线上有人了。按 {k}！', 'There are people on your line. Press {k}!'], k_fiend2: ['线变成血河，踩进去的走不了', 'The line turns into a river of blood, and whoever is in it stays in it'],
     k_storm: ['招画好了。按 {k}，现在就叫雷！', 'It’s drawn. Press {k} and call the bolt now!'], k_storm2: ['花一点寿元。雷马上到，记得飞出圈', 'It costs a little life, and it’s quick. Get out of its circle'],
     t_trib: ['天劫来了，一共 {n} 重', 'A tribulation: {n} folds of thunder'], t_trib2: ['没有鬼，只有雷。躲开一道，破一重', 'No ghosts, only lightning. Every bolt you dodge breaks a fold'],
     t_verse: ['天在画「{n}」。你也画一个，把雷打回去', 'Heaven is drawing the {n}. Draw it back'], t_verse2: ['顺着空出来的路飞就行，一下破三重', 'Just follow the way through. That breaks three folds at once'],
     t_gem: ['这一境，还得找到天材地宝', 'This realm asks for a treasure too'], t_gem2: ['它就长在这片云海里，跟着箭头飞过去', 'It’s somewhere in these clouds. Follow the arrow'], t_full: ['修为满了，还差 {n} 件天材地宝', (p) => 'You’re ready. ' + pl(p.n, 'treasure', 'treasures') + ' still to find'], t_full2: ['跟着屏幕边的箭头去找', 'Follow the arrow at the edge of the screen'],
     t_book: ['附近掉了一本功法', 'Somebody’s manual has turned up nearby'], t_book2: ['跟着书形的箭头去捡，过一会儿就没了', 'Follow the book at the edge of the screen. It won’t wait long'],
     t_late: ['雷落在圈里。圈一出现就换方向，飞出去', 'It lands inside the circle. The moment you see one, turn and get out'], t_blind: ['雷总劈你正要去的地方。快落时换个方向', 'It strikes where you’re heading. Turn away just before the beat'],
-    j_sword: ['来不及拐弯？按 {j}！', 'No time to turn? Press {j}!'], j_sword2: ['一下冲出圈，雷劈在你身后', 'Dash clean out of the circle'], j_shade: ['影子能替你挨雷。按 {j}！', 'Your shadow can take this one. Press {j}!'], j_shade2: ['你闪开，影子留在原地', 'You slip away, it stays behind'], j_bell: ['不用躲。按 {j}，扣钟！', 'No need to dodge. Press {j} and raise the bell!'], j_bell2: ['雷快落到头上时按，连雷带鬼一起弹开', 'Press just before it lands. Bolt and ghosts both bounce off'], j_bloom: ['按 {j}，散成花瓣！', 'Press {j} and come apart in petals!'], j_bloom2: ['雷从花瓣里穿过去，伤不到你', 'The bolt goes straight through you'], j_storm: ['按 {j}，冲出去！', 'Press {j} and dash out!'], j_storm2: ['能连冲两次，第二下还能换方向', 'You have two. The second can go another way'], j_fiend: ['按 {j}，化成血影冲出去！', 'Press {j} and rush out as blood!'], j_fiend2: ['撞上谁，谁的寿元归你', 'Whoever you go through, their years are yours'],
+    j_sword: ['来不及拐弯？按 {j}！', 'No time to turn? Press {j}!'], j_sword2: ['一下冲出圈，雷劈在你身后', 'Dash clean out of the circle'], j_shade: ['影子能替你挨雷。按 {j}！', 'Your shadow can take this one. Press {j}!'], j_shade2: ['你闪开，影子留在原地', 'You slip away, it stays behind'], j_bell: ['不用躲。按 {j}，扣钟！', 'No need to dodge. Press {j} and raise the bell!'], j_bell2: ['雷快落到头上时按，连雷带鬼一起弹开', 'Press just before it lands. Bolt and ghosts both bounce off'], j_bloom: ['按 {j}，散成花瓣！', 'Press {j} and come apart in petals!'], j_bloom2: ['雷从花瓣里穿过去，伤不到你', 'The bolt goes straight through you'], j_storm: ['按 {j}，冲出去！', 'Press {j} and dash out!'], j_storm2: ['能连冲两次，第二下还能换方向', 'You have two. The second can go another way'],
 
     /* who you are this time */
     pickH: ['这一世，投胎成谁？', 'Who are you this time?'], pickGo: ['就投这个', 'Be born'], pickFirst: ['第一次玩，选这个', 'New here? Start with this one'], deaf: ['先点一下画面，按键才进得来', 'Click the game once so it can hear your keys'], back: ['返回', 'Back'], pickKeys: ['<kbd>W</kbd><kbd>S</kbd> 换行　<kbd>A</kbd><kbd>D</kbd> 挑选　<kbd>J</kbd> 确定　<kbd>K</kbd> 返回', '<kbd>W</kbd><kbd>S</kbd> row　<kbd>A</kbd><kbd>D</kbd> choose　<kbd>J</kbd> go　<kbd>K</kbd> back'], cardKeys: ['<kbd>A</kbd><kbd>D</kbd> 挑　<kbd>J</kbd> 拿', '<kbd>A</kbd><kbd>D</kbd> choose　<kbd>J</kbd> take'],
@@ -1212,8 +1194,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
       shade: { g: '影', n: ['半影', 'Banying'], w: ['影', 'Shade'], r: ['位移', 'Mobility'], q: ['影子先到，人随后就来。', 'The shadow gets there first. The rest follows.'], j: ['脱影', 'Slip'], jd: ['人闪开，影子留下挨雷，还能换回一点寿元。鬼分不清，先去追影子', 'Slip away and leave your shadow to take the bolt. You win back a little life, and ghosts chase it too'], k: ['换影', 'Swap'], kd: ['和影子换位，中间拉起一道线，圈当场合上', 'Trade places with your shadow. A line snaps taut between you and closes the ring'] },
       bell: { g: '钟', n: ['不响', 'Buxiang'], w: ['钟', 'Bell'], r: ['保命', 'Survival'], q: ['敲了三十年钟，头一回有雷答应。', 'Thirty years of ringing bells, and at last the thunder answers.'], j: ['扣钟', 'Toll'], jd: ['不躲，雷快落下时拿钟硬接，连雷带鬼都弹回去，还能敲出几年寿元', 'Don’t dodge. Raise it just before the bolt lands. Bolt and ghosts bounce off, and you gain a few years'], k: ['金钟罩', 'Great Bell'], kd: ['三秒里谁也伤不到你，天雷也不用躲，撞谁谁散', 'For three seconds nothing can hurt you, not even the bolt. Ram anything you like'] },
       bloom: { g: '花', n: ['采采', 'Caicai'], w: ['花', 'Bloom'], r: ['回血', 'Healing'], q: ['看见花就摘，看见鬼也摘。', 'Picks flowers. Picks ghosts too.'], j: ['化花', 'Scatter'], jd: ['散成花瓣穿过去，一边躲，一边还能画', 'Come apart in petals. Nothing can touch you, and you keep drawing'], k: ['采', 'Harvest'], kd: ['吸走线上每只鬼的寿元。线还留着，天雷照样顺着它劈', 'Drink the years of every ghost on your line. The line stays, and the bolt still follows it'] },
-      storm: { g: '雷', n: ['惊蛰', 'Jingzhe'], w: ['雷', 'Storm'], r: ['爆发', 'Burst'], q: ['别人躲雷，这位嫌雷来得慢。', 'Others run from lightning. This one finds it slow.'], j: ['连闪', 'Double Step'], jd: ['能接连闪两次', 'Two short dashes, one after the other'], k: ['引雷', 'Beckon'], kd: ['花一点寿元，马上再叫一道雷，这道雷拿回的寿元多一半', 'Spend a little life to call another bolt right now. It wins back half as much again'] },
-      fiend: { g: '魔', n: ['无赦', 'Wushe'], w: ['魔', 'Fiend'], r: ['机动', 'Speed'], q: ['飞得最快，寿元也烧得最快。来杀你的全是正道。', 'Fastest to fly, fastest to burn out. Everyone who comes for you is righteous.'], j: ['血影', 'Blood Rush'], jd: ['化成血影穿过去，撞上的挨一刀，寿元归你。撞得越多，好得越快', 'Rush through as blood. Whoever you hit is cut and you keep their years. The more you hit, the sooner it’s back'], k: ['血河', 'Blood River'], kd: ['身后的线变成血河，踩进去的走不动，一直流血。化神以后，倒下的会爬起来给你当小弟', 'Your line becomes a river that holds them and bleeds them. From Divinity on, some who fall get up again on your side'] }
+      storm: { g: '雷', n: ['惊蛰', 'Jingzhe'], w: ['雷', 'Storm'], r: ['爆发', 'Burst'], q: ['别人躲雷，这位嫌雷来得慢。', 'Others run from lightning. This one finds it slow.'], j: ['连闪', 'Double Step'], jd: ['能接连闪两次', 'Two short dashes, one after the other'], k: ['引雷', 'Beckon'], kd: ['花一点寿元，马上再叫一道雷，这道雷拿回的寿元多一半', 'Spend a little life to call another bolt right now. It wins back half as much again'] }
     },
 
     /* pops */
@@ -1228,14 +1209,13 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     gem: [{ lingzhi: '千年灵芝', peach: '蟠桃', lotus: '雪莲', ginseng: '参娃', feather: '凤羽', star: '星髓' }, { lingzhi: 'Lingzhi', peach: 'Peach of Ages', lotus: 'Snow Lotus', ginseng: 'Walking Ginseng', feather: 'Phoenix Feather', star: 'Star Marrow' }],
     gotGem: ['找到{n}', '{n}'],
     /* the manuals. {a} and {b} are what it does at the rank you found */
-    bookT: [['捡到一本功法', '捡到一本魔功'], ['You found a manual', 'You found a forbidden manual']], ranks: [['黄阶', '玄阶', '地阶', '天阶', '元阶'], ['Yellow', 'Dark', 'Earth', 'Heaven', 'Origin']], grades: [['下品', '中品', '上品'], ['low', 'middle', 'high']], rank1: ['黄玄地天元', 'YDEHO'],
-    study: ['修炼', 'Study it'], skip: ['不修炼', 'Leave it'], studyUp: ['你练过{n}的，这本更好', 'You know it at {n}. This one is better'], darkQ: ['练了就入魔道：来杀你的换成正道修士，寿元拿得更多，每场天劫多三重，没有回头路。', 'Study it and you walk the dark path: the righteous come for you instead of ghosts, you win back more years, every tribulation is three folds longer, and there is no way back.'], darkS: ['你已经在魔道上了', 'You are on the dark path already'],
-    fell: ['你入了魔', 'You have fallen'], fell2: ['满天正道，都是冲你来的', 'All the righteous under heaven are coming for you'], learnt: ['练成「{n}」', 'You learned {n}'],
+    bookT: ['捡到一本功法', 'You found a manual'], ranks: [['黄阶', '玄阶', '地阶', '天阶', '元阶'], ['Yellow', 'Black', 'Earth', 'Heaven', 'Origin']], grades: [['下品', '中品', '上品'], ['low', 'middle', 'high']], rank1: ['黄玄地天元', 'YBEHO'],
+    study: ['修炼', 'Study it'], skip: ['不修炼', 'Leave it'], studyUp: ['你练过{n}的，这本更好', 'You know it at {n}. This one is better'],
+    learnt: ['练成「{n}」', 'You learned {n}'],
     book: {
       body: ['金', '不坏金身', '受的伤少 {a}%', 'Golden Body', 'You take {a}% less harm'], devour: ['霞', '吞霞诀', '劈鬼拿回的寿元多 {a}%', 'Drinking the Dawn', 'Ghosts give back {a}% more years'], step: ['云', '踏云步', '飞得快 {a}%，出招恢复快 {b}%', 'Cloud Steps', 'Fly {a}% faster, and your skills return {b}% sooner'],
       swords: ['剑', '万剑诀', '每 {b} 秒，{a} 把飞剑自己去找鬼', 'Ten Thousand Swords', 'Every {b} seconds, {a} flying swords find a ghost each'], thunder: ['引', '引雷诀', '每躲开一道雷，再落 {a} 道替你劈鬼', 'Calling Thunder', 'Every bolt you dodge, {a} more fall on ghosts'], frost: ['冰', '玄冰诀', '靠近你的鬼，慢 {a}%', 'Black Ice', 'Ghosts near you are {a}% slower'],
       long: ['寿', '长生诀', '寿元烧得慢 {a}%', 'Long Life', 'Your years burn {a}% slower'], insight: ['道', '悟道经', '修为多得 {a}%', 'Seeing the Way', 'Every ghost counts for {a}% more'], quake: ['印', '镇岳印', '每 {b} 秒，一方大印砸向最密的那群鬼', 'Mountain Seal', 'Every {b} seconds a great seal falls on the thickest crowd'],
-      blood: ['血', '血海经', '寿元多拿 {a}%，自己也烧得快 {b}%', 'Sea of Blood', 'Win back {a}% more years, and burn {b}% faster'], banner: ['幡', '招魂幡', '{a} 条怨魂绕着你转，谁靠近咬谁', 'Soul Banner', '{a} wraiths circle you and bite whoever comes close'], bone: ['焰', '化骨焰', '死在你手里的，有 {a}% 会炸成黑火', 'Bone Fire', '{a}% of those you kill go up in black fire'], defy: ['逆', '逆天录', '渡劫时把雷打回去，多破 {a} 重', 'Defying Heaven', 'Throw a bolt back and break {a} more folds']
     },
     t_snip: ['痕被剪断了', 'Your line was cut'], t_snip2: ['带剪刀的鬼冲过旧痕，前面那段就没了。圈合上了就剪不断', 'Ghosts with shears cut the old part of your line. A closed ring can’t be cut'],
 
@@ -1252,7 +1232,7 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
       decoy: ['爆', '影爆', '影子散掉时炸开，还能多骗鬼一会儿', 'Last Laugh', 'Your shadow fools them for longer, and blows up when it goes'], quick: ['速', '速换', '换影恢复得快三成', 'Quick Change', 'Swap is ready again 30% sooner'],
       gong: ['震', '洪钟', '扣钟弹得更远，也更疼', 'Louder', 'The bell throws them farther and hits harder'], shell: ['罩', '厚钟', '金钟罩多撑一秒', 'Thick Bronze', 'The Great Bell lasts a second longer'],
       drift: ['散', '漫天花', '花瓣散得更久，沾到的鬼会枯住', 'Drift', 'You stay scattered longer, and ghosts you pass through wither'], nectar: ['蜜', '甘露', '采到的寿元多四分之一，恢复也更快', 'Nectar', 'Harvest gives a quarter more years and is ready sooner'],
-      third: ['三', '三连闪', '能接连闪三次', 'Triple Step', 'Three dashes in a row'], fang: ['牙', '血牙', '血影更宽、更狠，拿回的寿元也更多', 'Fangs', 'Blood Rush is wider, hits harder and drinks more'], legion: ['众', '魔众', '血河流得更久，小弟多两个', 'Legion', 'The river runs longer, and two more serve you'],
+      third: ['三', '三连闪', '能接连闪三次', 'Triple Step', 'Three dashes in a row'],
       cheap: ['熟', '熟客', '引雷少花四成寿元，雷也劈得更宽', 'Regular', 'Beckon costs 40% less, and every bolt hits wider'],
       pearl: ['丹', '大丹', '雷丹炸得更宽、更疼，余雷多落一道', 'Bigger Pearl', 'The pearl blasts wider and harder, with one more bolt to follow'], soul: ['婴', '婴长成', '元婴的痕更长，杀出去更疼', 'Growing Twin', 'The twin’s line is longer, and it hits harder'], field: ['域', '广域', '法域更大、更久，雷落在里面，拿回的寿元更多', 'Wider Ground', 'Your ground is bigger, lasts longer, and bolts that land there win back more years'],
       rift: ['渊', '大裂隙', '裂隙吸得更远，合上时更疼', 'Deeper Rift', 'The rift pulls from farther away and closes harder'], titan: ['相', '法相金身', '法相来得更勤，巴掌也更大', 'Golden Giant', 'The giant comes more often, and its hand is bigger']
@@ -1274,7 +1254,6 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     /* the end: why it was you all along */
     endT: ['天雷为什么只劈你？', 'Why does lightning only strike you?'],
     end: [['雷要有路，才落得下来。', '这世上只有你，飞过的地方会留下路。', '你把它一路画到了天上。'], ['Lightning needs a path to fall along.', 'You are the only one who leaves one behind.', 'And you drew it all the way to heaven.']],
-    endD: [['正道说，天雷是来杀你的。', '你把它一口吞了。', '从今往后，天上地下，雷只听魔道之主的。'], ['The righteous said the lightning would be the end of you.', 'You swallowed it whole.', 'From now on, above and below, it answers to the Lord of the Dark Path.']], endDT: ['天雷，归你了', 'The lightning is yours'], doneD: ['魔道之主', 'Lord of the Dark Path'], egg: ['还有另一个结局，写在某本功法里。', 'There is another ending. It’s written in one of the manuals.'], egg2: ['隐藏结局：魔道之主', 'Hidden ending: Lord of the Dark Path'],
     from: ['从哪一界开始', 'Start from'], sWorld: ['练过的功法', 'Manuals studied'],
     endOwe: ['欠来世的 {n}不用还了。没有来世了。', 'You still owe your next life {n}. There won’t be one.'], theEnd: ['全剧终', 'The End'], endGo: ['回到开头', 'Back to the start'],
     takeT: ['下一世，带上什么？', 'What do you take with you?'], k_art: ['功法', 'Technique'], k_past: ['前世的自己', 'Your past self'], k_pastS: ['它在你身边把这一世再飞一遍，留下的痕一样引雷', 'It flies this life again at your side, and its trail carries lightning too'], k_years: ['二十年阳寿', 'Twenty years'], k_yearsS: ['来世开局多活二十年', 'Start the next life with twenty more'],
@@ -1285,36 +1264,32 @@ body.ash > canvas { filter: invert(.94) sepia(.6) hue-rotate(-48deg) saturate(2.
     noGL: ['这个浏览器打不开 3D 画面。换新版 Chrome、Edge、Safari 或 Firefox 试试。', 'This browser can’t show the game’s 3D view. Please try a recent Chrome, Edge, Safari or Firefox.']
   };
   N.T = T;
-  /** On the dark path it's people who come for you, and every line that says ghost has to say so. */
-  const SWAP = [[/鬼将/g, '长老'], [/鬼/g, '修士'], [/\bghosts\b/g, 'cultivators'], [/\bGhosts\b/g, 'Cultivators'], [/\bghost\b/g, 'cultivator'], [/\ba captain\b/g, 'an elder'], [/\bcaptain\b/g, 'elder'], [/\bcaptains\b/g, 'elders'], [/\bCaptains\b/g, 'Elders']];
-  N.dark = false; const dye = (x) => (N.dark && typeof x === 'string' ? SWAP.reduce((a, [q, r]) => a.replace(q, r), x) : x);
   /** Years get big. 12,500 is 1.25 of a unit that Chinese and English don't share. */
   N.big = (n) => { const U = N.lang === 'zh' ? [[1e8, '亿'], [1e4, '万']] : [[1e9, 'B'], [1e6, 'M'], [1e4, 'K', 1e3]]; for (const [m, u, by] of U) if (n >= m) { const v = n / (by || m); return (v >= 100 ? Math.round(v) : v >= 10 ? Math.floor(v * 10) / 10 : Math.floor(v * 100) / 100) + u; } return String(Math.round(n)); };
-  function pick(v, p) { return dye(raw(v, p)); }
+  function pick(v, p) { return raw(v, p); }
   function raw(v, p) { if (v === undefined) return ''; let x = Array.isArray(v) ? v[N.lang === 'zh' ? 0 : 1] : v; if (typeof x === 'function') x = x(p || {}); return typeof x === 'string' ? x.replace(/\{(\w+)\}/g, (m, k) => (p && p[k] !== undefined ? p[k] : m)) : x; }
   N.s = (k, p) => pick(T[k], p);
   /** Same, for lines that depend on what the player is holding. */
   N.sBy = (k, dev) => pick(T[k][dev] || T[k].keys);
   /** A manual, at the rank you found it. */
   N.rankText = (r) => { const i = N.lang === 'zh' ? 0 : 1, a = T.ranks[i][Math.floor(r / 3)], b = T.grades[i][r % 3]; return i ? a + ' rank, ' + b + ' grade' : a + b; };
-  N.bookText = (id, rank) => { const u = T.book[id], q = rank / 14, m = (a, b) => a + (b - a) * q, pc = (a, b) => Math.round(m(a, b) * 100), F = { body: [pc(0.12, 0.5)], devour: [pc(0.15, 0.7)], step: [pc(0.04, 0.14), pc(0.08, 0.3)], swords: [Math.round(m(1, 6)), Math.round((2.6 - 1.3 * q) * 10) / 10], thunder: [Math.round(m(1, 6))], frost: [pc(0.35, 0.65)], long: [pc(0.15, 0.55)], insight: [pc(0.1, 0.45)], quake: [0, Math.round((5 - 2 * q) * 10) / 10], blood: [pc(0.35, 1.1), pc(0.2, 0.35)], banner: [Math.round(m(3, 12))], bone: [pc(0.18, 0.55)], defy: [1 + Math.floor(rank / 7)] }[id] || [0], zh = N.lang === 'zh'; return { g: u[0], n: zh ? u[1] : u[3], d: pick(zh ? u[2] : u[4], 0).replace('{a}', F[0]).replace('{b}', F[1]), r: N.rankText(rank), t: Math.floor(rank / 3) }; };
-  N.shapeText = (k) => { const u = T.shape[k]; return N.lang === 'zh' ? { n: u[0], f: u[1], d: dye(u[2]) } : { n: u[3], f: u[4], d: dye(u[5]) }; };
+  N.bookText = (id, rank) => { const u = T.book[id], q = rank / 14, m = (a, b) => a + (b - a) * q, pc = (a, b) => Math.round(m(a, b) * 100), F = { body: [pc(0.12, 0.5)], devour: [pc(0.15, 0.7)], step: [pc(0.04, 0.14), pc(0.08, 0.3)], swords: [Math.round(m(1, 6)), Math.round((2.6 - 1.3 * q) * 10) / 10], thunder: [Math.round(m(1, 6))], frost: [pc(0.35, 0.65)], long: [pc(0.15, 0.55)], insight: [pc(0.1, 0.45)], quake: [0, Math.round((5 - 2 * q) * 10) / 10] }[id] || [0], zh = N.lang === 'zh'; return { g: u[0], n: zh ? u[1] : u[3], d: pick(zh ? u[2] : u[4], 0).replace('{a}', F[0]).replace('{b}', F[1]), r: N.rankText(rank), t: Math.floor(rank / 3) }; };
+  N.shapeText = (k) => { const u = T.shape[k]; return N.lang === 'zh' ? { n: u[0], f: u[1], d: u[2] } : { n: u[3], f: u[4], d: u[5] }; };
   /** The shapes as line drawings, for buttons, cards and signs at the edge of the screen. */
   const LINE = { ring: '<circle cx="12" cy="12" r="7.6"/>', fork: '<path d="M5.4 5H18.6L5.4 19H18.6"/>', lance: '<path d="M12 21.2V3.4M6.6 8.8L12 3.2l5.4 5.6"/>', eight: '<circle cx="12" cy="7.5" r="4.2"/><circle cx="12" cy="16.5" r="4.8"/>' };
-  /** The six of them, and a drawing for each of their two keys. */
-  N.heroText = (id) => { const u = T.hero[id], i = N.lang === 'zh' ? 0 : 1, o = { g: u.g }; Object.keys(u).forEach((k) => { if (k !== 'g') o[k] = dye(u[k][i]); }); return o; };
+  /** The five of them, and a drawing for each of their two keys. */
+  N.heroText = (id) => { const u = T.hero[id], i = N.lang === 'zh' ? 0 : 1, o = { g: u.g }; Object.keys(u).forEach((k) => { if (k !== 'g') o[k] = u[k][i]; }); return o; };
   const KEYART = {
     sword: ['<path d="M3 8h6M2 12h8M4 16h5M13 5.5l7 6.500-7 6.500"/>', '<path d="M4 20C3.500 10 9 5 19 5M14 1.800 19.300 5 15.600 9.800M8.500 20c0-5 2.500-8 7.500-8.600"/>'], shade: ['<circle cx="8" cy="6.500" r="3"/><path d="M3.200 19.500c0-5.500 1.900-8 4.800-8s4.800 2.500 4.800 8"/><path d="M15.500 5.200a2.600 2.600 0 0 1 2.300 4.600M17 12.500c2.300.5 3.700 2.800 3.700 7" stroke-dasharray="1.500 3.600"/>', '<path d="M4 8h15M14.500 3.500 19 8l-4.500 4.500M20 16H5M9.500 11.500 5 16l4.500 4.500"/>'],
     bell: ['<path d="M5.500 17.500c1.500-2 1.500-4 1.500-7a5 5 0 0 1 10 0c0 3 0 5 1.500 7zM12 5.500V3M10 20.800h4"/>', '<path d="M2.800 19.500C2.800 10 7 4.500 12 4.500s9.200 5.500 9.200 15zM12 4.500V2.200"/><circle cx="12" cy="12.300" r="1.900"/><path d="M8.800 19.500c0-3 1.200-4.400 3.200-4.400s3.200 1.400 3.200 4.400"/>'], bloom: ['<path d="M12 11.500c-2.600-2.700-2.600-6.200 0-8.700 2.600 2.500 2.600 6 0 8.700zM11.300 12c-3.600.9-6.700-.8-7.800-4.200 3.400-1 6.700.7 7.800 4.200zM12.700 12c3.600.9 6.700-.8 7.800-4.200-3.400-1-6.700.7-7.800 4.200zM11.600 13c.3 3.700-1.900 6.500-5.500 6.900-.4-3.600 1.900-6.400 5.500-6.900zM12.400 13c-.3 3.700 1.900 6.500 5.500 6.900.4-3.600-1.900-6.400-5.500-6.900z"/>', '<path d="M12 3c4 5 6.200 8.200 6.200 11.300a6.200 6.200 0 0 1-12.400 0C5.800 11.200 8 8 12 3zM12 11v6M9 14h6"/>'],
     storm: ['<path d="M4 5.500l6 6.500-6 6.500M12.500 5.500l6 6.500-6 6.500"/>', '<path d="M13.200 2 5 13.500h6L9.600 22 19 9.800h-6.600z"/>'],
-    fiend: ['<path d="M3 7.500c5-1 11 .5 18 4.500-7 4-13 5.500-18 4.500 2.800-1.600 4.200-3 4.200-4.500S5.800 9.100 3 7.500zM9.500 3.500 13 6M9.500 20.500 13 18"/>', '<path d="M2.500 8.500c2.400-2.400 4.400-2.400 6.400 0s4 2.400 6.300 0 4.200-2.400 6.300 0M2.500 14c2.400-2.400 4.400-2.400 6.400 0s4 2.400 6.300 0 4.200-2.400 6.300 0M7 20.500c2-2 3.500-2 5 0s3.200 2 5 0M12 1.500c1.300 1.600 1.300 2.800 0 3.600-1.300-.8-1.300-2 0-3.600z"/>']
   };
   const GEM = { lingzhi: '<path d="M2.500 11.500C3 6.500 7 4 12 4s9 2.500 9.500 7.500c-3 1.600-6 2-9.500 2s-6.500-.4-9.500-2zM10.300 13.500c.6 2.700.2 4.700-1.300 7M13.700 13.500c-.6 2.700 0 4.700 1 7M7 9.500c1.500-1.600 3-2.300 5-2.300"/>', peach: '<path d="M12 7.500C9.500 4.800 4 6.500 4 12c0 5 4.500 8.500 8 9.500 3.500-1 8-4.500 8-9.500 0-5.500-5.500-7.200-8-4.500zM12 7.500c-.8 3-.6 5.500.8 8M12 7.500c0-2.500 1-4 3.500-5"/>', lotus: '<path d="M12 4c3 3.500 3 9 0 13-3-4-3-9.500 0-13zM12 17c-5 .5-8.500-3-9.500-8 4 0 7.500 2.500 9.500 8zM12 17c5 .5 8.500-3 9.500-8-4 0-7.500 2.500-9.500 8zM5 20.500h14"/>', ginseng: '<path d="M12 7c3 0 4.200 2 4 5-.2 2.600-1 4.500-1.600 9.500M12 7c-3 0-4.200 2-4 5 .2 2.600 1 4.500 1.600 9.500M8.200 11.500 3.500 14.500M15.800 11.500l4.700 3M12 7V4M12 4C10.500 2 8.500 2 7 3M12 4c1.500-2 3.500-2 5-1M12 17v4"/>', feather: '<path d="M4 21C7 13 11 7.500 20.500 3c.5 7-3 13.500-11.500 14.500M9 17.500 7 15.500M12.500 11.500 16 12M10 14.500l4 .8"/>', star: '<path d="M12 2.500 14.300 9.700 21.500 12 14.300 14.300 12 21.500 9.700 14.300 2.500 12 9.700 9.700z"/>' };
   N.gemArt = (k) => '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">' + GEM[k] + '</svg>';
   N.bookArt = '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 3.500h12.500a1.500 1.500 0 0 1 1.500 1.500v15.500H6.500A1.500 1.500 0 0 1 5 19zM8.500 3.500v17M12 8h4M12 11.500h4"/></svg>';
   N.keyArt = (id, k) => '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">' + KEYART[id][k === 'j' ? 0 : 1] + '</svg>';
   N.icon = (k) => '<svg viewBox="0 0 24 24" class="ic ' + k + '" aria-hidden="true">' + LINE[k] + '</svg>';
-  N.upText = (id) => { const u = T.up[id]; return N.lang === 'zh' ? { g: u[0], n: u[1], d: dye(u[2]) } : { g: u[0], n: u[3], d: dye(u[4]) }; };
+  N.upText = (id) => { const u = T.up[id]; return N.lang === 'zh' ? { g: u[0], n: u[1], d: u[2] } : { g: u[0], n: u[3], d: u[4] }; };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
@@ -1819,7 +1794,7 @@ void main(){
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
-/* The six of you, and what you ride. Everyone flies towards +z with the wind in their face,
+/* The five of you, and what you ride. Everyone flies towards +z with the wind in their face,
  * so all that is loose (sleeves, hems, hair) streams out behind.
  */
 (function (root) {
@@ -2061,33 +2036,6 @@ void main(){
     m.ink(0xb8281e); m.cloth((u, v) => { const a = u * TAU, r = 1.055; return [sin(a) * r, 0.62 + 0.16 * (0.5 - v) - 0.10 * cos(a), cos(a) * r * 1.02 - 0.10]; }, M.silk, { nu: 36, nv: 3, wrap: 1, th: 0.05, fx: () => 0 }); m.at(0, 0.53, 0.985, -0.08).ink(YEL, RUST).box(0.52, 0.22, 0.05, M.metal); m.at(); [-1, 1].forEach((q) => m.ink(0xb8281e, 0, 0, 0.8).lock([[q * 0.05, 0.74, -1.14], [q * 0.35, 0.60, -1.75], [q * 0.28, 0.80, -2.5], [q * 0.62, 0.66, -3.3]], [0.06, 0.12, 0.12, 0.03], 0.025, M.silk, { seg: 14, side: 6, n: [0.2 * q, 1, 0] })); m.pop();
     m.crease(0.055, 1.15); return m;
   };
-  /* ================================ FIEND =========================== */
-  /** Black robes, red underneath, white hair to the waist, and a pair of horns nobody mentions. Rides its own scythe. */
-  X.h_fiend = function () {
-    const m = new G.Mesh(), W = WIND(TW), BLACK = 0x17131a, COAL = 0x2a1a22, RED = 0xb3121e, EMBER = 0xff5a2a, BONE = 0xf0dcc4, ASH = 0xd9d3dc, PALE = 0xf0ddd6;
-    // the scythe: a haft like a spine, a blade like a new moon
-    m.push([0, -0.02, -0.55]); m.ink(0x2a2026, RED, 2).tube([[0, 0, -1.55], [0.03, 0.02, -0.4], [-0.03, 0, 0.9], [0, 0.03, 1.95]], [0.060, 0.070, 0.066, 0.075], 9, M.wood, { sub: 4 }); for (let i = 0; i < 9; i++) m.ink(BONE, 0x7a5a48).at(0, 0.03, -1.25 + i * 0.36, Math.PI / 2).torus(0.082, 0.028, 12, 5, M.wood); m.at();
-    { const P = []; for (let i = 0; i <= 14; i++) { const a = (i / 14) * 2.25; P.push([-1.30 * sin(a) * (1 - 0.05 * i / 14), 0.02, 1.98 + 0.34 - 0.34 * cos(a) - 1.55 * pow(i / 14, 2.1)]); } m.ink(0xff4a34, 0x7a0a14, 1).lock(P, (u) => 0.30 * pow(max(0, 1 - u), 0.62) + 0.001, (u) => 0.045 * (1 - u) + 0.001, M.moon, { seg: 34, side: 8, n: [0, 1, 0] }); m.ink(0x3a2a30, 0x120a0e).lock(P.map((p, i) => [p[0], p[1], p[2] + 0.15 * pow(1 - i / 14, 0.6)]), (u) => 0.10 * (1 - u) + 0.001, (u) => 0.062 * (1 - u) + 0.001, M.metal, { seg: 34, side: 7, n: [0, 1, 0] }); m.ink(BONE, 0x7a5a48).at(0, 0.03, 1.98).ball(0.15, 0.13, 0.17, 12, 8, M.wood); [-1, 1].forEach((q) => m.ink(EMBER).at(q * 0.055, 0.11, 2.08).ball(0.030, 0.022, 0.030, 7, 5, M.lamp)); m.at(); m.ink(BONE).lock([[0.10, 0.03, 2.0], [0.42, 0.05, 2.06], [0.62, 0.05, 1.86]], [0.06, 0.05, 0.002], [0.05, 0.04, 0.002], M.wood, { seg: 8, side: 7 }); }
-    m.pop(); m.push([0, 0.02, 0], 0, TW, 0);
-    [[0.15, 0.12], [-0.16, -0.06]].forEach(([x, z]) => { const s = new G.Clay().ink(0x120e14).melt(0.06); s.ball(x, 0.075, z + 0.05, 0.068, 0.055, 0.145).cap([x, 0.09, z - 0.02], [x * 0.9, 0.42, z - 0.04], 0.064, 0.080); m.ink(0x120e14).clay(s, 0.034, M.wood); });
-    m.ink(RED, EMBER, 1); skirt(m, { W, y0: 1.0, y1: 0.18, r0: [0.168, 0.128], r1: [0.38, 0.33], folds: 10, amp: 0.28, wind: 0.34, seed: 1, to: 0x5a0812, lining: 0x7a0a14, nu: 80, nv: 11, cut: (u) => 0.88 + 0.14 * abs(sin(u * 8)) });
-    m.ink(BLACK, RED, 3); skirt(m, { W, y0: 1.03, y1: 0.10, a0: 0.55, a1: 3.05, r0: [0.186, 0.146], r1: [0.56, 0.50], folds: 6, amp: 0.26, wind: 0.80, lift: 0.18, seed: 2, lining: RED, nu: 56, nv: 14, to: COAL, cut: (u) => 0.80 + 0.26 * abs(sin(u * 9.4)) }); m.ink(BLACK, RED, 3); skirt(m, { W, y0: 1.03, y1: 0.14, a0: 3.20, a1: 5.75, r0: [0.186, 0.146], r1: [0.58, 0.52], folds: 6, amp: 0.26, wind: 0.95, lift: 0.26, seed: 5, lining: RED, nu: 56, nv: 14, to: COAL, cut: (u) => 0.78 + 0.28 * abs(sin(u * 8.1)) });
-    trunk(m, BLACK); collar(m, RED, GOLD, 0x120a0e, { low: 1.02 }); sash(m, RED, GOLD, 1.005, 0.180, 0.140, 0.13); m.ink(BONE, 0x7a5a48).at(0, 1.0, 0.155).ball(0.058, 0.062, 0.040, 11, 7, M.wood); m.ink(EMBER); [-1, 1].forEach((q) => m.at(q * 0.022, 1.008, 0.193).ball(0.012, 0.013, 0.008, 6, 4, M.lamp)); m.at();
-    // spiked shoulders
-    [-1, 1].forEach((q) => { m.push([q * 0.215, 1.40, -0.01], 0, 0, q * -0.50); [[0.150, 0], [0.165, -0.06], [0.172, -0.12]].forEach(([r, y], i) => m.ink(i % 2 ? RED : 0x3a2c34, i % 2 ? 0x5a0812 : GOLD).at(0, y, 0).lathe([[r, -0.035], [r * 1.03, 0], [r * 0.7, 0.07], [0, 0.10]], 18, M.metal)); m.at(); [0.0, 0.8, -0.8].forEach((a, i) => m.ink(BONE, 0x7a5a48).lock([[sin(a) * 0.05, 0.06, cos(a) * 0.02 - a * 0.06], [sin(a) * 0.09, 0.22, -a * 0.12 - 0.02], [sin(a) * 0.05 - q * 0.04, 0.38 - abs(a) * 0.12, -a * 0.16 - 0.10]], [0.042, 0.034, 0.002], [0.042, 0.034, 0.002], M.wood, { seg: 8, side: 7 })); m.pop(); });
-    const F = [[0.18, 1.34, 0.02], [0.46, 1.16, 0.20], [0.58, 1.02, 0.52]], B = [[-0.18, 1.34, -0.01], [-0.48, 1.20, -0.06], [-0.72, 1.10, -0.28]]; [F, B].forEach((P, i) => { m.ink(BLACK, RED, 3); sleeve(m, P, { W, r1: 0.120, drop: 0.40, blow: i ? 0.46 : 0.30, seed: i + 1, lining: RED, to: COAL }); }); hand(m, [0.60, 1.00, 0.59], [0.25, -0.20, 0.94], [0.2, 1, 0.2], 'open', 0.96, PALE); hand(m, [-0.76, 1.09, -0.34], [-0.66, -0.2, -0.70], [-0.3, 1, 0], 'open', 0.96, PALE, 1);
-    [[0.63, 0.98, 0.70, 1], [-0.84, 1.06, -0.43, -1]].forEach(([x, y, z, q]) => { for (let i = 0; i < 3; i++) m.ink(EMBER, 0xffe0a0, 0, 0.5).lock([[x + (i - 1) * 0.04, y, z], [x + (i - 1) * 0.09, y + 0.10, z + q * 0.06], [x + (i - 1) * 0.05, y + 0.26 + 0.06 * (i % 2), z - 0.02]], [0.02, 0.045, 0.001], 0.018, M.lamp, { seg: 6, side: 5 }); });
-    m.pop();
-    // head
-    head(m, [0, 1.665, 0.02], 0.194, 0, 0.05, 0, 0, 0xff2a1a, PALE); cap(m, ASH, 0xffffff); m.ink(ASH, 0xffffff);
-    [-1, 1].forEach((q) => { tress(m, [[q * 0.04, 1.20, 0.50], [q * 0.46, 1.02, 0.84], [q * 0.86, 0.42, 0.72], [q * 0.92, -0.30, 0.62], [q * 0.80, -1.05, 0.60]], [0.12, 0.24, 0.22, 0.16, 0.01]); tress(m, [[q * 0.03, 1.18, 0.55], [q * 0.20, 0.98, 1.00], [q * 0.44, 0.52, 1.06], [q * 0.70, 0.06, 0.92]], [0.08, 0.17, 0.13, 0.01]); });
-    tress(m, [[-0.04, 1.18, 0.56], [0.10, 0.96, 1.08], [0.02, 0.50, 1.14], [-0.16, 0.14, 1.06]], [0.07, 0.13, 0.10, 0.005]);
-    [-1, 1].forEach((q) => { m.ink(0x2a1a20, RED, 0).lock([[q * 0.52, 0.82, 0.30], [q * 0.98, 1.34, 0.34], [q * 1.30, 2.05, -0.02], [q * 1.06, 2.74, -0.62], [q * 0.70, 3.10, -0.92]], [0.21, 0.19, 0.145, 0.08, 0.004], [0.21, 0.19, 0.145, 0.08, 0.004], M.wood, { seg: 26, side: 10, tip: RED, from: 0.45 }); for (let i = 0; i < 5; i++) { const u = 0.10 + i * 0.13, c = curve([[q * 0.52, 0.82, 0.30], [q * 0.98, 1.34, 0.34], [q * 1.30, 2.05, -0.02], [q * 1.06, 2.74, -0.62], [q * 0.70, 3.10, -0.92]], 40)[Math.round(u * 40)]; m.ink(GOLD, RUST).at(c[0], c[1], c[2], 0.35 - u, 0, q * (-0.75 + u * 1.3)).torus(0.205 - i * 0.022, 0.018, 16, 5, M.metal); } m.at(); });
-    m.ink(RED, GOLD).at(0, 0.62, 0.90, -0.2).ball(0.07, 0.12, 0.03, 9, 6, M.lamp); m.at(); // the mark between the brows
-    m.pop();
-    mane(m, ASH, 0xffffff, [0, 1.72, -0.16], [0, 0.16, -1.0], 1.75, 13, 0.80, 8, RED, 0.088);
-    m.crease(0.055, 1.2); return m;
-  };
   X._ = { bell, petal, posy, skirt, sleeve, band, out, collar, sash, trunk, hand, head, cap, tress, mane, blade, jian, WIND, TW, HAIR, SHINE, SKIN, GOLD, RUST, STEEL };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
@@ -2218,8 +2166,7 @@ void main(){
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
-/* Everyone else you meet on the way up: spirits of the wild, the soldiers of heaven, golden puppets,
- * and the righteous, who only come for you once you've studied the wrong book.
+/* Everyone else you meet on the way up: spirits of the wild, the soldiers of heaven, golden puppets.
  * And the things worth going out of your way for.
  */
 (function (root) {
@@ -2244,13 +2191,11 @@ void main(){
     for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU, c = cos(a), s = sin(a); m.ink(C, o.fire, 0, 0.2).lock([[s * 0.16, 1.24, c * 0.14], [s * 0.36, 1.10, c * 0.32 - 0.04], [s * 0.44, 0.86, c * 0.40 - 0.16]], [0.10, 0.13, 0.004], [0.05, 0.06, 0.003], M.hair, { seg: 5, side: 5, n: [s, 0.6, c] }); } // a ruff
     m.ink(C, o.fire).at(0, 1.46, -0.02).ball(0.34, 0.33, 0.33, 12, 8, M.hair); m.at();
     [-1, 1].forEach((q) => { m.ink(C, o.fire).lock([[q * 0.17, 1.64, 0.04], [q * 0.27, 1.92, -0.02], [q * 0.34, 2.20, -0.10]], [0.115, 0.085, 0.002], [0.07, 0.05, 0.002], M.hair, { seg: 6, side: 7, n: [q * 0.3, 0.1, 1] }); m.ink(o.inner).lock([[q * 0.18, 1.66, 0.10], [q * 0.27, 1.88, 0.05], [q * 0.325, 2.08, -0.03]], [0.055, 0.042, 0.002], 0.020, M.matte, { seg: 5, side: 5, n: [q * 0.3, 0.1, 1] }); });
-    if (o.horns) [-1, 1].forEach((q) => m.ink(0x2a1216, 0x6a2a20).lock([[q * 0.14, 1.70, 0.16], [q * 0.34, 1.98, 0.22], [q * 0.40, 2.30, 0.04], [q * 0.26, 2.52, -0.18]], [0.075, 0.066, 0.045, 0.002], [0.075, 0.066, 0.045, 0.002], M.wood, { seg: 10, side: 7 }));
     m.ink(0xffffff).at(0, 1.43, 0.18, -0.12).plate(0.285, 0.310, 0.20, M.mask, chin(0.34)); m.at(); m.ink(o.nose).at(0, 1.30, 0.40).ball(0.10, 0.075, 0.12, 8, 5, M.matte); m.at(); slip(m, 1.56, 0.50, 0.14, 0.52);
     [-1, 1].forEach((q) => { m.ink(C, o.fire).lock([[q * 0.24, 1.10, 0.08], [q * 0.42, 0.94, 0.30], [q * 0.30, 0.98, 0.58]], [0.10, 0.10, 0.09], [0.09, 0.09, 0.07], M.hair, { seg: 6, side: 6 }); [-1, 0, 1].forEach((i) => m.ink(o.claw).lock([[q * 0.30 + i * 0.055, 1.0, 0.60], [q * 0.30 + i * 0.06, 1.01, 0.70], [q * 0.30 + i * 0.05, 0.93, 0.80]], [0.028, 0.024, 0.001], 0.02, M.matte, { seg: 4, side: 4 })); });
     m.crease(0.09, 1.0, 4); return m;
   }
   X.yao = () => beast({ coat: 0xcfe9dc, deep: 0x1d3b3a, lining: 0x0f5a52, fire: 0x2fe0a8, inner: 0xe88a96, nose: 0x2a2024, claw: 0xf0e6cc });
-  X.mo = () => beast({ coat: 0x5a1420, deep: 0x1c0a10, lining: 0x8a1420, fire: 0xff3a20, inner: 0x2a0a0e, nose: 0x120608, claw: 0xffd2a0, horns: 1 });
 
   /* ------------------------------- people --------------------------- */
   /** Somebody in a robe. What they stand for is all in the options. */
@@ -2282,11 +2227,8 @@ void main(){
   }
   const sword = (L, w) => (m, r) => { m.push([r[0], r[1] + 0.02, r[2] + 0.14]); thin(m, L, w, 0.20, 1); m.pop(); };
   const spear = (len, c) => (m, r) => { m.ink(c || 0x7a2a1e, GOLD, 2).at(r[0], r[1], r[2] - len * 0.50, P2).cone(0.034, 0.032, len, 7, M.wood); m.at(); m.push([r[0], r[1], r[2] + len * 0.50]); m.ink(0xb9cbd8, 0x3f6f9a, 1); U.blade(m, 0.04, 0.72, 0.120, 0.034, 0.40); m.ink(GOLD, RUST).at(0, 0, 0.02).ball(0.066, 0.066, 0.08, 8, 6, M.metal); m.at(); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; m.ink(0xc22a20, 0xff8a70, 0, 0.4).lock([[cos(a) * 0.03, sin(a) * 0.03, 0], [cos(a) * 0.13, sin(a) * 0.13, -0.14], [cos(a) * 0.10, sin(a) * 0.10 - 0.08, -0.40]], [0.03, 0.05, 0.002], 0.024, M.hair, { seg: 4, side: 4 }); } m.pop(); };
-  /** The righteous: white, clean, and very sure. */
-  X.zheng = () => man({ robe: 0xf1f3f0, to: 0x8fb7d6, over: 0xe6eef2, trim: 0x2f6aa0, lining: 0x5d8fb6, edge: 0x2f6aa0, sash: 0x2f6aa0, mane: 1, ride: 1, iris: 0x3f86c8, arm: sword(0.95, 0.075) });
-  X.xia = () => man({ robe: 0x2c4f86, to: 0x16284a, over: 0x3a66a6, trim: 0xe6c272, lining: 0xc9d9ea, edge: 0xf4f2ea, sash: 0xf4f2ea, mane: 1, ride: 1, iris: 0x3f86c8, drop: 0.26, arm: sword(1.75, 0.105) });
+  /** A priest who rings for the storm. */
   X.dao = () => man({ robe: 0xe0b040, to: 0xa8701c, over: 0xd8a02e, trim: 0x1c1a20, lining: 0x5a3412, edge: 0x1c1a20, sash: 0x1c1a20, pat: 3, beard: 0, cloud: 0xe9e6dc, arm: (m, r, l) => { m.ink(0x1c1a20, GOLD, 2).at(0, 1.98, -0.02).lathe([[0.27, 0], [0.285, 0.10], [0.25, 0.30], [0.20, 0.42], [0, 0.44]], 4, M.silk, { turn: 0.785 }); m.at(); for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; m.push([sin(a) * 0.86, 1.15 + 0.10 * sin(i * 2.4), cos(a) * 0.86], -0.15, a, 0.1); m.ink(0xf0cf62).at(0, 0, 0).box(0.17, 0.40, 0.012, M.matte); m.ink(0xb8281e); [[0, 0.11, 0.10, 0.02], [0, 0.0, 0.02, 0.24], [0, -0.05, 0.09, 0.02], [0, -0.13, 0.06, 0.02]].forEach(([x, y, w, h]) => m.at(x, y, 0.010).box(w, h, 0.008, M.matte)); m.pop(); } void r; void l; } });
-  X.elder = () => swell(man({ robe: 0xf4f1e6, to: 0xc9b98a, over: 0x7c4aa0, trim: 0xf0c860, lining: 0xd9c8ea, edge: 0xf0c860, sash: 0xf0c860, pat: 3, hair: 0xe9e6e0, shine: 0xffffff, beard: 1, brow: 1, mane: 1, cloud: 0xf2ece0, halo: 0xf0c860, drop: 0.66, iris: 0x7a5a9a, arm: (m, r, l) => { m.ink(0xf4f1e6, 0xffffff); for (let i = 0; i < 7; i++) { const t = i / 6 - 0.5; m.ink(0xf4f1e6, 0xffffff, 0, 0.5).lock([[l[0], l[1] + 0.55, l[2] + 0.05], [l[0] + t * 0.24, l[1] + 0.72, l[2] - 0.06], [l[0] + t * 0.44 - 0.10, l[1] + 0.42, l[2] - 0.42], [l[0] + t * 0.40 - 0.14, l[1] + 0.02, l[2] - 0.70]], [0.02, 0.05, 0.06, 0.003], [0.012, 0.03, 0.03, 0.002], M.hair, { seg: 7, side: 5, n: [t, 1, 0] }); } m.ink(0x5a2c1a, GOLD, 2).at(l[0], l[1] - 0.16, l[2] + 0.05).cone(0.026, 0.024, 0.74, 7, M.wood); m.at(); sword(1.35, 0.10)(m, r); } }), 1.42);
 
   /** Heaven's soldiers, in ranks. */
   X.bing = () => man({ robe: 0xe9e4d4, to: 0xc9b07a, over: 0x3f7f98, trim: 0xf0c860, lining: 0x24505f, sash: 0xb8281e, plate: 0xd9c07a, rust: 0x7a5a24, helm: 0xe6cf8a, cloud: 0xfbf7ec, drop: 0.16, arm: spear(1.9) });
@@ -2440,28 +2382,23 @@ void main(){
     storm: { lit: 0x7d86a3, shd: 0x20263c, deep: 0x05060e, fog: 0x363d55, sky: 0x181d30, sunc: 0x9fb6ff, glow: 0xa2c6ff, sun: [0.2, 0.74, -0.5] },
     title: { lit: 0x8b9cc4, shd: 0x1c2748, deep: 0x05070f, fog: 0x2b3860, sky: 0x141b38, sunc: 0xdce6ff, glow: 0x86d8ff, sun: [-0.30, 0.52, -0.80] }, // a clear night with a grudge
     last: { lit: 0xa98a68, shd: 0x2c2028, deep: 0x090405, fog: 0x57402f, sky: 0x20161a, sunc: 0xffe0a4, glow: 0xfff0d2, sun: [0.2, 0.74, -0.5], far: [0, 1.25, 0] },
-    clear: { lit: 0xffecd0, shd: 0xc58f72, deep: 0x7fa6cf, fog: 0xf6d6a4, sky: 0x7fa9d8, sunc: 0xfff0c8, glow: 0xffe9b0, sun: [0.10, 0.60, -0.79] },
-    fall: { lit: 0xb8303a, shd: 0x26060e, deep: 0x080103, fog: 0x7a1420, sky: 0x3a0810, sunc: 0xff7a4a, glow: 0xff6a4a, sun: [0.10, 0.60, -0.79], far: [0, 1.5, 0] } // what's up there if you came by the other road
+    clear: { lit: 0xffecd0, shd: 0xc58f72, deep: 0x7fa6cf, fog: 0xf6d6a4, sky: 0x7fa9d8, sunc: 0xfff0c8, glow: 0xffe9b0, sun: [0.10, 0.60, -0.79] }
   };
   const load = (p) => { const o = { far: [0, 0, 0] }; Object.keys(p).forEach((k) => { o[k] = k === 'far' ? p[k] : k === 'sun' ? G.norm(p[k]) : lin(p[k]); }); return o; }, PAL = REALM.map(load).map((p, r) => { if (r > 8 && r < 17) p.lit = p.lit.map((v) => v * 0.80); return p; }), SKY = {}; Object.keys(NAMED).forEach((k) => { SKY[k] = load(NAMED[k]); });
   const STORM = PAL.map((p) => { const o = {}; Object.keys(p).forEach((k) => { o[k] = p[k].map((v, i) => mix(SKY.storm[k][i], v, k === 'far' ? 0.7 : k === 'sun' || k === 'glow' ? 0.3 : 0.34)); }); return o; }); // a storm keeps some of the colour of the realm it breaks over
-  /** The same sky with blood in it, for those who took the other road. */
-  const RED0 = { lit: lin(0xa8483c), shd: lin(0x2a0a14), deep: lin(0x080103), fog: lin(0x5a1c1c), sky: lin(0x240a10), sunc: lin(0xff9a70), glow: lin(0xff5a48) }, REDK = { lit: 0.5, shd: 0.62, deep: 0.7, fog: 0.58, sky: 0.6, sunc: 0.5, glow: 0.85 }, stained = new Map();
-  const stain = (p) => { let o = stained.get(p); if (!o) { o = {}; Object.keys(p).forEach((k) => { o[k] = RED0[k] ? p[k].map((v, i) => mix(v, RED0[k][i], REDK[k])) : k === 'far' ? [p.far[0] * 0.5, p.far[1] * 0.6 + 0.55, 0] : p[k].slice(); }); stained.set(p, o); } return o; };
   const pal = JSON.parse(JSON.stringify(PAL[0]));
   const KEYS = ['lit', 'shd', 'deep', 'fog', 'sky', 'sunc', 'glow', 'sun', 'far'];
   V.pal = pal;
   const GOLD = [1.0, 0.66, 0.20], INK = [0.012, 0.013, 0.02], RED = [1.0, 0.10, 0.05], WHITE = [1, 1, 1], PAPER = [0.86, 0.80, 0.67];
   const KC = (V.KC = { ring: GOLD, fork: [0.52, 0.24, 1.0], lance: [0.25, 0.78, 1.0], eight: [1.0, 0.20, 0.06] }), KN = { ring: 0, fork: 1, lance: 2, eight: 3 }; // one colour and one number for each shape
-  const DUSK = [0.46, 0.20, 1.0], SOUL = [0.60, 0.26, 1.0], PINK = [1.0, 0.36, 0.52], SPARK = [1.0, 0.90, 0.42], GORE = [1.0, 0.07, 0.05], JADE = [0.30, 1.0, 0.62], TIER = [[1, 0.72, 0.20], [0.36, 0.52, 1], [1, 0.44, 0.14], [0.22, 0.82, 1], [1, 0.94, 0.78]];
-  /** What trails behind each of the six: what colour their line runs to, what flutters off them, and where it's tied on. */
+  const DUSK = [0.46, 0.20, 1.0], SOUL = [0.60, 0.26, 1.0], PINK = [1.0, 0.36, 0.52], SPARK = [1.0, 0.90, 0.42], JADE = [0.30, 1.0, 0.62], TIER = [[1, 0.72, 0.20], [0.36, 0.52, 1], [1, 0.44, 0.14], [0.22, 0.82, 1], [1, 0.94, 0.78]];
+  /** What trails behind each of the five: what colour their line runs to, what flutters off them, and where it's tied on. */
   const WEAR = {
     sword: { line: null, a: [0.80, 0.05, 0.03], at: [[0.09, 1.02, -0.14], [-0.09, 1.02, -0.14]] },
     shade: { line: DUSK, a: [0.26, 0.08, 0.66], at: [[0.16, 1.34, -0.24], [-0.16, 1.34, -0.24]] },
     bell: { line: [1.0, 0.58, 0.22], a: [0.80, 0.30, 0.05], at: [[0.34, 0.86, -0.34], [-0.34, 0.86, -0.34]] },
     bloom: { line: PINK, a: [0.275, 0.716, 0.479], at: [[0.72, 0.70, -0.44], [-0.86, 0.605, -0.46]] },
-    storm: { line: SPARK, a: [0.87, 0.47, 0.05], at: [[0.72, 0.14, -1.94], [-0.72, 0.14, -1.94]] },
-    fiend: { line: GORE, a: [0.62, 0.01, 0.02], at: [[0.12, 1.02, -0.16], [-0.12, 1.02, -0.16]] }
+    storm: { line: SPARK, a: [0.87, 0.47, 0.05], at: [[0.72, 0.14, -1.94], [-0.72, 0.14, -1.94]] }
   };
   const lineC = (S) => { const c = pal.glow, t = WEAR[S.hero].line; return t ? [mix(c[0], t[0], 0.62), mix(c[1], t[1], 0.62), mix(c[2], t[2], 0.62)] : c; };
 
@@ -2479,9 +2416,9 @@ void main(){
     // the sea: a grid that is fine near you and coarse at the horizon
     const K = lite ? 130 : 230, a = [], ix = []; for (let j = 0; j <= K; j++) for (let i = 0; i <= K; i++) a.push((i / K) * 2 - 1, (j / K) * 2 - 1); for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const p = j * (K + 1) + i; ix.push(p, p + K + 1, p + 1, p + 1, p + K + 1, p + K + 2); }
     sea = { va: gl.createVertexArray(), n: ix.length }; gl.bindVertexArray(sea.va); let b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ix), gl.STATIC_DRAW);
-    const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; G.coarse = lite ? 1.5 : 1; /* a phone draws a hundred ghosts an inch tall: carve those a little rougher, never the five */ mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 24); mk('chief', 12); mk('sword', 170); ['yao', 'bing', 'idol', 'zheng'].forEach((k) => mk(k, 200)); mk('mo', 16); mk('xia', 60); mk('jiang', 60); mk('vajra', 30); mk('dao', 50); mk('marshal', 12); mk('elder', 12); G.coarse = 1; mk('bell', 4); N.models.HOARD.forEach((k) => mk(k, 3)); mk('tome', 2); mk('zhang', 3); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); // who comes for you: ghosts, spirits, soldiers, idols. And people, if it's you they ought to be afraid of
-    SETS = [['imp', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['yao', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['bing', 'jiang', 'vajra', 'dao', 'drum', 'marshal'], ['idol', 'jiang', 'vajra', 'dao', 'drum', 'marshal'], ['zheng', 'xia', 'vajra', 'dao', 'drum', 'elder']].map((L) => L.map((k) => MS[k]));
-    CROWD = ['imp', 'lancer', 'brute', 'lamp', 'yao', 'bing', 'idol', 'zheng', 'mo', 'xia', 'jiang', 'vajra', 'dao'].map((k) => MS[k]); CAPS = [MS.chief, MS.marshal, MS.elder]; THINGS = ['drum', 'tome', 'zhang'].concat(N.models.HOARD).map((k) => MS[k]);
+    const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; G.coarse = lite ? 1.5 : 1; /* a phone draws a hundred ghosts an inch tall: carve those a little rougher, never the five */ mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 24); mk('chief', 12); mk('sword', 170); ['yao', 'bing', 'idol'].forEach((k) => mk(k, 200)); mk('jiang', 60); mk('vajra', 30); mk('dao', 50); mk('marshal', 12); G.coarse = 1; mk('bell', 4); N.models.HOARD.forEach((k) => mk(k, 3)); mk('tome', 2); mk('zhang', 3); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); // who comes for you: ghosts, spirits, soldiers, idols
+    SETS = [['imp', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['yao', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['bing', 'jiang', 'vajra', 'dao', 'drum', 'marshal'], ['idol', 'jiang', 'vajra', 'dao', 'drum', 'marshal']].map((L) => L.map((k) => MS[k]));
+    CROWD = ['imp', 'lancer', 'brute', 'lamp', 'yao', 'bing', 'idol', 'jiang', 'vajra', 'dao'].map((k) => MS[k]); CAPS = [MS.chief, MS.marshal]; THINGS = ['drum', 'tome', 'zhang'].concat(N.models.HOARD).map((k) => MS[k]);
     part = pbuf(PMAX); decal = pbuf(300); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(900); topS = strip(3600);
     const w = lite ? 512 : 1024; W = [G.target(w, w), G.target(w, w)]; W.n = w; [0, 1].forEach((i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, W[i].b); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); });
   }
@@ -2652,7 +2589,7 @@ void main(){
 
   /** A ghost comes apart: ink, splinters of mask, and the years it was keeping. */
   /** What they're made of, and how much of it stays on the clouds. */
-  const STUFF = [[INK, 1], [[0.01, 0.10, 0.08], 0.7], [[0.62, 0.42, 0.13], 0.16], [[0.55, 0.26, 0.05], 0.45], [[0.34, 0.012, 0.02], 0.7]];
+  const STUFF = [[INK, 1], [[0.01, 0.10, 0.08], 0.7], [[0.62, 0.42, 0.13], 0.16], [[0.55, 0.26, 0.05], 0.45]];
   function burst(x, z, k, how, crowd, dx, dz) {
     const [INK, wet] = STUFF[V.folk || 0], big = k === 2 || k > 3, q = clamp(1.25 - crowd * 0.018, 0.35, 1), n = Math.round((big ? 26 : 8) * q), y = big ? 1.4 : 0.9;
     for (let i = 0; i < n; i++) { const a = R() * TAU, s = rr(2, big ? 13 : 9); puff(x, y, z, rr(0.07, big ? 0.26 : 0.17), Math.cos(a) * s + dx * 4, rr(2, big ? 13 : 9), Math.sin(a) * s + dz * 4, 0, INK, 1.4, { g: 27 }); }
@@ -2715,11 +2652,11 @@ void main(){
       case 'trib': V.cut('omen', 2.1); shake(0.7); V.gone = []; break;
       case 'verse': V.vt = 0; V.glyph(e.x, e.z, e.k, 3, 13, 1.5, 1.7); if (e.first) { shake(0.25); bolt([e.x + rr(-6, 6), 46, e.z - 14], [e.x, 9, e.z], 0.4, 0.4, KC[e.k], { k: 4, amp: 2.4, n: 20, forks: 4 }); } break;
       case 'fold': { const F = S.folds; for (let i = 0; i < e.n; i++) { const d = drumAt(S, F.n - F.left - e.n + i), c = e.k ? KC[e.k] : GOLD; bolt([p.x, 1.4, p.z], [d[0], d[1], d[2]], e.k ? 0.5 : 0.3, 0.4, c, { k: 5, amp: 1.2, n: 16, forks: 2, delay: S.hold + i * 0.06 }); V.gone.push({ x: d[0], y: d[1], z: d[2], yaw: d[3], t: -(S.hold + 0.05 + i * 0.06), c }); } if (e.k) { shake(0.8); V.glyph(p.x, p.z, e.k, 2.4, 20, 0.9, 4); pillar(p.x, p.z, KC[e.k], 0.9, 1.1); } break; }
-      case 'rift': case 'crush': case 'titan': case 'slam': case 'awe': case 'seal': case 'dragon': case 'claw': case 'taiji': case 'echo': case 'zap': case 'volley': case 'quake': case 'bite': case 'pyre': case 'phoenix': case 'river': case 'kin': case 'martyr': case 'grown': case 'gem': case 'full': case 'book': case 'bookGone': case 'learnt': wonder(e, S); break;
+      case 'rift': case 'crush': case 'titan': case 'slam': case 'awe': case 'seal': case 'dragon': case 'taiji': case 'echo': case 'zap': case 'volley': case 'quake': case 'phoenix': case 'grown': case 'gem': case 'full': case 'book': case 'bookGone': case 'learnt': wonder(e, S); break;
       case 'blade': case 'swap': case 'gone': case 'dome': case 'domeEnd': case 'shock': case 'clang': case 'sip': case 'drink': case 'beckon': case 'catch': case 'fumble': case 'home': case 'flourish': case 'kready': kay(e, S); break;
-      case 'rise': if (e.last || e.world) { const c = V.fall ? GORE : GOLD; V.up = 0.001; V.cut('ascend', e.last ? 9 : 4.6); fx.flash = 0.2; shake(0.9); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; bolt([p.x + Math.cos(a) * 16, 40, p.z + Math.sin(a) * 16 - 6], [p.x + Math.cos(a) * 7, 0, p.z + Math.sin(a) * 7], 0.5, 0.5, i % 2 ? WHITE : c, { k: 5, amp: 2.2, n: 20, forks: 3, delay: i * 0.05 }); } puff(p.x, 1, p.z, 1, 0, 0, 0, 11, c, 1.8, { grow: 40, a: 0.4, k: 3 }); light(0, p.x, 5, p.z, 5, c); break; }
+      case 'rise': if (e.last || e.world) { const c = GOLD; V.up = 0.001; V.cut('ascend', e.last ? 9 : 4.6); fx.flash = 0.2; shake(0.9); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; bolt([p.x + Math.cos(a) * 16, 40, p.z + Math.sin(a) * 16 - 6], [p.x + Math.cos(a) * 7, 0, p.z + Math.sin(a) * 7], 0.5, 0.5, i % 2 ? WHITE : c, { k: 5, amp: 2.2, n: 20, forks: 3, delay: i * 0.05 }); } puff(p.x, 1, p.z, 1, 0, 0, 0, 11, c, 1.8, { grow: 40, a: 0.4, k: 3 }); light(0, p.x, 5, p.z, 5, c); break; }
         V.cut('rise', 2.6); pillar(p.x, p.z, GOLD, 2.6, 1.5, true); puff(p.x, 1, p.z, 1, 0, 0, 0, 11, GOLD, 1.4, { grow: 34, a: 0.4, k: 2.6 }); light(0, p.x, 5, p.z, 5, GOLD); break;
-      case 'realm': if (e.world) { V.setPeaks(S.peaks, N.world(e.realm) + 1); fx.fade = 1; fx.fadeC = V.fall ? [0.10, 0, 0.01] : [1, 0.97, 0.9]; S.foes.forEach((f) => { f.m = null; }); look.mode = 'play'; look.dur = 0; look.from = { e: [p.x, 52, p.z + 30], t: [p.x, 1, p.z], fov: 54, roll: 0 }; look.t = 0; look.blend = 1.9; look.x = p.x; look.z = p.z; } breakout(S, e); break;
+      case 'realm': if (e.world) { V.setPeaks(S.peaks, N.world(e.realm) + 1); fx.fade = 1; fx.fadeC = [1, 0.97, 0.9]; S.foes.forEach((f) => { f.m = null; }); look.mode = 'play'; look.dur = 0; look.from = { e: [p.x, 52, p.z + 30], t: [p.x, 1, p.z], fov: 54, roll: 0 }; look.t = 0; look.blend = 1.9; look.x = p.x; look.z = p.z; } breakout(S, e); break;
       case 'pearlOn': puff(p.x, 1.4, p.z, 2.2, 0, 0, 0, 8, GOLD, 0.35, { grow: -4, k: 2.2 }); spark(p.x, 1.4, p.z, 8, 7, GOLD, 4); break;
       case 'pearl': light(1, e.x, 4, e.z, 5, GOLD); shake(0.6); fx.flash = Math.max(fx.flash, 0.08); stamp(e.x, e.z, e.r, 1.8, 0, 2); [[1, 3.4], [0.72, 2.2], [0.4, 3]].forEach(([k, b], i) => puff(e.x, 0.6 + i * 0.3, e.z, 0.8, 0, 0, 0, 11, i === 1 ? WHITE : GOLD, 0.38 + i * 0.06, { grow: e.r * k / 0.38, a: 0.26, k: b })); puff(e.x, 1.4, e.z, 5, 0, 0, 0, 7, GOLD, 0.24, { k: 2.6 }); spark(e.x, 1, e.z, 40, 24, GOLD, 6); for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; puff(e.x + Math.cos(a), 0.5, e.z + Math.sin(a), rr(0.12, 0.2), Math.cos(a) * 20, rr(1, 4), Math.sin(a) * 20, 1, GOLD, 0.45, { k: 6, drag: 2 }); } break;
       case 'lungeSoul': [[0.55, SOUL], [0.18, WHITE]].forEach(([w, c]) => bolt([e.x, 1.3, e.z], [e.x1, 1.1, e.z1], w, 0.3, c, { k: 4.6, amp: 0.35, n: 16 })); puff(e.x1, 1.2, e.z1, 0.8, 0, 0, 0, 11, SOUL, 0.3, { grow: 11, a: 0.25, k: 2.6 }); spark(e.x1, 1.2, e.z1, 14, 14, SOUL, 5); stamp(e.x1, e.z1, 2.6, 1, 0, 1); break;
@@ -2733,22 +2670,20 @@ void main(){
       default:
     }
   };
-  /** J, six ways. */
+  /** J, five ways. */
   function jay(e, S) {
     const p = S.p, g = pal.glow, dust = (x, z, n, dx, dz) => { for (let i = 0; i < n; i++) puff(x + rr(-0.7, 0.7), rr(0.1, 1), z + rr(-0.7, 0.7), rr(0.4, 0.9), -dx * rr(1, 6) + rr(-2, 2), rr(0, 2), -dz * rr(1, 6) + rr(-2, 2), 2, [0.75, 0.78, 0.8], rr(0.3, 0.6), { grow: 2, a: 0.5, drag: 3 }); };
     fx.radial = Math.max(fx.radial, 0.05); stamp(e.x, e.z, 2.4, 0.8, 0, 0);
     if (e.who === 'shade') { fx.fov = 0.6; ink(e.x, e.z, 14); ink(p.x, p.z, 10); puff(e.x, 0.6, e.z, 0.6, 0, 0, 0, 11, DUSK, 0.45, { grow: 11, a: 0.25, k: 2.2 }); puff(p.x, 1.4, p.z, 2.6, 0, 0, 0, 7, DUSK, 0.18, { k: 2 }); V.pale = 0.7; return; }
     if (e.who === 'bell') { V.bell = { t: 0, x: e.x, z: e.z }; dust(e.x, e.z, 10, 0, 0); puff(e.x, 0.5, e.z, 1.4, 0, 0, 0, 11, GOLD, 0.28, { grow: 6, a: 0.3, k: 1.8 }); shake(0.22); return; }
     if (e.who === 'bloom') { petals(e.x, e.z, 34, 8, e.dx * 7, e.dz * 7); puff(e.x, 0.8, e.z, 0.8, 0, 0, 0, 11, PINK, 0.4, { grow: 10, a: 0.2, k: 1.6 }); fx.fov = 0.7; return; }
-    if (e.who === 'fiend') { fx.fov = 0.9; V.pale = 0.5; const L = 8.6; for (let i = 0; i < 3; i++) bolt([e.x, 0.9 + i * 0.4, e.z], [e.x + e.dx * L, 0.9 + i * 0.4, e.z + e.dz * L], [0.7, 0.34, 0.12][i], 0.34, i === 2 ? WHITE : GORE, { k: 3.6, amp: 0.5, n: 14 }); gore(e.x, e.z, 18, e.dx * 9, e.dz * 9); puff(e.x, 0.6, e.z, 0.7, 0, 0, 0, 11, GORE, 0.36, { grow: 12, a: 0.25, k: 2 }); return; }
     echoes.push({ x: e.x, z: e.z, yaw: Math.atan2(e.dx, e.dz), roll: 0, t: 0 }); fx.fov = 1; dust(e.x, e.z, 12, e.dx, e.dz); puff(e.x, 0.5, e.z, 0.6, 0, 0, 0, 11, WHITE, 0.3, { grow: 9, a: 0.2, k: 1.2 });
     if (e.who === 'storm') { bolt([e.x, 1, e.z], [e.x + e.dx * 5.4, 1, e.z + e.dz * 5.4], 0.26, 0.24, SPARK, { k: 4, amp: 1.2, n: 12, forks: 2 }); spark(e.x, 1, e.z, 12, 13, SPARK, 5); }
   }
   const ink = (x, z, n) => { for (let i = 0; i < n; i++) { const a = R() * TAU, s = rr(1, 6); puff(x + Math.cos(a) * 0.4, rr(0.3, 2.4), z + Math.sin(a) * 0.4, rr(0.5, 1.2), Math.cos(a) * s, rr(0.5, 4), Math.sin(a) * s, 6, [0.03, 0.012, 0.075], rr(0.3, 0.6), { grow: 2.2, drag: 3 }); } spark(x, 1.2, z, 9, 8, DUSK, 4); };
-  const gore = (x, z, n, vx, vz) => { for (let i = 0; i < n; i++) { const a = R() * TAU, s = rr(1, 7); puff(x + rr(-0.4, 0.4), rr(0.4, 2.2), z + rr(-0.4, 0.4), rr(0.10, 0.24), Math.cos(a) * s + (vx || 0) * rr(0.2, 1), rr(1, 7), Math.sin(a) * s + (vz || 0) * rr(0.2, 1), 0, [0.42, 0.008, 0.012], 1.1, { g: 22 }); } spark(x, 1.2, z, 8, 9, GORE, 4); };
   const hoop = (x, z, r, c, t, k) => puff(x, 0.6, z, 0.8, 0, 0, 0, 11, c, t, { grow: r / t * 1.08, a: 0.26, k: k || 2.4 });
   const petals = (x, z, n, v, vx, vz) => { for (let i = 0; i < n; i++) { const a = R() * TAU, s = v * rr(0.15, 1); puff(x + rr(-0.4, 0.4), rr(0.4, 2.4), z + rr(-0.4, 0.4), rr(0.11, 0.25), Math.cos(a) * s + (vx || 0) * rr(0.3, 1), rr(-1, 4), Math.sin(a) * s + (vz || 0) * rr(0.3, 1), 5, R() < 0.25 ? [1, 0.84, 0.82] : [1.0, 0.36, 0.48], rr(0.6, 1.3), { g: 3, spin: rr(-8, 8), drag: 1.8 }); } };
-  /** K, six ways, and what comes of it. */
+  /** K, five ways, and what comes of it. */
   function kay(e, S) {
     const p = S.p, g = pal.glow;
     switch (e.t) {
@@ -2761,7 +2696,7 @@ void main(){
       case 'gone': ink(e.x, e.z, 12); if (e.boom) { bolt([e.x + rr(-3, 3), 40, e.z - 10], [e.x, 0, e.z], 0.6, 0.3, DUSK, { k: 5, amp: 2, n: 20, forks: 3 }); light(1, e.x, 3, e.z, 4, DUSK); } break;
       case 'dome': V.bell = null; shake(0.7); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); hoop(e.x, e.z, 9, GOLD, 0.5, 3); spark(e.x, 1, e.z, 30, 18, GOLD, 5); break;
       case 'domeEnd': shake(0.8); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); break;
-      case 'shock': hoop(e.x, e.z, e.r + 0.6, e.how === 'blade' ? WHITE : e.how === 'fall' ? GORE : e.how === 'gem' ? JADE : GOLD, 0.32, 3); hoop(e.x, e.z, e.r * 0.7, WHITE, 0.24, 1.6); stamp(e.x, e.z, e.r * 1.1, 1.2, 0, 0.8); for (let i = 0; i < 14; i++) { const a = R() * TAU, s = e.r * rr(1.6, 3); puff(e.x + Math.cos(a), 0.3, e.z + Math.sin(a), rr(0.5, 1), Math.cos(a) * s, rr(1, 4), Math.sin(a) * s, 2, [0.72, 0.72, 0.74], rr(0.35, 0.7), { grow: 2.4, a: 0.5, drag: 4 }); } break;
+      case 'shock': hoop(e.x, e.z, e.r + 0.6, e.how === 'blade' ? WHITE : e.how === 'gem' ? JADE : GOLD, 0.32, 3); hoop(e.x, e.z, e.r * 0.7, WHITE, 0.24, 1.6); stamp(e.x, e.z, e.r * 1.1, 1.2, 0, 0.8); for (let i = 0; i < 14; i++) { const a = R() * TAU, s = e.r * rr(1.6, 3); puff(e.x + Math.cos(a), 0.3, e.z + Math.sin(a), rr(0.5, 1), Math.cos(a) * s, rr(1, 4), Math.sin(a) * s, 2, [0.72, 0.72, 0.74], rr(0.35, 0.7), { grow: 2.4, a: 0.5, drag: 4 }); } break;
       case 'clang': shake(0.55); V.ring = 1; light(1, e.x, 3, e.z, 3.4, GOLD); spark(e.x, 1.6, e.z, 26, 19, GOLD, 6); hoop(e.x, e.z, e.r, GOLD, 0.34, 3.2); break;
       case 'sip': { const f = e.f, n = Math.min(5, Math.ceil(e.k)); for (let i = 0; i < n; i++) puff(f.x + rr(-0.4, 0.4), rr(0.8, 2), f.z + rr(-0.4, 0.4), rr(0.20, 0.34), rr(-3, 3), rr(2, 6), rr(-3, 3), 4, i % 2 ? GOLD : PINK, 4, { a: rr(0.05, 0.3), k: 1.1 }); puff(f.x, 1.2, f.z, 1.6, 0, 0, 0, 7, PINK, 0.2, { k: 1.6 }); petals(f.x, f.z, 2, 3); stamp(f.x, f.z, 1.4, 0.4, 0, 0.8); break; }
       case 'drink': fuse(e.trail, S.ts, 0.24, PINK, 0); hoop(e.x, e.z, 6, PINK, 0.4); petals(e.x, e.z, 26, 9); light(1, e.x, 3, e.z, 3, PINK); break;
@@ -2836,7 +2771,7 @@ void main(){
   /* -------------------------------- frame --------------------------- */
   /** Somebody else is standing there now. */
   V.born = function (S) { const p = S.p; cloth.forEach((c) => { c.on = false; }); echoes = []; V.bell = null; V.mist = 0; V.pale = 0.9; jay({ who: S.hero, x: p.x, z: p.z, dx: p.hx, dz: p.hz }, S); fx.fov = 0; fx.radial = 0; };
-  V.reset = function () { V.up = 0; V.bead = 0; pillars = []; drops = []; palms = []; trigs = []; wings = []; V.gone = []; V.fall = false; part.n = 0; bolts = []; fuses = []; corpses = []; echoes = []; flats = []; beams = []; burns = []; stamps.length = 0; V.scroll = null; V.child = null; V.bell = null; V.edge = []; V.mist = V.pale = V.rush = 0; cloth.forEach((c) => { c.on = false; }); Object.assign(fx, { inv: 0, flash: 0, shake: 0, hurt: 0, kz: 0, desat: 0, live: 0 }); fx.L.forEach((l) => { l.i = 0; }); };
+  V.reset = function () { V.up = 0; V.bead = 0; pillars = []; drops = []; palms = []; trigs = []; wings = []; V.gone = []; part.n = 0; bolts = []; fuses = []; corpses = []; echoes = []; flats = []; beams = []; burns = []; stamps.length = 0; V.scroll = null; V.child = null; V.bell = null; V.edge = []; V.mist = V.pale = V.rush = 0; cloth.forEach((c) => { c.on = false; }); Object.assign(fx, { inv: 0, flash: 0, shake: 0, hurt: 0, kz: 0, desat: 0, live: 0 }); fx.L.forEach((l) => { l.i = 0; }); };
   V.wipe = function () { W.forEach((t) => { gl.bindFramebuffer(gl.FRAMEBUFFER, t.b); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); }); };
   /** Straight to a sky, by realm or by name. */
   V.snapPal = function (r) { KEYS.forEach((k) => { pal[k] = (SKY[r] || PAL[r])[k].slice(); }); };
@@ -2846,7 +2781,7 @@ void main(){
     if (!gl || V.lost) return; o = o || {}; if (soon && lands[soon] && (S.phase === 'choose' || S.phase === 'book' || S.phase === 'rise') && ++sown % 4 === 0) { lands[soon].step(); if (!lands[soon].job.more()) soon = 0; } const p = S.p, st = S.strike, hold = S.hold > 0 || S.pend > 0; dt = Math.min(dt, 0.05); time += dt * (o.held ? 0.25 : 1);
     slow += ((hold ? 0.08 : o.held ? 0.15 : 1 - 0.55 * S.fk) - slow) * (hold ? 1 : damp(14, dt)); const fdt = o.still ? 0 : dt * slow;
     // palette eases towards the realm, and towards storm when the drums are out
-    const top = S.realm === N.LAST, away = S.phase === 'rise' && S.riseN > 4, dark = S.dark > 0 && look.mode !== 'title'; let want = look.mode === 'title' ? SKY.title : S.phase === 'trib' ? (top ? SKY.last : STORM[S.realm]) : away ? (dark && top ? SKY.fall : SKY.clear) : PAL[S.realm]; if (dark && want !== SKY.fall) want = stain(want); const kq = damp(o.still ? 0 : S.phase === 'rise' ? 2.6 : 1.8, dt); V.up = away ? (V.up || 0) + dt : 0; V.fall = dark && top; V.folk = S.dark ? 4 : N.world(S.realm); KEYS.forEach((k) => { for (let i = 0; i < 3; i++) pal[k][i] += (want[k][i] - pal[k][i]) * kq; });
+    const top = S.realm === N.LAST, away = S.phase === 'rise' && S.riseN > 4; const want = look.mode === 'title' ? SKY.title : S.phase === 'trib' ? (top ? SKY.last : STORM[S.realm]) : away ? SKY.clear : PAL[S.realm]; const kq = damp(o.still ? 0 : S.phase === 'rise' ? 2.6 : 1.8, dt); V.up = away ? (V.up || 0) + dt : 0; V.folk = N.world(S.realm); KEYS.forEach((k) => { for (let i = 0; i < 3; i++) pal[k][i] += (want[k][i] - pal[k][i]) * kq; });
     let ch = 0; if (st && !S.dis && S.phase !== 'rise') { const span = Math.min(4, st.at - st.from); ch = clamp(1 - (st.at - S.beat) / span, 0, 1); ch = ch * ch; } fx.charge += (ch - fx.charge) * damp(ch < fx.charge ? 16 : 9, dt); fx.storm += ((S.phase === 'trib' ? 1 : 0) - fx.storm) * damp(1.6, dt); fx.live += ((p.live > 0 ? 1 : 0) - fx.live) * damp(12, dt);
     fx.shake = Math.max(0, fx.shake - dt * (hold ? 0.4 : 1.9)); fx.kz *= Math.exp(-dt * 11); fx.fov *= Math.exp(-dt * 6); fx.flash *= Math.exp(-dt * 13); fx.chroma *= Math.exp(-dt * 7); fx.radial += ((S.fk > 0.05 ? 0.012 * S.fk : 0) - fx.radial) * damp(8, dt); fx.hurt = Math.max(0, fx.hurt - dt * 1.7); if (!hold && !S.dis) fx.dim += (1 - fx.dim) * damp(5, dt); fx.year *= Math.exp(-dt * 8); fx.fade = Math.max(0, fx.fade - dt * 0.9); if (!hold) fx.L.forEach((l, i) => { l.i *= Math.exp(-dt * (i ? 8 : 6)); });
     // two hard frames, negative then positive, the way a print is struck
@@ -2907,7 +2842,7 @@ void main(){
     S.foes.forEach((f) => {
       if (f.dead) return; f.mk = (f.mk || 0) + ((f.mark ? 1 : 0) - (f.mk || 0)) * damp(16, fdt); const y = f.k === 4 ? 2.75 + Math.sin(time * 1.4 + f.ph) * 0.3 : 0.22 + Math.sin(time * 3.1 + f.ph) * 0.11, sc = f.k === 2 ? 1.05 : f.k === 4 ? 1.12 : f.k === 5 ? 1.18 : 1.16;
       const lunge = f.k === 1 && f.st === 2, back = f.k === 1 && f.st === 1, held = f.loop ? 1 : 0, jx = held ? Math.sin(time * 61 + f.ph * 7) * 0.05 : 0;
-      const Q = f.m || (f.m = SETS[S.dark ? 4 : N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = !S.dark && S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, f.fl * 0.85, gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
+      const Q = f.m || (f.m = SETS[N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, f.fl * 0.85, gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
       if (R() < fdt * 4) stamp(f.x, f.z, f.r * 1.7, 0.12, 0, 0);
       if (f.mk > 0.5 && R() < fdt * (2 + fx.charge * 9)) puff(f.x + rr(-0.4, 0.4), rr(0.5, 2), f.z + rr(-0.4, 0.4), rr(0.03, 0.05), rr(-3, 3), rr(1, 5), rr(-3, 3), 1, pal.glow, rr(0.1, 0.24), { k: 4 });
       if (f.keen && !f.loop) { const o = back || lunge ? 0.18 + 0.5 * Math.abs(Math.sin(time * 22)) : 0.42, h = f.yaw, b = back || lunge ? 2.6 : 1.2; [-1, 1].forEach((s) => { const a = h + s * o; P[0] = f.x - Math.sin(a) * 0.5; P[1] = 1.5; P[2] = f.z - Math.cos(a) * 0.5; P[3] = f.x + Math.sin(a) * 1.75; P[4] = 1.5; P[5] = f.z + Math.cos(a) * 1.75; ribbon(topS, 2, (i) => 0.11 * (1 - i * 0.6), () => set(1.0 * b, 0.16 * b, 0.22 * b, 0.3), 0, true); }); } // shears
@@ -2966,10 +2901,10 @@ void main(){
   }
   /** On the way up for good: a pillar of light, rings that climb with you, and the clouds drawing back. */
   function ascend(S, dt) {
-    const p = S.p, t = V.up, h = lifted(), k = clamp(t / 0.7, 0, 1), F = V.fall, GOLD = F ? GORE : [1.0, 0.66, 0.20], dy = F ? [2.4, 0.16, 0.10] : [1.6, 1.2, 0.62]; [[3.4, 0.09], [1.5, 0.16], [0.5, 0.26]].forEach(([w, a]) => { P[0] = p.x; P[1] = -6; P[2] = p.z; P[3] = p.x; P[4] = 30 + h; P[5] = p.z; P[6] = p.x; P[7] = 90; P[8] = p.z; ribbon(glowS, 3, () => w * k * (1 + 0.06 * Math.sin(time * 9)), (i) => { const b = a * k * (1 - i * 0.3); set(b * dy[0], b * dy[1], b * dy[2], 0); }, 1); }); if (F && R() < dt * 16) { const a = R() * TAU, r = rr(7, 22); bolt([p.x + Math.cos(a) * r, rr(0, 26), p.z + Math.sin(a) * r], [p.x, 1.6 + h, p.z], 0.34, 0.26, GORE, { k: 5, amp: 2, n: 16, forks: 2 }); }
+    const p = S.p, t = V.up, h = lifted(), k = clamp(t / 0.7, 0, 1), dy = [1.6, 1.2, 0.62]; [[3.4, 0.09], [1.5, 0.16], [0.5, 0.26]].forEach(([w, a]) => { P[0] = p.x; P[1] = -6; P[2] = p.z; P[3] = p.x; P[4] = 30 + h; P[5] = p.z; P[6] = p.x; P[7] = 90; P[8] = p.z; ribbon(glowS, 3, () => w * k * (1 + 0.06 * Math.sin(time * 9)), (i) => { const b = a * k * (1 - i * 0.3); set(b * dy[0], b * dy[1], b * dy[2], 0); }, 1); });
     for (let i = 0; i < 5; i++) { const u = ((t * 0.55 + i / 5) % 1), y = 0.6 + u * (6 + h), r = 1.6 + u * 3.4; arc(p.x, y, p.z, r, 0, TAU, 0.10 * (1 - u) + 0.02, GOLD, 3 * (1 - u) * k, glowS, 0); }
     if (R() < dt * 90) { const a = R() * TAU, r = rr(0.8, 7); puff(p.x + Math.cos(a) * r, rr(0, 3) + h * rr(0, 1), p.z + Math.sin(a) * r, rr(0.05, 0.13), 0, rr(6, 18), 0, 1, R() < 0.3 ? WHITE : GOLD, rr(0.5, 1.1), { k: 4 }); }
-    const R0 = 3 + t * 11; for (let i = 0; i < 7; i++) { const a = R() * TAU, r = R0 * Math.sqrt(R()); stamp(p.x + Math.cos(a) * r, p.z + Math.sin(a) * r, 5, 3.2 * dt * 7, 0, 0.5 * dt); } if (t > 3.5) { fx.fade = Math.max(fx.fade, clamp((t - 3.5) / 0.7, 0, 1)); fx.fadeC = F ? [0.10, 0.0, 0.01] : [1, 0.95, 0.84]; }
+    const R0 = 3 + t * 11; for (let i = 0; i < 7; i++) { const a = R() * TAU, r = R0 * Math.sqrt(R()); stamp(p.x + Math.cos(a) * r, p.z + Math.sin(a) * r, 5, 3.2 * dt * 7, 0, 0.5 * dt); } if (t > 3.5) { fx.fade = Math.max(fx.fade, clamp((t - 3.5) / 0.7, 0, 1)); fx.fadeC = [1, 0.95, 0.84]; }
   }
 
   /** The shadow you left, the bell over your head, petals, and a sword on its way home. */
@@ -3058,9 +2993,7 @@ void main(){
     // treasures: a light you can see from a long way off
     if (S.gems) S.gems.L.forEach((g) => { const m = MS['gem_' + g.k], c = GEMC[g.k], u = ease(g.t / 0.6), hop = g.run ? Math.abs(Math.sin(g.t * 11)) * 0.7 : 0, near = clamp(1 - Math.hypot(g.x - p.x, g.z - p.z) / 12, 0, 1); m.put(g.x, 1.55 + Math.sin(time * 2 + g.x) * 0.2 + hop + (1 - u) * 14, g.z, 1.5, g.k === 'ginseng' ? g.yaw : time * 0.9, g.run ? 0.35 : 0, g.run ? Math.sin(g.t * 22) * 0.25 : 0, g.a, 0.3 + near * 0.5, 0, 0, 1); dq(g.x, g.z, 3.4, 10, c, 0, 0.36 + near * 0.3); beamUp(glowS, g.x, g.z, 0, 24, 1.5, c, 0.16 * u); beamUp(glowS, g.x, g.z, 0, 24, 0.32, c, 0.5 * u); for (let i = 0; i < 2; i++) { const a = time * (i ? -1.1 : 1.5); arc(g.x, 0.5, g.z, 1.9 + i * 0.5, a, a + 4.2, 0.06, c, 1.5 + near * 2, topS, 0.1); } if (R() < fdt * 14) { const a = R() * TAU; puff(g.x + Math.cos(a) * 1.4, rr(0.3, 2.6), g.z + Math.sin(a) * 1.4, rr(0.03, 0.08), 0, rr(1, 3), 0, 1, c, 0.8, { k: 4 }); } });
     // a manual, open, with its grade for a colour
-    if (S.book) { const b = S.book, c = b.dark ? GORE : TIER[Math.floor(b.rank / 3)], u = ease(b.t / 0.7), left = 24 - b.t, bl = left < 5 && Math.sin(time * 12) > 0.2 ? 0.35 : 1; MS.tome.put(b.x, 2.0 + Math.sin(time * 1.8) * 0.25 + (1 - u) * 16, b.z, 1.9, time * 0.7, 0.55, 0, 0, 0.5, 0, 0, bl); dq(b.x, b.z, 3.6, 10, c, 0, 0.42 * bl); beamUp(glowS, b.x, b.z, 0, 26, 1.7, c, 0.2 * u * bl); beamUp(glowS, b.x, b.z, 0, 26, 0.3, b.dark ? RED : WHITE, 0.55 * u * bl); for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + time * 0.8; arc(b.x, 0.5, b.z, 2.3, a, a + 0.62, 0.10, c, 2.2 * bl, topS, 0.1); } if (R() < fdt * 16) puff(b.x + rr(-1, 1), 2.2, b.z + rr(-1, 1), rr(0.10, 0.2), rr(-1, 1), rr(1.5, 4), rr(-1, 1), b.dark ? 6 : 5, b.dark ? [0.3, 0.01, 0.02] : [0.95, 0.88, 0.7], 0.9, { spin: rr(-6, 6), a: 0.9 }); }
-    // demons of your own
-    S.kin.forEach((q) => { const u = ease((q.t || 0) / 0.35); MS.mo.put(q.x, 0.35 + Math.sin(time * 4 + q.i) * 0.12, q.z, 1.12 * (0.4 + 0.6 * u), q.yaw, 0.2, 0, q.i, 0.2, 1 - u, 0, u); dq(q.x, q.z, 1.7, 10, [0.45, 0.02, 0.03], 0, 0.5); arc(q.x, 0.45, q.z, 1.05, time * 3, time * 3 + 3.6, 0.05, GORE, 1.6, topS, 0.1); });
+    if (S.book) { const b = S.book, c = TIER[Math.floor(b.rank / 3)], u = ease(b.t / 0.7), left = 24 - b.t, bl = left < 5 && Math.sin(time * 12) > 0.2 ? 0.35 : 1; MS.tome.put(b.x, 2.0 + Math.sin(time * 1.8) * 0.25 + (1 - u) * 16, b.z, 1.9, time * 0.7, 0.55, 0, 0, 0.5, 0, 0, bl); dq(b.x, b.z, 3.6, 10, c, 0, 0.42 * bl); beamUp(glowS, b.x, b.z, 0, 26, 1.7, c, 0.2 * u * bl); beamUp(glowS, b.x, b.z, 0, 26, 0.3, WHITE, 0.55 * u * bl); for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + time * 0.8; arc(b.x, 0.5, b.z, 2.3, a, a + 0.62, 0.10, c, 2.2 * bl, topS, 0.1); } if (R() < fdt * 16) puff(b.x + rr(-1, 1), 2.2, b.z + rr(-1, 1), rr(0.10, 0.2), rr(-1, 1), rr(1.5, 4), rr(-1, 1), 5, [0.95, 0.88, 0.7], 0.9, { spin: rr(-6, 6), a: 0.9 }); }
     // the giant: gold, see-through, and only its hand is real
     if (S.titan) { const q = S.titan, u = clamp(q.t / q.T, 0, 1), o = clamp((q.t - q.T) / 0.7, 0, 1), k = Math.min(1, q.t * 5) * (1 - o); me.put(q.x, 0.2, q.z - 7.5, 6.2, 0, 0.30 * u + 0.12 * o, 0, 0, 0.5, u >= 1 ? 0.5 * (1 - o) : 0, 1.9, 0.40 * k); MS.zhang.put(q.x, 0.2 + (1 - u * u) * 7, q.z, q.r * 0.5, 0.3, 0, 0, 0, 0.4, u >= 1 ? 0.2 * (1 - o) : 0.1, 1.9, (0.12 + 0.6 * u * u * u) * k); dq(q.x, q.z, q.r, 12, [1.5, 1.0, 0.3], 0, u, 0.5); }
     palms = palms.filter((q) => (q.t += fdt) < 0.6); palms.forEach((q) => { const u = clamp(q.t / 0.2, 0, 1), o = clamp((q.t - 0.28) / 0.3, 0, 1); MS.zhang.put(q.x, 0.2 + (1 - u * u) * 6.5, q.z, q.r * 0.42, q.a, 0, 0, 0, 0.3, 0, 0, Math.min(1 - o, 0.25 + u * 0.75)); });
@@ -3070,13 +3003,10 @@ void main(){
     S.rifts.forEach((q) => { const u = clamp(q.t / q.T, 0, 1), r = S.stat.riftR, k = Math.min(1, q.t * 5), c = [0.55, 0.22, 1]; dq(q.x, q.z, r * 0.55 * k, 11 - 1, [0.0, 0.0, 0.0], 0, 0.9); for (let i = 0; i < 6; i++) { const a0 = (i / 6) * TAU - time * (3 + u * 5); for (let j = 0; j <= 14; j++) { const v = j / 14, a = a0 + v * 2.6, d = r * k * (1 - v) + 0.5; P[j * 3] = q.x + Math.cos(a) * d; P[j * 3 + 1] = 0.6 + v * 0.3; P[j * 3 + 2] = q.z + Math.sin(a) * d; } ribbon(glowS, 15, (n, v) => 0.30 * v * (1 - v * 0.5), (n, v) => set(c[0] * 2.4 * v, c[1] * 2.4 * v, c[2] * 2.4 * v, 0), 1, true); } arc(q.x, 0.7, q.z, 0.8 + 0.5 * u, 0, TAU, 0.16, WHITE, 2 + u * 3, topS, 0.1); if (R() < fdt * 40) { const a = R() * TAU, d = r * rr(0.6, 1); puff(q.x + Math.cos(a) * d, rr(0.4, 1.4), q.z + Math.sin(a) * d, rr(0.05, 0.12), -Math.cos(a) * d * 2.4, 0, -Math.sin(a) * d * 2.4, 1, c, 0.4, { k: 3 }); } });
     // a dragon made of nothing but lightning
     if (S.dragon) { const D = S.dragon, L = D.P, n = Math.min(60, L.length / 2); if (n > 3) { const yaw = Math.atan2(D.dx, D.dz), lay = (w, c, k, B, st) => { for (let i = 0; i < n; i++) { const j = L.length - 2 * (n - i), v = i / n, s = Math.sin(v * 11 - time * 15) * 0.9 * (1 - v * 0.7); P[i * 3] = L[j] - D.dz * s; P[i * 3 + 1] = 2.1 + Math.sin(v * 9 - time * 11) * 0.8; P[i * 3 + 2] = L[j + 1] + D.dx * s; } ribbon(B, n, (i, v) => w * (0.15 + 0.85 * Math.pow(v, 0.6)), (i, v) => set(c[0] * k * v, c[1] * k * v, c[2] * k * v, 0), st, false); }; lay(1.5, KC.lance, 1.2, glowS, 1); lay(0.55, KC.lance, 4, topS, 0); lay(0.2, WHITE, 4, topS, 0); const hx = D.x, hz = D.z, s = Math.sin(yaw), c = Math.cos(yaw); [-1, 1].forEach((q) => { [[2.0, 1.5, 2.2], [1.0, 2.2, 1.2], [-1.2, 0.8, 0.6]].forEach(([f, w, h]) => bolt([hx, 2.3, hz], [hx + s * f + c * q * w, 2.3 + h * 0.6, hz + c * f - s * q * w], 0.20, 0.05, KC.lance, { k: 5, amp: 0.12, n: 5 })); }); puff(hx, 2.2, hz, 1.7, 0, 0, 0, 7, KC.lance, 0.06, { k: 3 }); light(1, hx, 3, hz, 4, KC.lance); if (R() < 0.8) spark(hx, 1.4, hz, 3, 12, KC.lance, 5); stamp(hx, hz, 2.4, 1.1, 0, 1); } }
-    // a river of what they had left
-    if (S.river) { const Q = S.river, L = Q.P, n = Math.min(L.length, 220), k = Math.min(1, Q.t * 4) * clamp((Q.T - Q.t) / 0.7, 0, 1), lay = (w, c, g) => { for (let i = 0; i < n; i++) { const q = L[L.length - n + i]; P[i * 3] = q[0]; P[i * 3 + 1] = 0.5; P[i * 3 + 2] = q[1]; } if (n > 1) ribbon(glowS, n, (i, v) => w * (0.75 + 0.25 * Math.sin(i * 0.5 - time * 9)) * Math.min(1, v * 6, (1 - v) * 6 + 0.2), () => set(c[0] * g * k, c[1] * g * k, c[2] * g * k, 0.55 * k), 0, true); }; lay(1.7, [0.34, 0.0, 0.01], 1); lay(0.9, [0.8, 0.03, 0.03], 1); lay(0.22, [1, 0.35, 0.2], 1.6); if (n && R() < fdt * 50) { const q = L[Math.floor(R() * L.length)]; puff(q[0] + rr(-1, 1), 0.5, q[1] + rr(-1, 1), rr(0.10, 0.22), 0, rr(2, 6), 0, 0, [0.5, 0.01, 0.015], 0.8, { g: 12 }); } }
     // yin and yang, turning, on ground that's yours
     S.fields.forEach((f) => { if (!f.tai) return; const u = ease(f.t / 0.35), o = clamp((f.T - f.t) / 0.6, 0, 1), r = f.r * u * 0.9, a = time * 1.6, L = [], D = []; for (let s = 0; s < 2; s++) { const T = s ? D : L, q = a + s * Math.PI, pt = (x, y) => [f.x + (Math.cos(q) * x - Math.sin(q) * y) * r, f.z + (Math.sin(q) * x + Math.cos(q) * y) * r], B = []; for (let i = 0; i <= 18; i++) { const b = -Math.PI / 2 + (i / 18) * Math.PI; B.push(pt(Math.cos(b), Math.sin(b))); } const E = []; for (let i = 0; i <= 18; i++) { const y = -1 + (i / 18) * 2, x = y < 0 ? Math.sqrt(Math.max(0, 0.25 - (y + 0.5) * (y + 0.5))) : -Math.sqrt(Math.max(0, 0.25 - (y - 0.5) * (y - 0.5))); E.push(pt(x, y)); } for (let i = 0; i < 18; i++) T.push(B[i], B[i + 1], E[i], E[i], B[i + 1], E[i + 1]); } floor(L, [1.0, 0.92, 0.75], 0.42 * o, 0.2, 1, f.x, f.z); floor(D, [0.03, 0.03, 0.10], 1.0 * o, 0.62 * o, 1, f.x, f.z); [0, 1].forEach((s) => { const q = a + (s ? 1.5 : 0.5) * Math.PI, x = f.x + Math.cos(q) * r * 0.5, z = f.z + Math.sin(q) * r * 0.5; arc(x, 0.6, z, r * 0.12, 0, TAU, r * 0.09, s ? [0.05, 0.05, 0.14] : WHITE, s ? 1 : 1.6 * o, topS, s ? 0.9 * o : 0.1); }); arc(f.x, 0.6, f.z, r, 0, TAU, 0.14, WHITE, 2 * o, topS, 0.1); });
     // what the manuals leave around you
     const st = S.stat; if (st.frost && S.phase !== 'rise') { dq(p.x, p.z, st.frost, 10, [0.05, 0.22, 0.34], 0, 0.30); arc(p.x, 0.42, p.z, st.frost, time * 0.3, time * 0.3 + TAU, 0.05, [0.5, 0.9, 1], 0.8, glowS, 0.1); if (R() < fdt * 26) { const a = R() * TAU, d = st.frost * Math.sqrt(R()); puff(p.x + Math.cos(a) * d, rr(1, 3), p.z + Math.sin(a) * d, rr(0.05, 0.11), rr(-1, 1), -1.5, rr(-1, 1), 5, [0.75, 0.95, 1], 0.9, { spin: rr(-5, 5) }); } }
-    if (st.wraiths && S.phase !== 'rise') for (let i = 0; i < Math.min(8, st.wraiths); i++) { const a = time * (1.5 + (i % 3) * 0.35) + i * 1.9, r = 2.6 + Math.sin(time * 1.3 + i * 2) * 0.9; for (let j = 0; j < 9; j++) { const b = a - j * 0.10; P[j * 3] = p.x + Math.cos(b) * r; P[j * 3 + 1] = 1.3 + Math.sin(b * 2 + i) * 0.5; P[j * 3 + 2] = p.z + Math.sin(b) * r; } ribbon(glowS, 9, (n, v) => 0.24 * (1 - v), (n, v) => set(0.10 * (1 - v), 0.55 * (1 - v), 0.40 * (1 - v), 0.45 * (1 - v)), 0); }
     if (st.swords && S.phase !== 'rise') for (let i = 0; i < Math.min(6, st.swords); i++) { const a = (i / Math.min(6, st.swords)) * TAU + time * 1.2; MS.sword.put(p.x + Math.cos(a) * 1.9, 2.9 + Math.sin(time * 2 + i) * 0.15, p.z + Math.sin(a) * 1.9, 0.72, -a, 0, 0, i, 0.5, 0, 0, 1); }
     drops = drops.filter((q) => (q.t += fdt) < 0.6); drops.forEach((q) => { if (q.t < 0) return; const u = clamp(q.t / 0.13, 0, 1), o = clamp((q.t - 0.3) / 0.3, 0, 1); if (u >= 1 && !q.hit) { q.hit = 1; spark(q.x, 0.6, q.z, 6, 10, WHITE, 4); stamp(q.x, q.z, 1.5, 0.8, 0, 0.7); } MS.sword.put(q.x, 1.4 + (1 - u) * 14, q.z, 1.7, q.x, 0, 0, 0, 0.7, u < 1 ? 0.6 : 0, 0, 1 - o); });
     if (N.has(S, 'armor') && S.phase === 'play' && R() < fdt * 9) { const a = R() * TAU, b = a + rr(0.6, 1.6); bolt([p.x + Math.cos(a) * 1.2, rr(0.8, 2.4), p.z + Math.sin(a) * 1.2], [p.x + Math.cos(b) * 1.2, rr(0.8, 2.4), p.z + Math.sin(b) * 1.2], 0.06, 0.1, pal.glow, { k: 3, amp: 0.4, n: 6 }); }
@@ -3104,29 +3034,23 @@ void main(){
       case 'awe': for (let i = 0; i < 4; i++) puff(e.x, 0.6 + i * 0.2, e.z, 1, 0, 0, 0, 11, i % 2 ? WHITE : GOLD, 0.7 + i * 0.16, { grow: 40, a: 0.10, k: 1.3 }); pillar(e.x, e.z, GOLD, 0.9, 1.2, true); shake(0.6); fx.flash = Math.max(fx.flash, 0.06); break;
       case 'seal': palms.push({ x: e.x, z: e.z, r: e.r, t: 0, a: 0.4 }); break;
       case 'dragon': puff(e.x, 1, e.z, 1, 0, 0, 0, 11, KC.lance, 0.5, { grow: 20, a: 0.3, k: 3 }); shake(0.5); break;
-      case 'claw': bolt([e.x - 0.9, 1.9, e.z - 0.3], [e.x + 0.9, 0.7, e.z + 0.3], 0.20, 0.16, GORE, { k: 4, amp: 0.12, n: 4 }); gore(e.x, e.z, 5); break;
       case 'taiji': burst(e.x, e.z, e.r, WHITE, 2); break;
       case 'echo': bolt([e.x, 46, e.z - 12], [e.x, 1, e.z], 0.5, 0.36, V0, { k: 4, amp: 2.2, n: 20, forks: 3, delay: 0.1 }); break;
       case 'zap': bolt([p.x, 1.5, p.z], [e.f.x, 1.2, e.f.z], 0.24, 0.2, pal.glow, { k: 4.6, amp: 0.9, n: 11, forks: 1 }); spark(e.f.x, 1.2, e.f.z, 6, 9, pal.glow, 4); break;
       case 'volley': e.F.forEach((q, i) => { if (drops.length < 40) drops.push({ x: q[0], z: q[1], t: -i * 0.03 }); }); break;
       case 'quake': burst(e.x, e.z, e.r, [1, 0.62, 0.22], 2.6); shake(0.7); stamp(e.x, e.z, e.r * 1.2, 2, 0.5, 0.8); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + R() * 0.4; bolt([e.x, 0.4, e.z], [e.x + Math.cos(a) * e.r, 0.4, e.z + Math.sin(a) * e.r], 0.28, 0.5, [1, 0.45, 0.1], { k: 3, amp: 0.8, n: 8 }); } for (let i = 0; i < 16; i++) puff(e.x + rr(-2, 2), 0.3, e.z + rr(-2, 2), rr(0.18, 0.4), rr(-6, 6), rr(5, 13), rr(-6, 6), 5, [0.22, 0.18, 0.16], 0.9, { g: 24, spin: rr(-9, 9) }); break;
-      case 'bite': spark(e.f.x, 1.2, e.f.z, 3, 6, [0.2, 0.9, 0.6], 4); break;
-      case 'pyre': puff(e.x, 1, e.z, e.r * 0.7, 0, 0, 0, 7, [0.35, 1, 0.55], 0.26, { k: 2 }); for (let i = 0; i < 7; i++) puff(e.x, 1, e.z, rr(0.12, 0.26), rr(-7, 7), rr(2, 8), rr(-7, 7), 5, [0.92, 0.88, 0.74], 0.7, { g: 18, spin: rr(-9, 9) }); break;
       case 'phoenix': wings.push({ x: e.x, z: e.z, t: 0 }); burst(e.x, e.z, 14, FIRE, 4); pillar(e.x, e.z, FIRE, 1.5, 2.2, true); fx.flash = Math.max(fx.flash, 0.16); shake(1); break;
-      case 'river': fx.fov = 0.6; gore(p.x, p.z, 16); puff(p.x, 0.6, p.z, 1, 0, 0, 0, 11, GORE, 0.45, { grow: 16, a: 0.3, k: 2 }); break;
-      case 'kin': gore(e.x, e.z, 10); pillar(e.x, e.z, GORE, 0.6, 0.7); break;
-      case 'martyr': gore(e.x, e.z, 26); bolt([e.x, 44, e.z - 10], [e.x, 0.5, e.z], 0.7, 0.36, GORE, { k: 5, amp: 2, n: 20, forks: 3 }); shake(0.6); break;
       case 'grown': break;
       case 'gem': { const c = GEMC[e.k] || GOLD; burst(e.x, e.z, 6, c, 3.4); pillar(e.x, e.z, c, 0.9, 1.1); for (let i = 0; i < 18; i++) puff(e.x, 1.4, e.z, rr(0.10, 0.2), rr(-6, 6), rr(2, 9), rr(-6, 6), 4, c, 4, { a: rr(0.1, 0.4), k: 2 }); break; }
       case 'full': pillar(p.x, p.z, GOLD, 1.2, 1, true); break;
-      case 'book': { const c = e.dark ? GORE : TIER[Math.floor(e.rank / 3)]; bolt([e.x + 4, 46, e.z - 14], [e.x, 2, e.z], 0.4, 0.4, c, { k: 4, amp: 2, n: 18, forks: 2 }); burst(e.x, e.z, 5, c, 2.4); break; }
+      case 'book': { const c = TIER[Math.floor(e.rank / 3)]; bolt([e.x + 4, 46, e.z - 14], [e.x, 2, e.z], 0.4, 0.4, c, { k: 4, amp: 2, n: 18, forks: 2 }); burst(e.x, e.z, 5, c, 2.4); break; }
       case 'bookGone': petals(e.x, e.z, 10, 4); break;
-      case 'learnt': { const c = e.dark ? GORE : TIER[Math.floor(e.rank / 3)]; burst(p.x, p.z, 9, c, 3.6); pillar(p.x, p.z, c, 1.3, 1.4, true); shake(0.5); if (e.first) { fx.hurt = Math.max(fx.hurt, 0.6); S.foes.forEach((f) => { f.m = null; }); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; bolt([p.x + Math.cos(a) * 13, 34, p.z + Math.sin(a) * 13], [p.x + Math.cos(a) * 4, 0, p.z + Math.sin(a) * 4], 0.44, 0.44, GORE, { k: 5, amp: 1.8, n: 18, forks: 2, delay: i * 0.03 }); } gore(p.x, p.z, 40); shake(1); } break; }
+      case 'learnt': { const c = TIER[Math.floor(e.rank / 3)]; burst(p.x, p.z, 9, c, 3.6); pillar(p.x, p.z, c, 1.3, 1.4, true); shake(0.5); break; }
       default:
     }
   }
   /** Through to the next realm: a halo that opens out and keeps going. */
-  function breakout(S, e) { const p = S.p, c = S.dark ? GORE : GOLD; for (let i = 0; i < 3; i++) puff(p.x, 0.7, p.z, 1, 0, 0, 0, 11, i === 1 ? WHITE : c, 0.7 + i * 0.25, { grow: 34, a: 0.3, k: 3 }); pillar(p.x, p.z, c, 1.6, 1.8, true); if (!e.world) { fx.flash = Math.max(fx.flash, 0.10); shake(0.5); } for (let i = 0; i < 20; i++) { const a = (i / 20) * TAU; puff(p.x + Math.cos(a) * 1.6, 0.4, p.z + Math.sin(a) * 1.6, 0.07, Math.cos(a) * 9, rr(5, 14), Math.sin(a) * 9, 1, c, 0.9, { k: 4 }); } }
+  function breakout(S, e) { const p = S.p, c = GOLD; for (let i = 0; i < 3; i++) puff(p.x, 0.7, p.z, 1, 0, 0, 0, 11, i === 1 ? WHITE : c, 0.7 + i * 0.25, { grow: 34, a: 0.3, k: 3 }); pillar(p.x, p.z, c, 1.6, 1.8, true); if (!e.world) { fx.flash = Math.max(fx.flash, 0.10); shake(0.5); } for (let i = 0; i < 20; i++) { const a = (i / 20) * TAU; puff(p.x + Math.cos(a) * 1.6, 0.4, p.z + Math.sin(a) * 1.6, 0.07, Math.cos(a) * 9, rr(5, 14), Math.sin(a) * 9, 1, c, 0.9, { k: 4 }); } }
 
   /** Rings on the ground: when it lands, where it lands, where to go. */
   function marks(S, dq) {
@@ -3241,8 +3165,8 @@ void main(){
     var f1 = ac.createBiquadFilter(); f1.type = 'lowpass'; f1.frequency.value = o.lp || 2600; var g = ac.createGain(); g.gain.value = vol; s.connect(f1); f1.connect(g); g.connect(o.bus || sfx);
     var w = ac.createGain(); w.gain.value = o.wet === undefined ? 0.45 : o.wet; g.connect(w); w.connect(verb); s.start(t);
   }
-  // five notes for every world: home, somewhere stranger, somewhere brighter, somewhere far too big. And the other road
-  var MODES = [[0, 2, 5, 7, 9], [0, 3, 5, 7, 10], [0, 2, 4, 7, 9], [0, 2, 3, 7, 8], [0, 1, 5, 7, 8]], P = MODES[0];
+  // five notes for every world: home, somewhere stranger, somewhere brighter, somewhere far too big.
+  var MODES = [[0, 2, 5, 7, 9], [0, 3, 5, 7, 10], [0, 2, 4, 7, 9], [0, 2, 3, 7, 8]], P = MODES[0];
   /** Pentatonic degree to frequency; degree 0 is D3. */
   function deg(d, base) { var o = Math.floor(d / 5); return (base || 146.83) * Math.pow(2, o + P[((d % 5) + 5) % 5] / 12); }
   A.deg = deg;
@@ -3261,13 +3185,12 @@ void main(){
   function tock(t, f, v, bus) { tone(t, 'sine', f, f * 0.82, 0.085, v, { wet: 0.22, bus: bus }); tone(t, 'triangle', f * 2.31, f * 1.9, 0.03, v * 0.42, { bus: bus }); }
 
   /* ----------------------------- the sounds ------------------------- */
-  var lastKill = 0, run = 0, lastYear = 0, yearN = 0, lastMark = 0, lastDash = 0, lastSip = 0, sipN = 0, lastZap = 0, lastBite = 0;
+  var lastKill = 0, run = 0, lastYear = 0, yearN = 0, lastMark = 0, lastDash = 0, lastSip = 0, sipN = 0, lastZap = 0;
   var FX = {
     click: function (t) { tock(t, 720, 0.3); }, hover: function (t) { tone(t, 'sine', 900, 800, 0.03, 0.04); },
-    /* J, six ways */
+    /* J, five ways */
     dash: function (t, who) {
       if (who === 'shade') { hiss(t, 0.16, 0.5, 'bandpass', 380, 3400, { a: 0.05, q: 1.6 }); hiss(t + 0.05, 0.3, 0.4, 'lowpass', 1500, 120, { a: 0.004, wet: 0.5 }); tone(t, 'sine', 96, 50, 0.22, 0.6); tone(t + 0.02, 'triangle', deg(7), deg(5), 0.14, 0.12, { wet: 0.7 }); return; }
-      if (who === 'fiend') { hiss(t, 0.22, 0.62, 'bandpass', 260, 2600, { a: 0.02, q: 1.3, drive: 2 }); tone(t, 'sawtooth', 220, 62, 0.24, 0.16, { lp: 1400 }); taiko(t, 0.55, null, 0.8); hiss(t + 0.06, 0.3, 0.3, 'lowpass', 900, 90, { a: 0.01, wet: 0.5 }); return; }
       if (who === 'bell') { taiko(t, 0.75, null, 0.7); metal(t, 164.8, 0.42, 0.24, [1, 1.52, 2.3, 3.4], 0.25); hiss(t, 0.1, 0.36, 'lowpass', 1300, 240, { drive: 2 }); return; }
       if (who === 'bloom') { hiss(t, 0.5, 0.24, 'bandpass', 2400, 7200, { a: 0.05, q: 0.8, wet: 0.5 }); hiss(t, 0.16, 0.2, 'highpass', 4200, 8000, { a: 0.01 }); [9, 12, 14].forEach(function (d, i) { pluck(t + i * 0.035, deg(d), 0.24, { lp: 5200, wet: 0.8 }); }); return; }
       if (who === 'storm') { var up = t < lastDash + 0.7 ? 1.33 : 1; lastDash = t; hiss(t, 0.12, 0.72, 'bandpass', 2400 * up, 7600 * up, { a: 0.002, q: 0.8, drive: 2.4 }); tone(t, 'sawtooth', 260 * up, 980 * up, 0.09, 0.17, { lp: 4200 }); tone(t, 'sine', 420 * up, 170, 0.10, 0.36); return; }
@@ -3290,7 +3213,7 @@ void main(){
     beckon: function (t) { hiss(t, 0.3, 0.6, 'highpass', 1800, 7200, { a: 0.004, drive: 3, wet: 0.4 }); tone(t, 'sawtooth', 180, 1500, 0.26, 0.13, { lp: 5200 }); taiko(t, 0.9, null, 1.5); hiss(t + 0.08, 0.7, 0.5, 'lowpass', 420, 90, { brown: 1, a: 0.1, wet: 0.6 }); },
     dud: function (t) { tone(t, 'square', 128, 112, 0.05, 0.07, { lp: 700 }); }, kready: function (t) { pluck(t, deg(10), 0.26, { lp: 5200, wet: 0.6 }); pluck(t + 0.06, deg(12), 0.26, { lp: 5200, wet: 0.6 }); },
     /* choosing who to be */
-    who: function (t, who) { var d = { sword: [5, 9, 12], shade: [4, 3, 7], bell: [0, 5], bloom: [7, 9, 10, 14], storm: [10, 7, 12], fiend: [0, 1, 3] }[who] || [5]; d.forEach(function (q, i) { pluck(t + i * 0.07, deg(q), 0.4, { lp: 4200, wet: 0.6 }); }); if (who === 'bell') metal(t, 146.8, 2.4, 0.3, [1, 1.5, 2, 2.7], 0.9); if (who === 'storm') hiss(t, 0.25, 0.3, 'highpass', 2400, 7000, { drive: 2 }); if (who === 'shade') hiss(t, 0.4, 0.3, 'bandpass', 300, 1800, { a: 0.2, q: 1.4, wet: 0.5 }); if (who === 'sword') metal(t, 1174, 0.8, 0.10, [1, 1.5, 2.7], 0.6); },
+    who: function (t, who) { var d = { sword: [5, 9, 12], shade: [4, 3, 7], bell: [0, 5], bloom: [7, 9, 10, 14], storm: [10, 7, 12] }[who] || [5]; d.forEach(function (q, i) { pluck(t + i * 0.07, deg(q), 0.4, { lp: 4200, wet: 0.6 }); }); if (who === 'bell') metal(t, 146.8, 2.4, 0.3, [1, 1.5, 2, 2.7], 0.9); if (who === 'storm') hiss(t, 0.25, 0.3, 'highpass', 2400, 7000, { drive: 2 }); if (who === 'shade') hiss(t, 0.4, 0.3, 'bandpass', 300, 1800, { a: 0.2, q: 1.4, wet: 0.5 }); if (who === 'sword') metal(t, 1174, 0.8, 0.10, [1, 1.5, 2.7], 0.6); },
     /* the storm: what heaven writes, and a drum of its breaking */
     verse: function (t, k) { var d = { ring: [0, 5, 0], fork: [2, 7, 4], lance: [0, 5, 10], eight: [1, 6, 3] }[k] || [0, 5]; taiko(t, 1, null, 0.6); d.forEach(function (q, i) { metal(t + i * 0.13, deg(q, 73.42), 1.8, 0.2, [1, 1.5, 2, 2.7], 0.8); }); hiss(t, 0.7, 0.24, 'bandpass', 400, 2600, { a: 0.4, q: 1.2, wet: 0.5 }); },
     fold: function (t, n) { for (var i = 0; i < Math.min(3, n || 1); i++) { taiko(t + i * 0.07, 1.1 + i * 0.15, null, 1.25 - i * 0.2); hiss(t + i * 0.07, 0.22, 0.5, 'bandpass', 1500, 380, { drive: 3, q: 0.8 }); metal(t + i * 0.07, 196 + i * 49, 0.8, 0.16, [1, 1.5, 2.3, 3.1], 0.5); } if (n > 1) [5, 7, 9, 12].forEach(function (d, i) { pluck(t + 0.05 + i * 0.045, deg(d), 0.42, { lp: 5000, wet: 0.6 }); }); },
@@ -3302,7 +3225,6 @@ void main(){
     book: function (t, r) { metal(t, 587.3, 2.4, 0.14, [1, 1.5, 2.01, 3], 0.9); hiss(t, 0.7, 0.26, 'bandpass', 900, 3800, { a: 0.2, q: 1.5, wet: 0.6 }); pluck(t + 0.05, deg(10), 0.36, { wet: 0.8 }); void r; },
     found: function (t) { for (var i = 0; i < 5; i++) hiss(t + i * 0.055, 0.05, 0.3, 'bandpass', 2600 + i * 300, 1500, { q: 1.4 }); pluck(t + 0.22, deg(5), 0.36, { wet: 0.7 }); },
     learnt: function (t, r) { var u = Math.floor((r || 0) / 3); metal(t, 220, 3, 0.24, [1, 1.5, 2, 3], 0.9); for (var i = 0; i < 4 + u; i++) pluck(t + 0.08 + i * 0.06, deg([0, 5, 7, 9, 12, 14, 17, 19][i]), 0.44, { lp: 4800, wet: 0.7, vib: i === 3 + u }); taiko(t, 1, null, 0.8); },
-    fell: function (t) { thunder(t + 0.05, 0.9); metal(t, 61.7, 6, 0.6, [1, 1.41, 2.09, 2.56, 3.39], 0.9); [98, 103.8, 146.8, 155.6].forEach(function (f, i) { tone(t + 0.1, 'sawtooth', f, f * 0.94, 3.4, 0.08, { a: 0.5, lp: 900, wet: 0.8 }); void i; }); [0.5, 0.8, 1.1, 1.3].forEach(function (d) { taiko(t + d, 1.1, null, 0.5); }); },
     /* what comes with the higher realms */
     rift: function (t) { hiss(t, 1.2, 0.36, 'bandpass', 3200, 160, { a: 0.5, q: 1.8, wet: 0.5 }); tone(t, 'sine', 160, 48, 1.2, 0.34, { a: 0.3 }); },
     crush: function (t) { taiko(t, 1.3, null, 0.5); hiss(t, 0.28, 0.7, 'lowpass', 2400, 120, { drive: 3, wet: 0.4 }); tone(t, 'sine', 70, 26, 0.7, 0.9); },
@@ -3316,12 +3238,6 @@ void main(){
     echo: function (t) { thunder(t + 0.12, 0.4); }, zap: function (t) { if (t < lastZap + 0.1) return; lastZap = t; hiss(t, 0.09, 0.34, 'highpass', 3000, 6600, { a: 0.001, drive: 3 }); tone(t, 'sawtooth', 1300, 500, 0.07, 0.07, { lp: 4600 }); },
     volley: function (t, n) { for (var i = 0; i < Math.min(5, n || 3); i++) { hiss(t + i * 0.035, 0.12, 0.2, 'bandpass', 5200, 1800, { q: 1.4 }); metal(t + 0.12 + i * 0.035, 1300 + i * 170, 0.3, 0.07, [1, 1.5, 2.7], 0.4); } },
     quake: function (t) { taiko(t, 1.4, null, 0.5); hiss(t, 0.7, 0.8, 'lowpass', 500, 60, { brown: 1, drive: 2, wet: 0.3 }); tone(t, 'sine', 60, 24, 0.8, 0.8); },
-    bite: function (t) { if (t < lastBite + 0.16) return; lastBite = t; hiss(t, 0.12, 0.12, 'bandpass', 700, 1700, { q: 2.4, wet: 0.6 }); },
-    claw: function (t) { if (t < lastBite + 0.09) return; lastBite = t; hiss(t, 0.08, 0.3, 'bandpass', 3400, 1200, { q: 1.2, drive: 2 }); },
-    pyre: function (t) { if (t < lastZap + 0.08) return; lastZap = t; hiss(t, 0.2, 0.34, 'lowpass', 1800, 200, { drive: 2 }); tock(t, 380, 0.2); },
-    river: function (t) { hiss(t, 1.1, 0.5, 'lowpass', 1300, 160, { a: 0.1, wet: 0.5 }); tone(t, 'sine', 98, 46, 0.9, 0.5, { a: 0.04 }); [3, 1, 0].forEach(function (d, i) { pluck(t + i * 0.08, deg(d), 0.4, { lp: 1800, wet: 0.6 }); }); },
-    kin: function (t) { tone(t, 'sawtooth', 92, 150, 0.3, 0.13, { a: 0.05, lp: 1000, wet: 0.5 }); hiss(t, 0.3, 0.24, 'bandpass', 300, 1300, { a: 0.08, q: 1.4 }); },
-    martyr: function (t) { thunder(t, 0.4); tone(t, 'sawtooth', 260, 70, 0.5, 0.14, { lp: 1200, wet: 0.7 }); },
     /* gifts: a pearl filling and going off, the twin's cut, ground that rings underfoot, the storm turning on its own */
     pearlOn: function (t) { metal(t, 880, 1.1, 0.10, [1, 2.01, 3.0], 0.8); pluck(t + 0.02, deg(12), 0.26, { lp: 5200, wet: 0.6 }); },
     pearl: function (t) { tone(t, 'sine', 120, 34, 0.7, 0.9, { glide: 0.3, wet: 0.3 }); metal(t, 440, 2.2, 0.24, [1, 1.5, 2, 3.01], 0.8); hiss(t, 0.5, 0.5, 'lowpass', 3600, 200, { drive: 2, wet: 0.4 }); [7, 9, 12].forEach(function (d, i) { pluck(t + 0.02 + i * 0.03, deg(d), 0.32, { lp: 5000, wet: 0.6 }); }); },
@@ -3387,7 +3303,7 @@ void main(){
    */
   var step = null, bar = 0, ROOTS = [0, 0, -2, 0, 0, 1, -1, 0], RIFF = [[0, 0, 2, 0, 3, 0, 2, -1], [5, 4, 3, 4, 2, 0, 2, 3], [0, 2, 3, 5, 3, 2, 0, 2], [5, 5, 7, 5, 4, 3, 4, 2]], TUNE = [[10, null, 9, 8, 7, null, 8, null], [7, null, 8, 9, 10, null, 12, null], [12, 11, 10, null, 9, 8, 7, null], [5, 7, 8, null, 7, null, 5, null]];
   A.follow = function (beat, rate, o) {
-    P = MODES[o.dark ? 4 : o.world || 0]; if (!ac || ac.state !== 'running') return; var now = ac.currentTime, s = Math.ceil(beat * 4 - 1e-6); if (step === null || Math.abs(step - s) > 6) step = s;
+    P = MODES[o.world || 0]; if (!ac || ac.state !== 'running') return; var now = ac.currentTime, s = Math.ceil(beat * 4 - 1e-6); if (step === null || Math.abs(step - s) > 6) step = s;
     tone0.frequency.setTargetAtTime(o.focus > 0.1 ? 700 : 16000, now, 0.05);
     while (step / 4 < beat + 0.10 * rate) { if (step >= s) play16(step, now + Math.max(0, (step / 4 - beat) / Math.max(0.2, rate)), o); step++; }
   };
@@ -3409,7 +3325,6 @@ void main(){
     if (w === 1 && L > 2 && (p === 12 || p === 6)) metal(t, deg([10, 12, 9, 14][bar % 4]) * 2, 1.3, 0.045, [1, 2.76, 5.4], 0.9);
     if (w === 2 && i8 % 16 === 0) [0, 2, 4].forEach(function (d) { var f = deg(d + root, 146.83); tone(t, 'sawtooth', f, f * 1.002, 1.7, 0.028, { a: 0.5, lp: 1500, wet: 0.8, bus: mus }); });
     if (w === 3) { if (p === 14 || p === 4) taiko(t, 0.62, mus, 0.5); if (i8 % 16 === 0) [0, 3].forEach(function (d) { var f = deg(d + root, 73.42); tone(t, 'sawtooth', f, f, 1.2, 0.07, { a: 0.06, lp: 760, wet: 0.6, bus: mus }); }); if (L > 9 && i8 === 16) metal(t, 146.8, 2.4, 0.10, [1, 1.5, 2, 2.7], 0.9); }
-    if (o.dark) { if (i8 % 16 === 0) { tone(t, 'sawtooth', 73.4, 69.3, 1.5, 0.085, { a: 0.3, lp: 520, wet: 0.5, bus: mus }); } if (n % 8 === 6) hiss(t, 0.16, 0.10, 'bandpass', 900, 260, { a: 0.08, q: 2, bus: mus }); }
     if (o.low && n % 4 === 0) { tone(t, 'sine', 66, 40, 0.16, 0.5); tone(t + 0.16, 'sine', 58, 36, 0.18, 0.36); }
   }
 
@@ -3447,6 +3362,7 @@ void main(){
   const fresh = () => ({ life: 1, debt: 0, up: {}, ghost: null, ghostHero: 'sword', hero: 'sword', k: {}, years: 0, from: 0, taught: false, known: [], kills: 0, best: 0, realm: 0, ends: [] });
   let meta = fresh(), opt = { mouse: false, lang: /^zh/i.test(navigator.language || '') ? 'zh' : 'en', sound: true, level: 0, calm: matchMedia('(prefers-reduced-motion: reduce)').matches };
   try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(meta, d.meta); Object.assign(opt, d.opt); } else { const o = JSON.parse(localStorage.getItem(OLD) || 'null'); if (o) { ['hero', 'k', 'taught', 'known', 'kills', 'best'].forEach((q) => { if (o.meta[q] !== undefined) meta[q] = o.meta[q]; }); Object.assign(opt, o.opt); } } } catch (e) { /* private window: play without memory */ }
+  if (!N.HEROES.includes(meta.hero)) meta.hero = 'sword'; if (!N.HEROES.includes(meta.ghostHero)) { meta.ghostHero = 'sword'; meta.ghost = null; } Object.keys(meta.up).forEach((k) => { if (!N.UP[k]) delete meta.up[k]; }); if (meta.ends.length) meta.ends = ['up']; // a save from a version that had more in it
   if (Q.get('lang')) opt.lang = Q.get('lang') === 'en' ? 'en' : 'zh';
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ meta, opt })); } catch (e) { /* fine */ } }
   function lang() { N.lang = opt.lang; document.documentElement.lang = opt.lang === 'zh' ? 'zh-CN' : 'en'; document.title = s('title'); hud(true); }
@@ -3507,21 +3423,21 @@ void main(){
   function cls(id, c, on) { const k = id + c; if (seen[k] !== on) { seen[k] = on; $(id).classList.toggle(c, on); } }
   function kick(id, c) { const el = $(id); el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
   function hud(force) {
-    if (!S || scene !== 'play') return; if (force) Object.keys(seen).forEach((k) => delete seen[k]); const y = Math.max(0, Math.ceil(S.years)); N.dark = !!S.dark; put('yr', N.big(y)); put('yu', s('yr', { n: y })); scale('fill', clamp(S.years / S.cap, 0, 1)); scale('bank', clamp((S.years + S.bank) / S.cap, 0, 1));
-    { const w = meta.life + S.hero + N.world(S.realm) + opt.lang + !!S.dark; if (seen.who !== w) { seen.who = w; $('whoT').innerHTML = s('who', { n: meta.life, h: N.heroText(S.hero).n, w: s('worlds')[N.world(S.realm)] + (S.dark ? ' · <b>' + s('thr') + '</b>' : '') }); } } arts(force); duo(force); tags(); way(); shelf(); cls('life', 'low', S.years < 14 * C.mul[S.realm] && !S.tut); cls('life', 'year', V.fx.year > 0.3); cls('flow', 'on', S.flow > 1); if (seen.flowN !== S.flow) { seen.flowN = S.flow; $('flow').innerHTML = s('flow', { n: S.flow }); if (S.flow > 1) kick('flow', 'bump'); }
+    if (!S || scene !== 'play') return; if (force) Object.keys(seen).forEach((k) => delete seen[k]); const y = Math.max(0, Math.ceil(S.years)); put('yr', N.big(y)); put('yu', s('yr', { n: y })); scale('fill', clamp(S.years / S.cap, 0, 1)); scale('bank', clamp((S.years + S.bank) / S.cap, 0, 1));
+    { const w = meta.life + S.hero + N.world(S.realm) + opt.lang; if (seen.who !== w) { seen.who = w; $('whoT').innerHTML = s('who', { n: meta.life, h: N.heroText(S.hero).n, w: s('worlds')[N.world(S.realm)] }); } } arts(force); duo(force); tags(); way(); shelf(); cls('life', 'low', S.years < 14 * C.mul[S.realm] && !S.tut); cls('life', 'year', V.fx.year > 0.3); cls('flow', 'on', S.flow > 1); if (seen.flowN !== S.flow) { seen.flowN = S.flow; $('flow').innerHTML = s('flow', { n: S.flow }); if (S.flow > 1) kick('flow', 'bump'); }
   }
 
   /** The one bar that matters: where you are, where you're going, and how many ghosts lie between. In a tribulation it's the thunder that's left. */
   function way() {
     const L = N.LAST, r = S.realm, T = S.phase === 'trib' || (S.phase === 'rise' && S.folds) ? S.folds : null, names = s('realms'), lacks = S.full ? N.lacks(S) : 0, need = S.gems;
-    put('xl', T ? s('trib') : names[r]); put('xr', r < L ? names[r + 1] : s(S.dark ? 'toDark' : 'toTop')); scale('prog', T ? 0 : S.full || S.phase === 'rise' ? 1 : clamp(S.bar / S.barNeed, 0, 1)); cls('way', 'trib', !!T); cls('way', 'full', !!S.full); cls('way', 'off', !!S.tut);
+    put('xl', T ? s('trib') : names[r]); put('xr', r < L ? names[r + 1] : s('toTop')); scale('prog', T ? 0 : S.full || S.phase === 'rise' ? 1 : clamp(S.bar / S.barNeed, 0, 1)); cls('way', 'trib', !!T); cls('way', 'full', !!S.full); cls('way', 'off', !!S.tut);
     const nt = N.notches(r)[S.notch || 0], key = T || nt === undefined ? 0 : nt; if (seen.cut !== key) { seen.cut = key; $('cut').style.cssText = key ? 'left:' + key * 100 + '%' : 'display:none'; }
     if (T) { if (seen.folds !== T.n + '/' + T.left) { const was = seen.folds; seen.folds = T.n + '/' + T.left; $('folds').innerHTML = Array.from({ length: T.n }, (_, i) => '<i' + (i < T.n - T.left ? ' class="x"' : '') + '></i>').join(''); if (was) kick('way', 'hit'); } } else if (seen.folds !== 0) { seen.folds = 0; $('folds').innerHTML = ''; }
-    const n = N.left(S), step = n > 40 ? 5 : n > 14 ? 2 : 1; put('xn', S.phase === 'rise' ? s('ready') : T ? s('folds', { n: T.left }) : lacks ? s('lacks', { n: lacks }) : S.full ? s('ready') : s(S.dark ? 'leftD' : 'left', { n: Math.ceil(n / step) * step }));
+    const n = N.left(S), step = n > 40 ? 5 : n > 14 ? 2 : 1; put('xn', S.phase === 'rise' ? s('ready') : T ? s('folds', { n: T.left }) : lacks ? s('lacks', { n: lacks }) : S.full ? s('ready') : s('left', { n: Math.ceil(n / step) * step }));
     const gk = T || !need ? '' : need.all.join() + '|' + need.L.map((g) => g.k).join() + opt.lang; if (seen.gems !== gk) { seen.gems = gk; $('gems').innerHTML = gk ? need.all.map((k) => '<i class="' + k + (need.L.some((g) => g.k === k) ? '' : ' got') + '">' + N.gemArt(k) + '</i>').join('') : ''; }
   }
   /** What you've studied, one spine each, coloured by its rank. */
-  function shelf() { const L = Object.keys(S.arts), key = L.map((k) => k + S.arts[k]).join() + opt.lang; if (seen.shelf === key) return; seen.shelf = key; $('books').innerHTML = L.map((k) => { const b = N.bookText(k, S.arts[k]); return '<i class="t' + b.t + (N.DARK.includes(k) ? ' dk' : '') + '">' + b.g + '</i>'; }).join(''); }
+  function shelf() { const L = Object.keys(S.arts), key = L.map((k) => k + S.arts[k]).join() + opt.lang; if (seen.shelf === key) return; seen.shelf = key; $('books').innerHTML = L.map((k) => { const b = N.bookText(k, S.arts[k]); return '<i class="t' + b.t + '">' + b.g + '</i>'; }).join(''); }
 
   /** Your two keys: what they are, whether they're ready, and when they're worth pressing. */
   function duo(force) {
@@ -3573,11 +3489,11 @@ void main(){
   const hands = () => (dev === 'touch' ? '' : btn('hands', s(opt.mouse ? 'toKeys' : 'toMouse'), 'txt'));
   const at = (a) => Math.max(0, buttons().findIndex((b) => b.dataset.a === a)); // stay on the button you just used
 
-  function stage(hero) { N.dark = false; S = N.newGame({ hero }); S.t = 2.2; S.strike = null; S.foes = []; drift(0); drift(0.016); V.reset(); V.wipe(); V.setPeaks(S.peaks, 1); V.snapPal('title'); V.look.mode = 'title'; V.look.from = null; }
+  function stage(hero) { S = N.newGame({ hero }); S.t = 2.2; S.strike = null; S.foes = []; drift(0); drift(0.016); V.reset(); V.wipe(); V.setPeaks(S.peaks, 1); V.snapPal('title'); V.look.mode = 'title'; V.look.from = null; }
   function title(first) {
     scene = 'title'; document.body.className = ''; dress(); $('hud').classList.add('off'); say(''); held = ''; A.unfollow(); A.calm(true);
     V.look.who = false; if (first !== 'again') stage(meta.hero); const pick = () => { A.play('birth'); rebirth(); };
-    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div>' + btn('go', (meta.life > 1 ? s('startN', { n: meta.life }) : meta.ends.length ? s('startUp') : meta.taught ? s('startN', { n: 1 }) : s('start')) + cap('j')) + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="deaf">' + s('deaf') + '</p><div class="row">' + hands() + tools() + (meta.life > 1 ? btn('wipe', s('wipe'), 'txt') : '') + '</div>' + (meta.ends.includes('dark') ? '<p class="egg">' + s('egg2') + '</p>' : meta.ends.length ? '<p class="egg">' + s('egg') + '</p>' : '') + '<p class="credit">' + s('credit') + '</p></div>', false, (a) => { if (setting(a, () => { title('again'); choose(at(a), true); })) return; if (a === 'go') pick(); if (a === 'wipe') ask(); });
+    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div>' + btn('go', (meta.life > 1 ? s('startN', { n: meta.life }) : meta.ends.length ? s('startUp') : meta.taught ? s('startN', { n: 1 }) : s('start')) + cap('j')) + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="deaf">' + s('deaf') + '</p><div class="row">' + hands() + tools() + (meta.life > 1 ? btn('wipe', s('wipe'), 'txt') : '') + '</div>' + '<p class="credit">' + s('credit') + '</p></div>', false, (a) => { if (setting(a, () => { title('again'); choose(at(a), true); })) return; if (a === 'go') pick(); if (a === 'wipe') ask(); });
   }
   /** The key that presses this, drawn as a key. */
   const cap = (k) => (dev === 'keys' ? '<kbd>' + k.toUpperCase() + '</kbd>' : dev === 'pad' ? '<kbd>' + (k === 'j' ? 'A' : 'B') + '</kbd>' : '');
@@ -3595,7 +3511,7 @@ void main(){
   }
   function ask() { show('<div class="mid"><h2>' + s('wipe') + '</h2><p class="sub">' + s('wipeQ') + '</p><div class="duo">' + '<button data-a="n"><b>' + s('no') + '</b></button><button class="red" data-a="y"><b>' + s('yes') + '</b></button></div></div>', true, (a) => { if (a === 'y') { meta = fresh(); save(); } title(); }, () => title()); }
   /** What you can cast, and what you've done to it. */
-  function book() { const open = N.open(S); return '<div class="book">' + N.SHAPES.filter((k) => S.known.includes(k) || (open.includes(k) && meta.taught)).map((k) => { const u = N.shapeText(k), own = Object.keys(S.up).filter((q) => N.UPOF[q] === k && S.up[q]).map((q) => N.upText(q).n + (S.up[q] > 1 ? ' ' + S.up[q] : '')); return '<div>' + N.icon(k) + '<span><b>' + esc(u.n) + '</b> ' + esc(u.f) + '<small>' + esc(u.d) + (own.length ? ' · <em>' + esc(own.join(opt.lang === 'zh' ? '、' : ', ')) + '</em>' : '') + '</small></span></div>'; }).join('') + Object.keys(N.GIFT).filter((k) => S.realm >= N.GIFT[k]).map((k) => '<div class="gift"><i>' + N.upText(k).g + '</i><span><b>' + esc(s('gift')[k][0]) + '</b><small>' + esc(s('gift')[k][1]) + (S.up[k] ? ' · <em>' + esc(N.upText(k).n + (S.up[k] > 1 ? ' ' + S.up[k] : '')) + '</em>' : '') + '</small></span></div>').join('') + '</div>' + (Object.keys(S.arts).length ? '<div class="book mans">' + Object.keys(S.arts).map((k) => { const b = N.bookText(k, S.arts[k]); return '<div><i class="t' + b.t + (N.DARK.includes(k) ? ' dk' : '') + '">' + b.g + '</i><span><b>' + esc(b.n) + '</b> ' + esc(b.r) + '<small>' + esc(b.d) + '</small></span></div>'; }).join('') + '</div>' : ''); }
+  function book() { const open = N.open(S); return '<div class="book">' + N.SHAPES.filter((k) => S.known.includes(k) || (open.includes(k) && meta.taught)).map((k) => { const u = N.shapeText(k), own = Object.keys(S.up).filter((q) => N.UPOF[q] === k && S.up[q]).map((q) => N.upText(q).n + (S.up[q] > 1 ? ' ' + S.up[q] : '')); return '<div>' + N.icon(k) + '<span><b>' + esc(u.n) + '</b> ' + esc(u.f) + '<small>' + esc(u.d) + (own.length ? ' · <em>' + esc(own.join(opt.lang === 'zh' ? '、' : ', ')) + '</em>' : '') + '</small></span></div>'; }).join('') + Object.keys(N.GIFT).filter((k) => S.realm >= N.GIFT[k]).map((k) => '<div class="gift"><i>' + N.upText(k).g + '</i><span><b>' + esc(s('gift')[k][0]) + '</b><small>' + esc(s('gift')[k][1]) + (S.up[k] ? ' · <em>' + esc(N.upText(k).n + (S.up[k] > 1 ? ' ' + S.up[k] : '')) + '</em>' : '') + '</small></span></div>').join('') + '</div>' + (Object.keys(S.arts).length ? '<div class="book mans">' + Object.keys(S.arts).map((k) => { const b = N.bookText(k, S.arts[k]); return '<div><i class="t' + b.t + '">' + b.g + '</i><span><b>' + esc(b.n) + '</b> ' + esc(b.r) + '<small>' + esc(b.d) + '</small></span></div>'; }).join('') + '</div>' : ''); }
   /** Your own two keys, for when you've forgotten. */
   function mine() { const t = N.heroText(S.hero), own = (i) => { const u = N.HEROUP[S.hero][i]; return S.up[u] ? ' · <em>' + esc(N.upText(u).n + (S.up[u] > 1 ? ' ' + S.up[u] : '')) + '</em>' : ''; }, key = (k) => { const v = N.T[k + 'Short'][dev]; return v ? '<kbd>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</kbd>' : ''; }; return '<div class="book two">' + ['j', 'k'].map((k, i) => '<div>' + N.keyArt(S.hero, k) + '<span><b>' + key(k) + esc(t[k]) + '</b><small>' + esc(t[k + 'd']) + own(i) + '</small></span></div>').join('') + '</div>'; }
   function pause() {
@@ -3611,17 +3527,17 @@ void main(){
   }
   /** Somebody's manual. Read what it does, then study it or leave it where it lay. */
   function study() {
-    const B = S.found; if (!B) return; const b = N.bookText(B.id, B.rank), old = S.arts[B.id], evil = B.dark, warn = evil ? s(S.dark ? 'darkS' : 'darkQ') : old !== undefined ? s('studyUp', { n: N.rankText(old) }) : ''; say(''); A.play('found', B); const names = s('bookT');
+    const B = S.found; if (!B) return; const b = N.bookText(B.id, B.rank), old = S.arts[B.id], warn = old !== undefined ? s('studyUp', { n: N.rankText(old) }) : ''; say(''); A.play('found', B);
     const key = (k) => (dev === 'keys' || dev === 'pad' ? cap(k) : '');
-    show('<div class="mid study t' + b.t + (evil ? ' dk' : '') + '"><h2>' + names[evil ? 1 : 0] + '</h2><div class="tome"><div class="cov"><b>' + b.g + '</b><i>' + esc(b.r) + '</i></div><div class="in"><h3>' + esc(b.n) + '</h3><p>' + esc(b.d) + '</p>' + (warn ? '<p class="w">' + esc(warn) + '</p>' : '') + '</div></div><div class="duo two"><button class="' + (evil ? 'red' : 'yes') + '" data-a="y"><b>' + s('study') + key('j') + '</b></button><button data-a="n"><b>' + s('skip') + key('k') + '</b></button></div></div>', true, (a) => { hide(); keys.clear(); N.study(S, a === 'y'); drain(); if (a !== 'y') A.play('soft'); }, () => { hide(); keys.clear(); N.study(S, false); drain(); A.play('soft'); }, { wait: 520 });
+    show('<div class="mid study t' + b.t + '"><h2>' + s('bookT') + '</h2><div class="tome"><div class="cov"><b>' + b.g + '</b><i>' + esc(b.r) + '</i></div><div class="in"><h3>' + esc(b.n) + '</h3><p>' + esc(b.d) + '</p>' + (warn ? '<p class="w">' + esc(warn) + '</p>' : '') + '</div></div><div class="duo two"><button class="yes" data-a="y"><b>' + s('study') + key('j') + '</b></button><button data-a="n"><b>' + s('skip') + key('k') + '</b></button></div></div>', true, (a) => { hide(); keys.clear(); N.study(S, a === 'y'); drain(); if (a !== 'y') A.play('soft'); }, () => { hide(); keys.clear(); N.study(S, false); drain(); A.play('soft'); }, { wait: 520 });
   }
   function lastBreath() {
     say(''); A.play('last'); const can = N.canBorrow(S), y = Math.round(C.loan * C.mul[S.realm]);
     show('<div class="mid"><h2>' + s('lastT') + '</h2><p class="sub">' + s(can ? 'lastS' : 'noMore') + '</p><div class="duo">' + (can ? '<button class="red" data-a="b"><b>' + s('borrow', { n: N.big(y) }) + '</b><small>' + s('borrowS') + '<br>' + s('borrowN', { a: S.loans + 1, b: C.maxLoans }) + '</small></button>' : '') + '<button data-a="d"><b>' + s('letgo') + '</b><small>' + s('letgoS') + '</small></button></div></div>', true, (a) => { hide(); if (a === 'b') N.borrow(S); else N.die(S); }, null, { wait: 700 }); drain();
   }
   function over() {
-    const won = S.phase === 'won'; scene = 'over'; document.body.className = ''; dress(); document.body.classList.toggle('ash', won && S.dark > 0); $('hud').classList.add('off'); held = ''; say(''); A.unfollow(); A.play(won ? 'end' : 'dead'); N.dark = !!S.dark; meta.kills += S.kills; meta.best = Math.max(meta.best, S.best); meta.realm = Math.max(meta.realm, S.realm);
-    const rec = S.rec.slice(); S.foes = []; S.trail = []; S.loops = []; S.cols = []; S.orbs = []; S.folds = S.verse = S.gems = S.book = S.eye = S.titan = S.dragon = S.river = null; S.kin = []; S.rifts = []; S.seeds = []; S.ghost = null; S.soul = null; S.fields = []; S.strike = null; S.realm0 = S.realm; const reached = S.realm; S.realm = 0; S.phase = 'dead'; V.wipe(); V.reset(); V.unroll(rec); V.mode('scroll', 1.5); V.fx.fade = 0.7; V.fx.fadeC = [0.93, 0.90, 0.84]; setTimeout(() => A.calm(true), 1800);
+    const won = S.phase === 'won'; scene = 'over'; document.body.className = ''; dress(); $('hud').classList.add('off'); held = ''; say(''); A.unfollow(); A.play(won ? 'end' : 'dead'); meta.kills += S.kills; meta.best = Math.max(meta.best, S.best); meta.realm = Math.max(meta.realm, S.realm);
+    const rec = S.rec.slice(); S.foes = []; S.trail = []; S.loops = []; S.cols = []; S.orbs = []; S.folds = S.verse = S.gems = S.book = S.eye = S.titan = S.dragon = null; S.rifts = []; S.seeds = []; S.ghost = null; S.soul = null; S.fields = []; S.strike = null; S.realm0 = S.realm; const reached = S.realm; S.realm = 0; S.phase = 'dead'; V.wipe(); V.reset(); V.unroll(rec); V.mode('scroll', 1.5); V.fx.fade = 0.7; V.fx.fadeC = [0.93, 0.90, 0.84]; setTimeout(() => A.calm(true), 1800);
     S.blade = S.shade = null; const owned = Object.keys(S.up).filter((k) => !N.ownerOf(k) && !N.GIFT[k]).sort((a, b) => S.up[b] - S.up[a]), art = owned[0], u = art && N.upText(art), take = (a, g, n, d) => '<button class="take" data-a="' + a + '"><span class="g">' + g + '</span><span><b>' + esc(n) + '</b><small>' + esc(d) + '</small></span></button>';
     const st = (k, v, c) => '<div' + (c ? ' class="' + c + '"' : '') + '><span>' + s(k) + '</span><b>' + v + '</b></div>';
     const draw = () => show('<div class="over"><h2>' + s('overT') + '</h2><div class="stats">' + st('sKills', S.kills) + st('sBest', S.best) + st('sMost', s('mostN', { n: S.most || 0 })) + st('sFlow', S.bestFlow) + st('sRealm', s('realms')[reached]) + (Object.keys(S.arts).length ? st('sWorld', Object.keys(S.arts).length) : '') + (S.loans ? st('sDebt', s('debtN', { n: N.big(S.owed) }), 'owe') : '') + '</div><h3>' + s('takeT') + '</h3>' + take('past', '影', s('k_past'), s('k_pastS')) + (u ? take('art', N.UPOF[art] ? N.icon(N.UPOF[art]) : u.g, u.n + (N.lang === 'zh' ? '（' + s('k_art') + '）' : ''), u.d) : '') + take('years', '寿', s('k_years'), s('k_yearsS')) + '</div>', false, (a) => { A.play('pick'); meta.life++; meta.debt = S.loans; meta.ghost = a === 'past' ? rec : null; meta.ghostHero = S.hero; meta.up = a === 'art' ? { [art]: S.up[art] } : {}; meta.years = a === 'years' ? 20 : 0; save(); between(); }, null, { wait: 700 });
@@ -3630,20 +3546,20 @@ void main(){
   /** You got there, and that's the end of it: why it was always you, what you did, who made this. No next life. */
   function finale() {
     const st = (k, v) => '<div><span>' + s(k) + '</span><b>' + v + '</b></div>';
-    const dk = S.dark > 0; show('<div class="over fin' + (dk ? ' dark' : '') + '"><h2>' + s(dk ? 'endDT' : 'endT') + '</h2><div class="why">' + s(dk ? 'endD' : 'end').map((p) => '<p>' + esc(p) + '</p>').join('') + (S.loans ? '<p class="owe">' + s('endOwe', { n: s('debtN', { n: N.big(S.owed) }) }) + '</p>' : '') + '</div><div class="stats">' + st('sKills', S.kills) + st('sBest', S.best) + st('sMost', s('mostN', { n: S.most || 0 })) + st('sFlow', S.bestFlow) + '</div><p class="the">' + s(dk ? 'doneD' : 'theEnd') + '</p>' + (dk || meta.ends.includes('dark') ? '' : '<p class="egg">' + s('egg') + '</p>') + '<p class="by">' + s('credit') + '</p>' + btn('go', s('endGo') + cap('j')) + '</div>', false, () => { A.play('pick'); meta = Object.assign(fresh(), { hero: meta.hero, k: meta.k, taught: true, known: meta.known, kills: meta.kills, best: meta.best, realm: meta.realm, ends: [...new Set(meta.ends.concat(dk ? 'dark' : 'up'))] }); save(); title(); }, null, { wait: 3600 });
+    show('<div class="over fin"><h2>' + s('endT') + '</h2><div class="why">' + s('end').map((p) => '<p>' + esc(p) + '</p>').join('') + (S.loans ? '<p class="owe">' + s('endOwe', { n: s('debtN', { n: N.big(S.owed) }) }) + '</p>' : '') + '</div><div class="stats">' + st('sKills', S.kills) + st('sBest', S.best) + st('sMost', s('mostN', { n: S.most || 0 })) + st('sFlow', S.bestFlow) + '</div><p class="the">' + s('theEnd') + '</p><p class="by">' + s('credit') + '</p>' + btn('go', s('endGo') + cap('j')) + '</div>', false, () => { A.play('pick'); meta = Object.assign(fresh(), { hero: meta.hero, k: meta.k, taught: true, known: meta.known, kills: meta.kills, best: meta.best, realm: meta.realm, ends: ['up'] }); save(); title(); }, null, { wait: 3600 });
   }
   function between() { const L = N.T.lives, i = Math.min(meta.life - 1, L.length - 1); rebirth(L[i][opt.lang === 'zh' ? 0 : 1]); }
 
   /* -------------------------------- a life -------------------------- */
   function begin() {
-    hide(); scene = 'play'; document.body.className = 'play'; dress(); const from = S; S = N.newGame({ hero: meta.hero, debt: meta.debt, up: meta.up, ghost: meta.ghost, ghostHero: meta.ghostHero, known: meta.known, level: opt.level, from: meta.from }); N.dark = !!S.dark; held = ''; S.years += meta.years || 0; S.cap += meta.years || 0; if (from && V.look.mode === 'title') { Object.assign(S.p, { x: from.p.x, z: from.p.z, vx: from.p.vx, vz: from.p.vz, ax: from.p.ax, az: from.p.az, hx: from.p.hx, hz: from.p.hz }); S.trail = from.trail; S.ts = from.ts; }
+    hide(); scene = 'play'; document.body.className = 'play'; dress(); const from = S; S = N.newGame({ hero: meta.hero, debt: meta.debt, up: meta.up, ghost: meta.ghost, ghostHero: meta.ghostHero, known: meta.known, level: opt.level, from: meta.from }); held = ''; S.years += meta.years || 0; S.cap += meta.years || 0; if (from && V.look.mode === 'title') { Object.assign(S.p, { x: from.p.x, z: from.p.z, vx: from.p.vx, vz: from.p.vz, ax: from.p.ax, az: from.p.az, hx: from.p.hx, hz: from.p.hz }); S.trail = from.trail; S.ts = from.ts; }
     const t = V.look.mode === 'title'; if (!t) { V.reset(); V.wipe(); } V.setPeaks(S.peaks, N.world(S.realm) + 1); V.look.x = S.p.x; V.look.z = S.p.z; V.mode('play', t ? 1.5 : 1.1); $('hud').classList.remove('off'); A.calm(false); hud(true);
     if (!meta.taught && !meta.from) { N.tutorial(S); lessonText('fly'); } else if (S.ghost) say(s('k_past'), s('k_pastS'), 4);
   }
   let lesson = '', nudge = 0, misses = 0, snapTold = false, twoTold = false, held = '';
   function lessonText(k) { if (k) lesson = k; if (lesson === 'fly') say(N.sBy('t_fly', dev), s('t_fly2')); else if (lesson === 'dodge') say(s('t_dodge'), s('t_dodge2')); else if (lesson === 'lock') say(s('t_lock'), s('t_lock2'), 0, true); else if (lesson === 'ring') say(s('t_ring'), s('t_ring2')); else if (lesson === 'held') say(tip('t_held'), s('t_held2')); else if (lesson === 'go') say(s('t_go'), s('t_go2'), 5.5); }
 
-  const USED = { blade: 1, catch: 1, swap: 1, dome: 1, drink: 1, beckon: 1, river: 1 };
+  const USED = { blade: 1, catch: 1, swap: 1, dome: 1, drink: 1, beckon: 1 };
   /* K gets a lesson of its own. The first time it would do some good, the world stops until you press it. */
   function heldText() { say(tip(held), tip(held + '2'), 0, true); }
   function teachK() {
@@ -3680,15 +3596,15 @@ void main(){
       case 'trib': A.play('trib'); say(s(S.realm === N.LAST ? 't_last' : 't_trib', { n: e.n }), s('t_trib2'), 3.6, false, true); break;
       case 'verse': A.play('verse', e.k); if (e.first && (meta.k.verse || 0) < 6) { const w = N.shapeText(e.k); say(s('t_verse', { n: opt.lang === 'zh' ? w.n : w.n.toLowerCase() }), meta.k.verse > 2 ? '' : s('t_verse2'), 2.8, false, true); meta.k.verse = (meta.k.verse || 0) + 1; } break;
       case 'fold': A.play('fold', e.n); if (e.k) { pop('−' + e.n, p.x, 4, p.z, 46 * unit(), 'g big', [N.shapeText(e.k).n, e.k, 32 * unit()]); save(); } break;
-      case 'rise': { const next = s('worlds')[N.world(Math.min(N.LAST, e.realm))]; meta.realm = Math.max(meta.realm, e.realm); save(); A.play(e.world ? 'fly' : 'rise'); say(e.last ? s(S.dark ? 'doneD' : 'done') : e.world ? s('flyUp', { w: next }) : s('realms')[e.realm], e.last ? '' : s('healed', { n: Math.round(S.D.heal * 100) }), e.last ? 5 : 3.4, false, true); if (e.last) { A.play('ascend'); document.body.classList.toggle('dk', S.dark > 0); document.body.classList.add('up'); } } break;
+      case 'rise': { const next = s('worlds')[N.world(Math.min(N.LAST, e.realm))]; meta.realm = Math.max(meta.realm, e.realm); save(); A.play(e.world ? 'fly' : 'rise'); say(e.last ? s('done') : e.world ? s('flyUp', { w: next }) : s('realms')[e.realm], e.last ? '' : s('healed', { n: Math.round(S.D.heal * 100) }), e.last ? 5 : 3.4, false, true); if (e.last) { A.play('ascend'); document.body.classList.add('up'); } } break;
       case 'realm': if (e.small) { pop(s('realms')[e.realm], p.x, 5.4, p.z, 58 * unit(), 'g big'); A.play('breakout', e.realm); } else A.play('gift', e.realm); say(s('realms')[e.realm] + ' · ' + s('gift')[e.gift][0], s('gift')[e.gift][1], 5, false, false); break;
       case 'grown': if (!meta.k.gem) { meta.k.gem = 1; save(); setTimeout(() => { if (scene === 'play' && S.gems && !panel.open) say(s('t_gem'), s('t_gem2'), 5); }, 5200); } break;
       case 'gem': A.play('gem', e.got); pop(s('gotGem', { n: s('gem')[e.k] }), e.x, 3.6, e.z, 38 * unit(), 'g big'); break;
       case 'full': A.play('full'); say(s('t_full', { n: e.lacks }), s('t_full2'), 5); break;
       case 'book': A.play('book', e); if ((meta.k.book || 0) < 3) { meta.k.book = (meta.k.book || 0) + 1; save(); say(s('t_book'), s('t_book2'), 4.4); } break;
       case 'found': study(); break;
-      case 'learnt': { const b = N.bookText(e.id, e.rank); if (e.first) { N.dark = true; A.play('fell'); say(s('fell'), s('fell2'), 4.6, true); hud(true); } else { A.play('learnt', e.rank); say(s('learnt', { n: b.n }), b.r + ' · ' + b.d, 3.8); } } break;
-      case 'titan': case 'slam': case 'awe': case 'seal': case 'dragon': case 'claw': case 'taiji': case 'rift': case 'crush': case 'echo': case 'zap': case 'volley': case 'quake': case 'bite': case 'pyre': case 'river': case 'kin': case 'martyr': A.play(e.t, e.F ? e.F.length : 0); if (e.t === 'awe') pop(s('gift').awe[0], p.x, 5, p.z, 50 * unit(), 'g big'); break;
+      case 'learnt': { const b = N.bookText(e.id, e.rank); A.play('learnt', e.rank); say(s('learnt', { n: b.n }), b.r + ' · ' + b.d, 3.8); } break;
+      case 'titan': case 'slam': case 'awe': case 'seal': case 'dragon': case 'taiji': case 'rift': case 'crush': case 'echo': case 'zap': case 'volley': case 'quake': A.play(e.t, e.F ? e.F.length : 0); if (e.t === 'awe') pop(s('gift').awe[0], p.x, 5, p.z, 50 * unit(), 'g big'); break;
       case 'phoenix': A.play('phoenix'); say(s('gift').phoenix[0], '', 2.6, true); V.fx.desat = 0; break;
       case 'pearlOn': case 'pearl': case 'field': case 'answer': case 'eye': case 'lungeSoul': A.play(e.t); break; case 'snip': A.play('snip'); if (!meta.k.snip) { meta.k.snip = 1; save(); say(s('t_snip'), s('t_snip2'), 5); } break;
       case 'lesson': lessonText(e.k); if (e.k === 'go') { meta.taught = true; save(); lesson = ''; } break;
@@ -3714,7 +3630,7 @@ void main(){
     if (scene === 'title') drift(dt);
     else if (scene === 'play' && !panel.open) {
       if (!waiting()) { if (!inp.k && !inp.dash) read(dt); if (panel.open) return; if (auto) auto(S, inp, dt); const n = Math.max(1, Math.ceil(dt * 90)); for (let i = 0; i < n; i++) { N.step(S, dt / n, inp); inp.dash = inp.k = false; } drain(); if (scene === 'play') teachK(); }
-      if (scene === 'play' && ['play', 'trib', 'rise'].includes(S.phase)) { const fw = (1 + (C.slowmo - 1) * S.fk) * (1 - 0.8 * (S.ease / 0.5)); if (!held) A.follow(S.beat, S.bps * fw, { at: S.strike ? S.strike.at : null, level: S.tut ? 0 : 1 + S.flow + Math.round(S.realm * 0.45), world: N.world(S.realm), dark: !!S.dark, focus: S.fk, storm: S.phase === 'trib', low: S.years < 14 * C.mul[S.realm] && !S.tut }); }
+      if (scene === 'play' && ['play', 'trib', 'rise'].includes(S.phase)) { const fw = (1 + (C.slowmo - 1) * S.fk) * (1 - 0.8 * (S.ease / 0.5)); if (!held) A.follow(S.beat, S.bps * fw, { at: S.strike ? S.strike.at : null, level: S.tut ? 0 : 1 + S.flow + Math.round(S.realm * 0.45), world: N.world(S.realm), focus: S.fk, storm: S.phase === 'trib', low: S.years < 14 * C.mul[S.realm] && !S.tut }); }
     }
     if (sayT > 0) { sayT -= dt; if (sayT <= 0) say(''); }
     if (scene === 'play' && S.guide && !S.tut && !held && !panel.open && !line.p) { if ((nudge += dt) > 9) { nudge = 0; const k = S.guide.sigs.find((q) => !S.known.includes(q)); if (k) say(tip('t_' + k), tip('t_' + k + '2'), 6); } } else nudge = 0; // still puzzling over a new shape: say it again

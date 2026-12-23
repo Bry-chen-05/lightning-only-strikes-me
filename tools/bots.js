@@ -1,22 +1,22 @@
 /* Plays the fight without a screen, with three kinds of hands, to tune the difficulty.
  *   JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc
- *   $JSC tools/bots.js -- [runs per hand] [first seed] [borrow 0/1] [hands, commas] [hero] ['{"burn":1}' to try other numbers, "along":{"hit":[[0,1],[20,2]]} for one that grows with the realm, "level":0-4 for how much warning, "dark":1 to study whatever turns up]
+ *   $JSC tools/bots.js -- [runs per hand] [first seed] [borrow 0/1] [hands, commas] [hero] ['{"burn":1}' to try other numbers, "along":{"hit":[[0,1],[20,2]]} for one that grows with the realm, "level":0-4 for how much warning]
  */
 /* global load, print, arguments */
 var argv = typeof arguments !== 'undefined' ? arguments : [];
 load('js/core.js'); load('tools/hand.js');
 (function () {
-  const N = globalThis.NLP, RUNS = +(argv[0] || 40), SEED = +(argv[1] || 1), LOAN = argv[2] === '1', ONLY = argv[3], HERO = argv[4] || 'sword', SH = N.SHAPES; if (argv[5]) { const o = JSON.parse(argv[5]); if (o.along) { Object.keys(o.along).forEach((k) => { const P = o.along[k]; N.CFG[k] = N.CFG.mul.map((_, r) => { let i = 0; while (i < P.length - 2 && r > P[i + 1][0]) i++; const a = P[i], b = P[i + 1]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (r - a[0]) / (b[0] - a[0]))); }); }); delete o.along; } if (o.hero) Object.keys(o.hero).forEach((k) => Object.assign(N.HERO[k], o.hero[k])); delete o.hero; globalThis.LEVEL = o.level; delete o.level; globalThis.DARKWAY = o.dark; if (o.dark) Object.values(HANDS).forEach((h) => { h.dark = 1; }); delete o.dark; Object.assign(N.CFG, o); }
+  const N = globalThis.NLP, RUNS = +(argv[0] || 40), SEED = +(argv[1] || 1), LOAN = argv[2] === '1', ONLY = argv[3], HERO = argv[4] || 'sword', SH = N.SHAPES; if (argv[5]) { const o = JSON.parse(argv[5]); if (o.along) { Object.keys(o.along).forEach((k) => { const P = o.along[k]; N.CFG[k] = N.CFG.mul.map((_, r) => { let i = 0; while (i < P.length - 2 && r > P[i + 1][0]) i++; const a = P[i], b = P[i + 1]; return a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (r - a[0]) / (b[0] - a[0]))); }); }); delete o.along; } if (o.hero) Object.keys(o.hero).forEach((k) => Object.assign(N.HERO[k], o.hero[k])); delete o.hero; globalThis.LEVEL = o.level; delete o.level; Object.assign(N.CFG, o); }
   function life(name, seed, meta) {
     const H = HANDS[name], r = N.rng(seed); N.setRandom(N.rng(seed + 9999)); const S = N.newGame(meta || { known: ['ring'], hero: HERO, level: globalThis.LEVEL }), dt = 1 / 60, inp = { x: 1, z: 0, dash: false, k: false }, L = { cast: 0, extra: 0, sip: 0, called: 0, n: 0, dodge: 0, chains: [], hurt: {}, gate: [], up: [], seals: 0, chiefs: 0, tried: {}, got: {}, many: [0, 0, 0, 0, 0], born: new Map(), wait: [], src: {}, lv: 0, by: {}, fine: 0, mid: {}, trib: {}, tend: {}, tb: {}, ans: {}, tin: {}, tout: {}, ks: {}, books: 0, gems: 0 }; SH.forEach((k) => { L.tried[k] = L.got[k] = 0; });
     let cur = null; const hand = HAND(name, r, (p) => { L.tried[p.k]++; if (p.got) L.got[p.k]++; });
     for (let i = 0; i < 60 * 1100; i++) {
       if (S.phase === 'choose') { const o = S.offer.slice(); L.lv++; N.choose(S, H.pick ? o.sort((a, b) => (S.up[b] || 0) - (S.up[a] || 0) + (r() - 0.5) * 0.5)[0] : o[Math.floor(r() * o.length)]); continue; }
-      if (S.phase === 'book') { L.books++; N.study(S, !S.found.dark || HERO === 'fiend' || !!globalThis.DARKWAY); continue; }
+      if (S.phase === 'book') { L.books++; N.study(S, true); continue; }
       if (S.phase === 'last') { if (LOAN && N.canBorrow(S)) { N.borrow(S); continue; } break; } if (S.phase === 'won') break;
       hand(S, inp, dt); N.step(S, dt, inp);
       for (const e of S.ev) {
-        if (e.t === 'blade' || e.t === 'swap' || e.t === 'dome' || e.t === 'drink' || e.t === 'beckon' || e.t === 'river') { if (e.pass > 1) L.extra++; else L.cast++; if (e.t === 'drink') L.sip += e.y / N.CFG.mul[S.realm]; }
+        if (e.t === 'blade' || e.t === 'swap' || e.t === 'dome' || e.t === 'drink' || e.t === 'beckon') { if (e.pass > 1) L.extra++; else L.cast++; if (e.t === 'drink') L.sip += e.y / N.CFG.mul[S.realm]; }
         if (e.t === 'strike') { L.n++; if (e.called) L.called++; if (e.dodged) L.dodge++; L.by[e.by] = (L.by[e.by] || 0) + 1; if (e.perfect) L.fine++; L.many[e.kinds.length]++; } else if (e.t === 'burn') { hand.last = e; L.lastBurn = [e.k, S.n]; } else if (e.t === 'chief') { L.chiefs++; L.born.set(e.f.id, S.t); }
         else if (e.t === 'kill') { if (e.how === 'seal') { L.seals++; if (e.f.k === 5) L.wait.push(S.t - (L.born.get(e.f.id) || S.t)); } L.src[e.how] = (L.src[e.how] || 0) + 1; } else if (e.t === 'tally') L.chains.push(e.n); else if (e.t === 'hurt') L.hurt[e.why] = (L.hurt[e.why] || 0) + e.v / N.CFG.mul[S.realm]; else if (e.t === 'trib') { L.trib[S.realm] = S.real; L.tb[S.realm] = 0; L.tin[S.realm] = S.years / S.cap; } else if (e.t === 'rise') { const q = e.realm - 1; L.tend[q] = S.real; L.tout[q] = S.years / S.cap; } else if (e.t === 'realm') L.up[S.realm - 1] = S.real; else if (e.t === 'gem') L.gems++; else if (e.t === 'fold' && e.k) L.ans[S.realm] = (L.ans[S.realm] || 0) + 1;
         if (e.t === 'kill' || e.t === 'sweep') L.ks[S.realm] = (L.ks[S.realm] || 0) + 1; if (e.t === 'strike' && S.phase === 'trib') L.tb[S.realm]++;

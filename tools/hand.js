@@ -29,7 +29,7 @@
     function N() { return root.NLP; }
     function aim(S, left) { // where to steer right now, in world units from here
       const p = S.p, q = plan, t = q.t, G = S.phase === 'play' && S.gems ? S.gems.L : [], hurry = S.bar / S.barNeed; if (G.length && !S.tut) { let b = null, m = 1e9; G.forEach((g) => { const d = hyp(g.x - p.x, g.z - p.z); if (d < m) { m = d; b = g; } }); if (hurry > 0.55 || m < 13) return [b.x - p.x, b.z - p.z]; }
-      if (S.book && S.phase === 'play' && hyp(S.book.x - p.x, S.book.z - p.z) < 22 && (!S.book.dark || H.dark)) return [S.book.x - p.x, S.book.z - p.z]; if (!t || t.dead) { const a = S.real * 0.7; return [Math.cos(a) * 6 - p.x * 0.15, Math.sin(a) * 6 - p.z * 0.15]; }
+      if (S.book && S.phase === 'play' && hyp(S.book.x - p.x, S.book.z - p.z) < 22) return [S.book.x - p.x, S.book.z - p.z]; if (!t || t.dead) { const a = S.real * 0.7; return [Math.cos(a) * 6 - p.x * 0.15, Math.sin(a) * 6 - p.z * 0.15]; }
       const dx = p.x - t.x, dz = p.z - t.z, d = hyp(dx, dz) || 1, vx = -q.uz, vz = q.ux, R = t.k === 4 ? 3.8 : t.k === 5 && t.walk === 'eight' ? 6.2 : t.k === 5 ? 5.0 : 4.4;
       if (q.k === 'ring') { if (d > R + 7) return [-dx, -dz]; const a = Math.atan2(dz, dx) + 0.75 * q.dir; return [t.x + Math.cos(a) * R - p.x, t.z + Math.sin(a) * R - p.z]; }
       if (q.k === 'lance' && q.air) return hyp(p.x, p.z) > 40 && p.x * q.ux + p.z * q.uz > 0 ? [-p.x, -p.z] : [q.ux, q.uz];

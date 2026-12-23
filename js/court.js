@@ -1,5 +1,4 @@
-/* Everyone else you meet on the way up: spirits of the wild, the soldiers of heaven, golden puppets,
- * and the righteous, who only come for you once you've studied the wrong book.
+/* Everyone else you meet on the way up: spirits of the wild, the soldiers of heaven, golden puppets.
  * And the things worth going out of your way for.
  */
 (function (root) {
@@ -24,13 +23,11 @@
     for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU, c = cos(a), s = sin(a); m.ink(C, o.fire, 0, 0.2).lock([[s * 0.16, 1.24, c * 0.14], [s * 0.36, 1.10, c * 0.32 - 0.04], [s * 0.44, 0.86, c * 0.40 - 0.16]], [0.10, 0.13, 0.004], [0.05, 0.06, 0.003], M.hair, { seg: 5, side: 5, n: [s, 0.6, c] }); } // a ruff
     m.ink(C, o.fire).at(0, 1.46, -0.02).ball(0.34, 0.33, 0.33, 12, 8, M.hair); m.at();
     [-1, 1].forEach((q) => { m.ink(C, o.fire).lock([[q * 0.17, 1.64, 0.04], [q * 0.27, 1.92, -0.02], [q * 0.34, 2.20, -0.10]], [0.115, 0.085, 0.002], [0.07, 0.05, 0.002], M.hair, { seg: 6, side: 7, n: [q * 0.3, 0.1, 1] }); m.ink(o.inner).lock([[q * 0.18, 1.66, 0.10], [q * 0.27, 1.88, 0.05], [q * 0.325, 2.08, -0.03]], [0.055, 0.042, 0.002], 0.020, M.matte, { seg: 5, side: 5, n: [q * 0.3, 0.1, 1] }); });
-    if (o.horns) [-1, 1].forEach((q) => m.ink(0x2a1216, 0x6a2a20).lock([[q * 0.14, 1.70, 0.16], [q * 0.34, 1.98, 0.22], [q * 0.40, 2.30, 0.04], [q * 0.26, 2.52, -0.18]], [0.075, 0.066, 0.045, 0.002], [0.075, 0.066, 0.045, 0.002], M.wood, { seg: 10, side: 7 }));
     m.ink(0xffffff).at(0, 1.43, 0.18, -0.12).plate(0.285, 0.310, 0.20, M.mask, chin(0.34)); m.at(); m.ink(o.nose).at(0, 1.30, 0.40).ball(0.10, 0.075, 0.12, 8, 5, M.matte); m.at(); slip(m, 1.56, 0.50, 0.14, 0.52);
     [-1, 1].forEach((q) => { m.ink(C, o.fire).lock([[q * 0.24, 1.10, 0.08], [q * 0.42, 0.94, 0.30], [q * 0.30, 0.98, 0.58]], [0.10, 0.10, 0.09], [0.09, 0.09, 0.07], M.hair, { seg: 6, side: 6 }); [-1, 0, 1].forEach((i) => m.ink(o.claw).lock([[q * 0.30 + i * 0.055, 1.0, 0.60], [q * 0.30 + i * 0.06, 1.01, 0.70], [q * 0.30 + i * 0.05, 0.93, 0.80]], [0.028, 0.024, 0.001], 0.02, M.matte, { seg: 4, side: 4 })); });
     m.crease(0.09, 1.0, 4); return m;
   }
   X.yao = () => beast({ coat: 0xcfe9dc, deep: 0x1d3b3a, lining: 0x0f5a52, fire: 0x2fe0a8, inner: 0xe88a96, nose: 0x2a2024, claw: 0xf0e6cc });
-  X.mo = () => beast({ coat: 0x5a1420, deep: 0x1c0a10, lining: 0x8a1420, fire: 0xff3a20, inner: 0x2a0a0e, nose: 0x120608, claw: 0xffd2a0, horns: 1 });
 
   /* ------------------------------- people --------------------------- */
   /** Somebody in a robe. What they stand for is all in the options. */
@@ -62,11 +59,8 @@
   }
   const sword = (L, w) => (m, r) => { m.push([r[0], r[1] + 0.02, r[2] + 0.14]); thin(m, L, w, 0.20, 1); m.pop(); };
   const spear = (len, c) => (m, r) => { m.ink(c || 0x7a2a1e, GOLD, 2).at(r[0], r[1], r[2] - len * 0.50, P2).cone(0.034, 0.032, len, 7, M.wood); m.at(); m.push([r[0], r[1], r[2] + len * 0.50]); m.ink(0xb9cbd8, 0x3f6f9a, 1); U.blade(m, 0.04, 0.72, 0.120, 0.034, 0.40); m.ink(GOLD, RUST).at(0, 0, 0.02).ball(0.066, 0.066, 0.08, 8, 6, M.metal); m.at(); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; m.ink(0xc22a20, 0xff8a70, 0, 0.4).lock([[cos(a) * 0.03, sin(a) * 0.03, 0], [cos(a) * 0.13, sin(a) * 0.13, -0.14], [cos(a) * 0.10, sin(a) * 0.10 - 0.08, -0.40]], [0.03, 0.05, 0.002], 0.024, M.hair, { seg: 4, side: 4 }); } m.pop(); };
-  /** The righteous: white, clean, and very sure. */
-  X.zheng = () => man({ robe: 0xf1f3f0, to: 0x8fb7d6, over: 0xe6eef2, trim: 0x2f6aa0, lining: 0x5d8fb6, edge: 0x2f6aa0, sash: 0x2f6aa0, mane: 1, ride: 1, iris: 0x3f86c8, arm: sword(0.95, 0.075) });
-  X.xia = () => man({ robe: 0x2c4f86, to: 0x16284a, over: 0x3a66a6, trim: 0xe6c272, lining: 0xc9d9ea, edge: 0xf4f2ea, sash: 0xf4f2ea, mane: 1, ride: 1, iris: 0x3f86c8, drop: 0.26, arm: sword(1.75, 0.105) });
+  /** A priest who rings for the storm. */
   X.dao = () => man({ robe: 0xe0b040, to: 0xa8701c, over: 0xd8a02e, trim: 0x1c1a20, lining: 0x5a3412, edge: 0x1c1a20, sash: 0x1c1a20, pat: 3, beard: 0, cloud: 0xe9e6dc, arm: (m, r, l) => { m.ink(0x1c1a20, GOLD, 2).at(0, 1.98, -0.02).lathe([[0.27, 0], [0.285, 0.10], [0.25, 0.30], [0.20, 0.42], [0, 0.44]], 4, M.silk, { turn: 0.785 }); m.at(); for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; m.push([sin(a) * 0.86, 1.15 + 0.10 * sin(i * 2.4), cos(a) * 0.86], -0.15, a, 0.1); m.ink(0xf0cf62).at(0, 0, 0).box(0.17, 0.40, 0.012, M.matte); m.ink(0xb8281e); [[0, 0.11, 0.10, 0.02], [0, 0.0, 0.02, 0.24], [0, -0.05, 0.09, 0.02], [0, -0.13, 0.06, 0.02]].forEach(([x, y, w, h]) => m.at(x, y, 0.010).box(w, h, 0.008, M.matte)); m.pop(); } void r; void l; } });
-  X.elder = () => swell(man({ robe: 0xf4f1e6, to: 0xc9b98a, over: 0x7c4aa0, trim: 0xf0c860, lining: 0xd9c8ea, edge: 0xf0c860, sash: 0xf0c860, pat: 3, hair: 0xe9e6e0, shine: 0xffffff, beard: 1, brow: 1, mane: 1, cloud: 0xf2ece0, halo: 0xf0c860, drop: 0.66, iris: 0x7a5a9a, arm: (m, r, l) => { m.ink(0xf4f1e6, 0xffffff); for (let i = 0; i < 7; i++) { const t = i / 6 - 0.5; m.ink(0xf4f1e6, 0xffffff, 0, 0.5).lock([[l[0], l[1] + 0.55, l[2] + 0.05], [l[0] + t * 0.24, l[1] + 0.72, l[2] - 0.06], [l[0] + t * 0.44 - 0.10, l[1] + 0.42, l[2] - 0.42], [l[0] + t * 0.40 - 0.14, l[1] + 0.02, l[2] - 0.70]], [0.02, 0.05, 0.06, 0.003], [0.012, 0.03, 0.03, 0.002], M.hair, { seg: 7, side: 5, n: [t, 1, 0] }); } m.ink(0x5a2c1a, GOLD, 2).at(l[0], l[1] - 0.16, l[2] + 0.05).cone(0.026, 0.024, 0.74, 7, M.wood); m.at(); sword(1.35, 0.10)(m, r); } }), 1.42);
 
   /** Heaven's soldiers, in ranks. */
   X.bing = () => man({ robe: 0xe9e4d4, to: 0xc9b07a, over: 0x3f7f98, trim: 0xf0c860, lining: 0x24505f, sash: 0xb8281e, plate: 0xd9c07a, rust: 0x7a5a24, helm: 0xe6cf8a, cloud: 0xfbf7ec, drop: 0.16, arm: spear(1.9) });

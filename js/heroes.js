@@ -1,4 +1,4 @@
-/* The six of you, and what you ride. Everyone flies towards +z with the wind in their face,
+/* The five of you, and what you ride. Everyone flies towards +z with the wind in their face,
  * so all that is loose (sleeves, hems, hair) streams out behind.
  */
 (function (root) {
@@ -239,33 +239,6 @@
     [-0.55, -0.15, 0.25, 0.62].forEach((x, i) => m.lock([[x * 0.45, 1.10, 0.62], [x * 0.85, 1.02, 0.98], [x * 1.1 + 0.05, 0.70, 1.08 - abs(x) * 0.28], [x * 1.25 + 0.12, 0.44 - (i % 2) * 0.12, 1.0 - abs(x) * 0.32]], [0.10, 0.17, 0.12, 0.003], [0.05, 0.07, 0.05, 0.002], M.hair, { seg: 9, side: 6, n: out(SK), ridge: 0.3 })); [-1, 1].forEach((q) => tress(m, [[q * 0.80, 0.55, 0.42], [q * 0.98, 0.05, 0.42], [q * 0.90, -0.42, 0.50]], [0.13, 0.15, 0.005]));
     m.ink(0xb8281e); m.cloth((u, v) => { const a = u * TAU, r = 1.055; return [sin(a) * r, 0.62 + 0.16 * (0.5 - v) - 0.10 * cos(a), cos(a) * r * 1.02 - 0.10]; }, M.silk, { nu: 36, nv: 3, wrap: 1, th: 0.05, fx: () => 0 }); m.at(0, 0.53, 0.985, -0.08).ink(YEL, RUST).box(0.52, 0.22, 0.05, M.metal); m.at(); [-1, 1].forEach((q) => m.ink(0xb8281e, 0, 0, 0.8).lock([[q * 0.05, 0.74, -1.14], [q * 0.35, 0.60, -1.75], [q * 0.28, 0.80, -2.5], [q * 0.62, 0.66, -3.3]], [0.06, 0.12, 0.12, 0.03], 0.025, M.silk, { seg: 14, side: 6, n: [0.2 * q, 1, 0] })); m.pop();
     m.crease(0.055, 1.15); return m;
-  };
-  /* ================================ FIEND =========================== */
-  /** Black robes, red underneath, white hair to the waist, and a pair of horns nobody mentions. Rides its own scythe. */
-  X.h_fiend = function () {
-    const m = new G.Mesh(), W = WIND(TW), BLACK = 0x17131a, COAL = 0x2a1a22, RED = 0xb3121e, EMBER = 0xff5a2a, BONE = 0xf0dcc4, ASH = 0xd9d3dc, PALE = 0xf0ddd6;
-    // the scythe: a haft like a spine, a blade like a new moon
-    m.push([0, -0.02, -0.55]); m.ink(0x2a2026, RED, 2).tube([[0, 0, -1.55], [0.03, 0.02, -0.4], [-0.03, 0, 0.9], [0, 0.03, 1.95]], [0.060, 0.070, 0.066, 0.075], 9, M.wood, { sub: 4 }); for (let i = 0; i < 9; i++) m.ink(BONE, 0x7a5a48).at(0, 0.03, -1.25 + i * 0.36, Math.PI / 2).torus(0.082, 0.028, 12, 5, M.wood); m.at();
-    { const P = []; for (let i = 0; i <= 14; i++) { const a = (i / 14) * 2.25; P.push([-1.30 * sin(a) * (1 - 0.05 * i / 14), 0.02, 1.98 + 0.34 - 0.34 * cos(a) - 1.55 * pow(i / 14, 2.1)]); } m.ink(0xff4a34, 0x7a0a14, 1).lock(P, (u) => 0.30 * pow(max(0, 1 - u), 0.62) + 0.001, (u) => 0.045 * (1 - u) + 0.001, M.moon, { seg: 34, side: 8, n: [0, 1, 0] }); m.ink(0x3a2a30, 0x120a0e).lock(P.map((p, i) => [p[0], p[1], p[2] + 0.15 * pow(1 - i / 14, 0.6)]), (u) => 0.10 * (1 - u) + 0.001, (u) => 0.062 * (1 - u) + 0.001, M.metal, { seg: 34, side: 7, n: [0, 1, 0] }); m.ink(BONE, 0x7a5a48).at(0, 0.03, 1.98).ball(0.15, 0.13, 0.17, 12, 8, M.wood); [-1, 1].forEach((q) => m.ink(EMBER).at(q * 0.055, 0.11, 2.08).ball(0.030, 0.022, 0.030, 7, 5, M.lamp)); m.at(); m.ink(BONE).lock([[0.10, 0.03, 2.0], [0.42, 0.05, 2.06], [0.62, 0.05, 1.86]], [0.06, 0.05, 0.002], [0.05, 0.04, 0.002], M.wood, { seg: 8, side: 7 }); }
-    m.pop(); m.push([0, 0.02, 0], 0, TW, 0);
-    [[0.15, 0.12], [-0.16, -0.06]].forEach(([x, z]) => { const s = new G.Clay().ink(0x120e14).melt(0.06); s.ball(x, 0.075, z + 0.05, 0.068, 0.055, 0.145).cap([x, 0.09, z - 0.02], [x * 0.9, 0.42, z - 0.04], 0.064, 0.080); m.ink(0x120e14).clay(s, 0.034, M.wood); });
-    m.ink(RED, EMBER, 1); skirt(m, { W, y0: 1.0, y1: 0.18, r0: [0.168, 0.128], r1: [0.38, 0.33], folds: 10, amp: 0.28, wind: 0.34, seed: 1, to: 0x5a0812, lining: 0x7a0a14, nu: 80, nv: 11, cut: (u) => 0.88 + 0.14 * abs(sin(u * 8)) });
-    m.ink(BLACK, RED, 3); skirt(m, { W, y0: 1.03, y1: 0.10, a0: 0.55, a1: 3.05, r0: [0.186, 0.146], r1: [0.56, 0.50], folds: 6, amp: 0.26, wind: 0.80, lift: 0.18, seed: 2, lining: RED, nu: 56, nv: 14, to: COAL, cut: (u) => 0.80 + 0.26 * abs(sin(u * 9.4)) }); m.ink(BLACK, RED, 3); skirt(m, { W, y0: 1.03, y1: 0.14, a0: 3.20, a1: 5.75, r0: [0.186, 0.146], r1: [0.58, 0.52], folds: 6, amp: 0.26, wind: 0.95, lift: 0.26, seed: 5, lining: RED, nu: 56, nv: 14, to: COAL, cut: (u) => 0.78 + 0.28 * abs(sin(u * 8.1)) });
-    trunk(m, BLACK); collar(m, RED, GOLD, 0x120a0e, { low: 1.02 }); sash(m, RED, GOLD, 1.005, 0.180, 0.140, 0.13); m.ink(BONE, 0x7a5a48).at(0, 1.0, 0.155).ball(0.058, 0.062, 0.040, 11, 7, M.wood); m.ink(EMBER); [-1, 1].forEach((q) => m.at(q * 0.022, 1.008, 0.193).ball(0.012, 0.013, 0.008, 6, 4, M.lamp)); m.at();
-    // spiked shoulders
-    [-1, 1].forEach((q) => { m.push([q * 0.215, 1.40, -0.01], 0, 0, q * -0.50); [[0.150, 0], [0.165, -0.06], [0.172, -0.12]].forEach(([r, y], i) => m.ink(i % 2 ? RED : 0x3a2c34, i % 2 ? 0x5a0812 : GOLD).at(0, y, 0).lathe([[r, -0.035], [r * 1.03, 0], [r * 0.7, 0.07], [0, 0.10]], 18, M.metal)); m.at(); [0.0, 0.8, -0.8].forEach((a, i) => m.ink(BONE, 0x7a5a48).lock([[sin(a) * 0.05, 0.06, cos(a) * 0.02 - a * 0.06], [sin(a) * 0.09, 0.22, -a * 0.12 - 0.02], [sin(a) * 0.05 - q * 0.04, 0.38 - abs(a) * 0.12, -a * 0.16 - 0.10]], [0.042, 0.034, 0.002], [0.042, 0.034, 0.002], M.wood, { seg: 8, side: 7 })); m.pop(); });
-    const F = [[0.18, 1.34, 0.02], [0.46, 1.16, 0.20], [0.58, 1.02, 0.52]], B = [[-0.18, 1.34, -0.01], [-0.48, 1.20, -0.06], [-0.72, 1.10, -0.28]]; [F, B].forEach((P, i) => { m.ink(BLACK, RED, 3); sleeve(m, P, { W, r1: 0.120, drop: 0.40, blow: i ? 0.46 : 0.30, seed: i + 1, lining: RED, to: COAL }); }); hand(m, [0.60, 1.00, 0.59], [0.25, -0.20, 0.94], [0.2, 1, 0.2], 'open', 0.96, PALE); hand(m, [-0.76, 1.09, -0.34], [-0.66, -0.2, -0.70], [-0.3, 1, 0], 'open', 0.96, PALE, 1);
-    [[0.63, 0.98, 0.70, 1], [-0.84, 1.06, -0.43, -1]].forEach(([x, y, z, q]) => { for (let i = 0; i < 3; i++) m.ink(EMBER, 0xffe0a0, 0, 0.5).lock([[x + (i - 1) * 0.04, y, z], [x + (i - 1) * 0.09, y + 0.10, z + q * 0.06], [x + (i - 1) * 0.05, y + 0.26 + 0.06 * (i % 2), z - 0.02]], [0.02, 0.045, 0.001], 0.018, M.lamp, { seg: 6, side: 5 }); });
-    m.pop();
-    // head
-    head(m, [0, 1.665, 0.02], 0.194, 0, 0.05, 0, 0, 0xff2a1a, PALE); cap(m, ASH, 0xffffff); m.ink(ASH, 0xffffff);
-    [-1, 1].forEach((q) => { tress(m, [[q * 0.04, 1.20, 0.50], [q * 0.46, 1.02, 0.84], [q * 0.86, 0.42, 0.72], [q * 0.92, -0.30, 0.62], [q * 0.80, -1.05, 0.60]], [0.12, 0.24, 0.22, 0.16, 0.01]); tress(m, [[q * 0.03, 1.18, 0.55], [q * 0.20, 0.98, 1.00], [q * 0.44, 0.52, 1.06], [q * 0.70, 0.06, 0.92]], [0.08, 0.17, 0.13, 0.01]); });
-    tress(m, [[-0.04, 1.18, 0.56], [0.10, 0.96, 1.08], [0.02, 0.50, 1.14], [-0.16, 0.14, 1.06]], [0.07, 0.13, 0.10, 0.005]);
-    [-1, 1].forEach((q) => { m.ink(0x2a1a20, RED, 0).lock([[q * 0.52, 0.82, 0.30], [q * 0.98, 1.34, 0.34], [q * 1.30, 2.05, -0.02], [q * 1.06, 2.74, -0.62], [q * 0.70, 3.10, -0.92]], [0.21, 0.19, 0.145, 0.08, 0.004], [0.21, 0.19, 0.145, 0.08, 0.004], M.wood, { seg: 26, side: 10, tip: RED, from: 0.45 }); for (let i = 0; i < 5; i++) { const u = 0.10 + i * 0.13, c = curve([[q * 0.52, 0.82, 0.30], [q * 0.98, 1.34, 0.34], [q * 1.30, 2.05, -0.02], [q * 1.06, 2.74, -0.62], [q * 0.70, 3.10, -0.92]], 40)[Math.round(u * 40)]; m.ink(GOLD, RUST).at(c[0], c[1], c[2], 0.35 - u, 0, q * (-0.75 + u * 1.3)).torus(0.205 - i * 0.022, 0.018, 16, 5, M.metal); } m.at(); });
-    m.ink(RED, GOLD).at(0, 0.62, 0.90, -0.2).ball(0.07, 0.12, 0.03, 9, 6, M.lamp); m.at(); // the mark between the brows
-    m.pop();
-    mane(m, ASH, 0xffffff, [0, 1.72, -0.16], [0, 0.16, -1.0], 1.75, 13, 0.80, 8, RED, 0.088);
-    m.crease(0.055, 1.2); return m;
   };
   X._ = { bell, petal, posy, skirt, sleeve, band, out, collar, sash, trunk, hand, head, cap, tress, mane, blade, jian, WIND, TW, HAIR, SHINE, SKIN, GOLD, RUST, STEEL };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

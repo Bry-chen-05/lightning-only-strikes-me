@@ -76,8 +76,8 @@
     var f1 = ac.createBiquadFilter(); f1.type = 'lowpass'; f1.frequency.value = o.lp || 2600; var g = ac.createGain(); g.gain.value = vol; s.connect(f1); f1.connect(g); g.connect(o.bus || sfx);
     var w = ac.createGain(); w.gain.value = o.wet === undefined ? 0.45 : o.wet; g.connect(w); w.connect(verb); s.start(t);
   }
-  // five notes for every world: home, somewhere stranger, somewhere brighter, somewhere far too big. And the other road
-  var MODES = [[0, 2, 5, 7, 9], [0, 3, 5, 7, 10], [0, 2, 4, 7, 9], [0, 2, 3, 7, 8], [0, 1, 5, 7, 8]], P = MODES[0];
+  // five notes for every world: home, somewhere stranger, somewhere brighter, somewhere far too big.
+  var MODES = [[0, 2, 5, 7, 9], [0, 3, 5, 7, 10], [0, 2, 4, 7, 9], [0, 2, 3, 7, 8]], P = MODES[0];
   /** Pentatonic degree to frequency; degree 0 is D3. */
   function deg(d, base) { var o = Math.floor(d / 5); return (base || 146.83) * Math.pow(2, o + P[((d % 5) + 5) % 5] / 12); }
   A.deg = deg;
@@ -96,13 +96,12 @@
   function tock(t, f, v, bus) { tone(t, 'sine', f, f * 0.82, 0.085, v, { wet: 0.22, bus: bus }); tone(t, 'triangle', f * 2.31, f * 1.9, 0.03, v * 0.42, { bus: bus }); }
 
   /* ----------------------------- the sounds ------------------------- */
-  var lastKill = 0, run = 0, lastYear = 0, yearN = 0, lastMark = 0, lastDash = 0, lastSip = 0, sipN = 0, lastZap = 0, lastBite = 0;
+  var lastKill = 0, run = 0, lastYear = 0, yearN = 0, lastMark = 0, lastDash = 0, lastSip = 0, sipN = 0, lastZap = 0;
   var FX = {
     click: function (t) { tock(t, 720, 0.3); }, hover: function (t) { tone(t, 'sine', 900, 800, 0.03, 0.04); },
-    /* J, six ways */
+    /* J, five ways */
     dash: function (t, who) {
       if (who === 'shade') { hiss(t, 0.16, 0.5, 'bandpass', 380, 3400, { a: 0.05, q: 1.6 }); hiss(t + 0.05, 0.3, 0.4, 'lowpass', 1500, 120, { a: 0.004, wet: 0.5 }); tone(t, 'sine', 96, 50, 0.22, 0.6); tone(t + 0.02, 'triangle', deg(7), deg(5), 0.14, 0.12, { wet: 0.7 }); return; }
-      if (who === 'fiend') { hiss(t, 0.22, 0.62, 'bandpass', 260, 2600, { a: 0.02, q: 1.3, drive: 2 }); tone(t, 'sawtooth', 220, 62, 0.24, 0.16, { lp: 1400 }); taiko(t, 0.55, null, 0.8); hiss(t + 0.06, 0.3, 0.3, 'lowpass', 900, 90, { a: 0.01, wet: 0.5 }); return; }
       if (who === 'bell') { taiko(t, 0.75, null, 0.7); metal(t, 164.8, 0.42, 0.24, [1, 1.52, 2.3, 3.4], 0.25); hiss(t, 0.1, 0.36, 'lowpass', 1300, 240, { drive: 2 }); return; }
       if (who === 'bloom') { hiss(t, 0.5, 0.24, 'bandpass', 2400, 7200, { a: 0.05, q: 0.8, wet: 0.5 }); hiss(t, 0.16, 0.2, 'highpass', 4200, 8000, { a: 0.01 }); [9, 12, 14].forEach(function (d, i) { pluck(t + i * 0.035, deg(d), 0.24, { lp: 5200, wet: 0.8 }); }); return; }
       if (who === 'storm') { var up = t < lastDash + 0.7 ? 1.33 : 1; lastDash = t; hiss(t, 0.12, 0.72, 'bandpass', 2400 * up, 7600 * up, { a: 0.002, q: 0.8, drive: 2.4 }); tone(t, 'sawtooth', 260 * up, 980 * up, 0.09, 0.17, { lp: 4200 }); tone(t, 'sine', 420 * up, 170, 0.10, 0.36); return; }
@@ -125,7 +124,7 @@
     beckon: function (t) { hiss(t, 0.3, 0.6, 'highpass', 1800, 7200, { a: 0.004, drive: 3, wet: 0.4 }); tone(t, 'sawtooth', 180, 1500, 0.26, 0.13, { lp: 5200 }); taiko(t, 0.9, null, 1.5); hiss(t + 0.08, 0.7, 0.5, 'lowpass', 420, 90, { brown: 1, a: 0.1, wet: 0.6 }); },
     dud: function (t) { tone(t, 'square', 128, 112, 0.05, 0.07, { lp: 700 }); }, kready: function (t) { pluck(t, deg(10), 0.26, { lp: 5200, wet: 0.6 }); pluck(t + 0.06, deg(12), 0.26, { lp: 5200, wet: 0.6 }); },
     /* choosing who to be */
-    who: function (t, who) { var d = { sword: [5, 9, 12], shade: [4, 3, 7], bell: [0, 5], bloom: [7, 9, 10, 14], storm: [10, 7, 12], fiend: [0, 1, 3] }[who] || [5]; d.forEach(function (q, i) { pluck(t + i * 0.07, deg(q), 0.4, { lp: 4200, wet: 0.6 }); }); if (who === 'bell') metal(t, 146.8, 2.4, 0.3, [1, 1.5, 2, 2.7], 0.9); if (who === 'storm') hiss(t, 0.25, 0.3, 'highpass', 2400, 7000, { drive: 2 }); if (who === 'shade') hiss(t, 0.4, 0.3, 'bandpass', 300, 1800, { a: 0.2, q: 1.4, wet: 0.5 }); if (who === 'sword') metal(t, 1174, 0.8, 0.10, [1, 1.5, 2.7], 0.6); },
+    who: function (t, who) { var d = { sword: [5, 9, 12], shade: [4, 3, 7], bell: [0, 5], bloom: [7, 9, 10, 14], storm: [10, 7, 12] }[who] || [5]; d.forEach(function (q, i) { pluck(t + i * 0.07, deg(q), 0.4, { lp: 4200, wet: 0.6 }); }); if (who === 'bell') metal(t, 146.8, 2.4, 0.3, [1, 1.5, 2, 2.7], 0.9); if (who === 'storm') hiss(t, 0.25, 0.3, 'highpass', 2400, 7000, { drive: 2 }); if (who === 'shade') hiss(t, 0.4, 0.3, 'bandpass', 300, 1800, { a: 0.2, q: 1.4, wet: 0.5 }); if (who === 'sword') metal(t, 1174, 0.8, 0.10, [1, 1.5, 2.7], 0.6); },
     /* the storm: what heaven writes, and a drum of its breaking */
     verse: function (t, k) { var d = { ring: [0, 5, 0], fork: [2, 7, 4], lance: [0, 5, 10], eight: [1, 6, 3] }[k] || [0, 5]; taiko(t, 1, null, 0.6); d.forEach(function (q, i) { metal(t + i * 0.13, deg(q, 73.42), 1.8, 0.2, [1, 1.5, 2, 2.7], 0.8); }); hiss(t, 0.7, 0.24, 'bandpass', 400, 2600, { a: 0.4, q: 1.2, wet: 0.5 }); },
     fold: function (t, n) { for (var i = 0; i < Math.min(3, n || 1); i++) { taiko(t + i * 0.07, 1.1 + i * 0.15, null, 1.25 - i * 0.2); hiss(t + i * 0.07, 0.22, 0.5, 'bandpass', 1500, 380, { drive: 3, q: 0.8 }); metal(t + i * 0.07, 196 + i * 49, 0.8, 0.16, [1, 1.5, 2.3, 3.1], 0.5); } if (n > 1) [5, 7, 9, 12].forEach(function (d, i) { pluck(t + 0.05 + i * 0.045, deg(d), 0.42, { lp: 5000, wet: 0.6 }); }); },
@@ -137,7 +136,6 @@
     book: function (t, r) { metal(t, 587.3, 2.4, 0.14, [1, 1.5, 2.01, 3], 0.9); hiss(t, 0.7, 0.26, 'bandpass', 900, 3800, { a: 0.2, q: 1.5, wet: 0.6 }); pluck(t + 0.05, deg(10), 0.36, { wet: 0.8 }); void r; },
     found: function (t) { for (var i = 0; i < 5; i++) hiss(t + i * 0.055, 0.05, 0.3, 'bandpass', 2600 + i * 300, 1500, { q: 1.4 }); pluck(t + 0.22, deg(5), 0.36, { wet: 0.7 }); },
     learnt: function (t, r) { var u = Math.floor((r || 0) / 3); metal(t, 220, 3, 0.24, [1, 1.5, 2, 3], 0.9); for (var i = 0; i < 4 + u; i++) pluck(t + 0.08 + i * 0.06, deg([0, 5, 7, 9, 12, 14, 17, 19][i]), 0.44, { lp: 4800, wet: 0.7, vib: i === 3 + u }); taiko(t, 1, null, 0.8); },
-    fell: function (t) { thunder(t + 0.05, 0.9); metal(t, 61.7, 6, 0.6, [1, 1.41, 2.09, 2.56, 3.39], 0.9); [98, 103.8, 146.8, 155.6].forEach(function (f, i) { tone(t + 0.1, 'sawtooth', f, f * 0.94, 3.4, 0.08, { a: 0.5, lp: 900, wet: 0.8 }); void i; }); [0.5, 0.8, 1.1, 1.3].forEach(function (d) { taiko(t + d, 1.1, null, 0.5); }); },
     /* what comes with the higher realms */
     rift: function (t) { hiss(t, 1.2, 0.36, 'bandpass', 3200, 160, { a: 0.5, q: 1.8, wet: 0.5 }); tone(t, 'sine', 160, 48, 1.2, 0.34, { a: 0.3 }); },
     crush: function (t) { taiko(t, 1.3, null, 0.5); hiss(t, 0.28, 0.7, 'lowpass', 2400, 120, { drive: 3, wet: 0.4 }); tone(t, 'sine', 70, 26, 0.7, 0.9); },
@@ -151,12 +149,6 @@
     echo: function (t) { thunder(t + 0.12, 0.4); }, zap: function (t) { if (t < lastZap + 0.1) return; lastZap = t; hiss(t, 0.09, 0.34, 'highpass', 3000, 6600, { a: 0.001, drive: 3 }); tone(t, 'sawtooth', 1300, 500, 0.07, 0.07, { lp: 4600 }); },
     volley: function (t, n) { for (var i = 0; i < Math.min(5, n || 3); i++) { hiss(t + i * 0.035, 0.12, 0.2, 'bandpass', 5200, 1800, { q: 1.4 }); metal(t + 0.12 + i * 0.035, 1300 + i * 170, 0.3, 0.07, [1, 1.5, 2.7], 0.4); } },
     quake: function (t) { taiko(t, 1.4, null, 0.5); hiss(t, 0.7, 0.8, 'lowpass', 500, 60, { brown: 1, drive: 2, wet: 0.3 }); tone(t, 'sine', 60, 24, 0.8, 0.8); },
-    bite: function (t) { if (t < lastBite + 0.16) return; lastBite = t; hiss(t, 0.12, 0.12, 'bandpass', 700, 1700, { q: 2.4, wet: 0.6 }); },
-    claw: function (t) { if (t < lastBite + 0.09) return; lastBite = t; hiss(t, 0.08, 0.3, 'bandpass', 3400, 1200, { q: 1.2, drive: 2 }); },
-    pyre: function (t) { if (t < lastZap + 0.08) return; lastZap = t; hiss(t, 0.2, 0.34, 'lowpass', 1800, 200, { drive: 2 }); tock(t, 380, 0.2); },
-    river: function (t) { hiss(t, 1.1, 0.5, 'lowpass', 1300, 160, { a: 0.1, wet: 0.5 }); tone(t, 'sine', 98, 46, 0.9, 0.5, { a: 0.04 }); [3, 1, 0].forEach(function (d, i) { pluck(t + i * 0.08, deg(d), 0.4, { lp: 1800, wet: 0.6 }); }); },
-    kin: function (t) { tone(t, 'sawtooth', 92, 150, 0.3, 0.13, { a: 0.05, lp: 1000, wet: 0.5 }); hiss(t, 0.3, 0.24, 'bandpass', 300, 1300, { a: 0.08, q: 1.4 }); },
-    martyr: function (t) { thunder(t, 0.4); tone(t, 'sawtooth', 260, 70, 0.5, 0.14, { lp: 1200, wet: 0.7 }); },
     /* gifts: a pearl filling and going off, the twin's cut, ground that rings underfoot, the storm turning on its own */
     pearlOn: function (t) { metal(t, 880, 1.1, 0.10, [1, 2.01, 3.0], 0.8); pluck(t + 0.02, deg(12), 0.26, { lp: 5200, wet: 0.6 }); },
     pearl: function (t) { tone(t, 'sine', 120, 34, 0.7, 0.9, { glide: 0.3, wet: 0.3 }); metal(t, 440, 2.2, 0.24, [1, 1.5, 2, 3.01], 0.8); hiss(t, 0.5, 0.5, 'lowpass', 3600, 200, { drive: 2, wet: 0.4 }); [7, 9, 12].forEach(function (d, i) { pluck(t + 0.02 + i * 0.03, deg(d), 0.32, { lp: 5000, wet: 0.6 }); }); },
@@ -222,7 +214,7 @@
    */
   var step = null, bar = 0, ROOTS = [0, 0, -2, 0, 0, 1, -1, 0], RIFF = [[0, 0, 2, 0, 3, 0, 2, -1], [5, 4, 3, 4, 2, 0, 2, 3], [0, 2, 3, 5, 3, 2, 0, 2], [5, 5, 7, 5, 4, 3, 4, 2]], TUNE = [[10, null, 9, 8, 7, null, 8, null], [7, null, 8, 9, 10, null, 12, null], [12, 11, 10, null, 9, 8, 7, null], [5, 7, 8, null, 7, null, 5, null]];
   A.follow = function (beat, rate, o) {
-    P = MODES[o.dark ? 4 : o.world || 0]; if (!ac || ac.state !== 'running') return; var now = ac.currentTime, s = Math.ceil(beat * 4 - 1e-6); if (step === null || Math.abs(step - s) > 6) step = s;
+    P = MODES[o.world || 0]; if (!ac || ac.state !== 'running') return; var now = ac.currentTime, s = Math.ceil(beat * 4 - 1e-6); if (step === null || Math.abs(step - s) > 6) step = s;
     tone0.frequency.setTargetAtTime(o.focus > 0.1 ? 700 : 16000, now, 0.05);
     while (step / 4 < beat + 0.10 * rate) { if (step >= s) play16(step, now + Math.max(0, (step / 4 - beat) / Math.max(0.2, rate)), o); step++; }
   };
@@ -244,7 +236,6 @@
     if (w === 1 && L > 2 && (p === 12 || p === 6)) metal(t, deg([10, 12, 9, 14][bar % 4]) * 2, 1.3, 0.045, [1, 2.76, 5.4], 0.9);
     if (w === 2 && i8 % 16 === 0) [0, 2, 4].forEach(function (d) { var f = deg(d + root, 146.83); tone(t, 'sawtooth', f, f * 1.002, 1.7, 0.028, { a: 0.5, lp: 1500, wet: 0.8, bus: mus }); });
     if (w === 3) { if (p === 14 || p === 4) taiko(t, 0.62, mus, 0.5); if (i8 % 16 === 0) [0, 3].forEach(function (d) { var f = deg(d + root, 73.42); tone(t, 'sawtooth', f, f, 1.2, 0.07, { a: 0.06, lp: 760, wet: 0.6, bus: mus }); }); if (L > 9 && i8 === 16) metal(t, 146.8, 2.4, 0.10, [1, 1.5, 2, 2.7], 0.9); }
-    if (o.dark) { if (i8 % 16 === 0) { tone(t, 'sawtooth', 73.4, 69.3, 1.5, 0.085, { a: 0.3, lp: 520, wet: 0.5, bus: mus }); } if (n % 8 === 6) hiss(t, 0.16, 0.10, 'bandpass', 900, 260, { a: 0.08, q: 2, bus: mus }); }
     if (o.low && n % 4 === 0) { tone(t, 'sine', 66, 40, 0.16, 0.5); tone(t + 0.16, 'sine', 58, 36, 0.18, 0.36); }
   }
 

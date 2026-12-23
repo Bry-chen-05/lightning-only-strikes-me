@@ -19,8 +19,7 @@
  * lightning and nobody else. It draws one of the four shapes at you; draw the
  * same one back and the bolt goes home.
  * From the second world on you also have to find what heaven and earth have
- * grown for you, and now and then somebody's old manual turns up. Some of those
- * were written by the other side.
+ * grown for you, and now and then somebody's old manual turns up.
  */
 /* The shapes, by name: ring, fork, lance, eight. A ghost captain wears the one
  * that undoes it; seal the captain and its whole band goes with it.
@@ -49,8 +48,8 @@
   /** What heaven and earth grow, one or two or three to a realm from the second world on. */
   const GEMS = (N.GEMS = ['lingzhi', 'peach', 'lotus', 'ginseng', 'feather', 'star']);
   const gemsFor = (r) => (r < 5 ? 0 : r === 16 || r === 20 ? 3 : FOLDS[r] ? 2 : 1);
-  /** The manuals. Rank 0 to 14: five steps, three grades to a step. The last four are the other side's. */
-  const BOOKS = (N.BOOKS = ['body', 'devour', 'step', 'swords', 'thunder', 'frost', 'long', 'insight', 'quake']), DARK = (N.DARK = ['blood', 'banner', 'bone', 'defy']);
+  /** The manuals. Rank 0 to 14: five steps, three grades to a step. */
+  const BOOKS = (N.BOOKS = ['body', 'devour', 'step', 'swords', 'thunder', 'frost', 'long', 'insight', 'quake']);
 
   /* Every number that decides how the game feels lives here. */
   const CFG = (N.CFG = {
@@ -78,7 +77,7 @@
     bar: along([0, 45], [2, 74], [5, 98], [12, 116], [20, 128]), head: 0.35, each: 1.3,   // how much a realm takes: a few dozen ghosts, all the way up. `each`: what a ghost is worth, on average
     signs: along([0, 0], [4, 0.6], [10, 1.1], [20, 1.7]),    // extra signs on a captain, on average
     fold: { dodge: 1, close: 2, answer: 3, burn: 0.4 },      // folds of thunder broken by getting out of the way, by only just getting out, and by drawing heaven's own shape back at it; how fast years go meanwhile
-    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [22, 32], first: 12, stay: 24, dark: 0.3 },
+    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [22, 32], first: 12, stay: 24 },
     rift: { r: 9, t: 1.05, dmg: 3 }, titan: { every: 3, r: 8.5, dmg: 3 },
     pearl: { need: 2, r: 8.5, dmg: 3, col: 4.2 },                           // dodges to fill it; how wide it goes off; the bolt that follows a beat later
     soul: { trail: 0.42, reach: 15, dmg: 2, w: 1.7, over: 3.5 },            // its line, next to yours; how far it lunges after a close dodge, how hard, how wide, how far past
@@ -104,7 +103,6 @@
     bell: { speed: 14.5, years: 6, jcd: 1.3, kcd: 9.5, parry: 0.36, gong: 4.4, dome: 2.8, toll: 3.2 },   // J takes the bolt on a bell; K is a bigger bell
     bloom: { speed: 15, years: 0, jcd: 1.8, kcd: 6.2, mist: 0.55, sip: 1 },               // J comes apart in petals; K drinks whoever is on the line, and the line stays drawn for the bolt
     storm: { speed: 15.3, years: 4, jcd: 1.5, kcd: 0, len: 5.4, time: 0.11, cost: 0.9, bolt: 3.8, call: 1.7 },   // J twice in a row; K pays for one more bolt, right now, and that one gives back half as much again
-    fiend: { speed: 17.2, years: 4, jcd: 1.35, kcd: 6.5, len: 8.6, time: 0.15, thirst: 2.3, feast: 1.15, river: 2.8, toll: 1 }   // the other side. Faster than anyone, and it runs out faster too. J cuts through whoever is in the way and drinks; K turns the line into a river of blood, and later on what drowns in it gets up again on your side
   });
   N.HEROES = Object.keys(HERO);
 
@@ -116,11 +114,11 @@
     { id: 'core', hp: 99, r: 1.5, v: [2, 2], w: 0, hit: 2 },   // these two only come apart for the right shape
     { id: 'chief', hp: 99, r: 1.05, v: [3.7, 4.1], w: 6, hit: 2 }
   ]);
-  const UP = (N.UP = { net: 2, after: 2, crush: 1, branch: 2, coil: 1, seed: 1, pierce: 2, tri: 2, back: 1, tide: 1, bloom: 2, combo: 2, wind: 2, live: 2, eat: 2, ward: 1, cut: 1, relay: 2, decoy: 1, quick: 2, gong: 2, shell: 2, drift: 2, nectar: 2, third: 1, cheap: 2, fang: 2, legion: 2, pearl: 2, soul: 2, field: 2, rift: 2, titan: 2 });
+  const UP = (N.UP = { net: 2, after: 2, crush: 1, branch: 2, coil: 1, seed: 1, pierce: 2, tri: 2, back: 1, tide: 1, bloom: 2, combo: 2, wind: 2, live: 2, eat: 2, ward: 1, cut: 1, relay: 2, decoy: 1, quick: 2, gong: 2, shell: 2, drift: 2, nectar: 2, third: 1, cheap: 2, pearl: 2, soul: 2, field: 2, rift: 2, titan: 2 });
   /** Which shape each one belongs to. The rest are yours whatever you fly. */
   N.UPOF = { net: 'ring', after: 'ring', crush: 'ring', branch: 'fork', coil: 'fork', seed: 'fork', pierce: 'lance', tri: 'lance', back: 'lance', tide: 'eight', bloom: 'eight' };
   /** And these only mean something to one of the five: the first is about J, the second about K. */
-  N.HEROUP = { sword: ['cut', 'relay'], shade: ['decoy', 'quick'], bell: ['gong', 'shell'], bloom: ['drift', 'nectar'], storm: ['third', 'cheap'], fiend: ['fang', 'legion'] };
+  N.HEROUP = { sword: ['cut', 'relay'], shade: ['decoy', 'quick'], bell: ['gong', 'shell'], bloom: ['drift', 'nectar'], storm: ['third', 'cheap'] };
   /** The gifts you can make more of, and the realm they come with. Nobody can pick these before they have the gift. */
   const GIFT = (N.GIFT = { pearl: 2, soul: 3, field: 4, rift: 5, titan: 6 });
   const OWN = {}; N.HEROES.forEach((h) => N.HEROUP[h].forEach((k) => { OWN[k] = h; })); N.ownerOf = (k) => OWN[k];
@@ -151,11 +149,11 @@
       speed: h.speed * (1 + 0.12 * u('wind') + by('step', 0.04, 0.14)), trail: CFG.trail, net: u('net'), after: u('after'), crush: u('crush'),
       fork: CFG.forkN + 2 * u('branch'), coil: u('coil'), seed: u('seed'), lance: CFG.lance * (1 + 0.5 * u('pierce')), lanceW: CFG.lanceW + 0.5 * u('pierce'), beams: 1 + 2 * u('tri'), back: u('back'),
       blast: CFG.blast + 2.5 * u('tide'), tide: u('tide'), bloom: u('bloom'), combo: u('combo'),
-      live: CFG.live + 0.8 * u('live'), fang: 1 + u('fang'), river: (h.river || 0) + 0.7 * u('legion'), kin: S.hero === 'fiend' && S.realm >= 4 ? 2 + Math.floor((S.realm - 4) / 4) + 2 * u('legion') : 0, eat: (h.feast || 1) * (1 + 0.25 * u('eat') + by('devour', 0.15, 0.7) + by('blood', 0.35, 1.1)) * (S.dark ? 1.25 : 1), ward: u('ward'), bolt: (h.bolt || 3) + 0.9 * u('cheap'),
+      live: CFG.live + 0.8 * u('live'), eat: 1 + 0.25 * u('eat') + by('devour', 0.15, 0.7), ward: u('ward'), bolt: (h.bolt || 3) + 0.9 * u('cheap'),
       pearlR: CFG.pearl.r + 1.8 * u('pearl'), pearlD: CFG.pearl.dmg + u('pearl'), pearlN: 1 + u('pearl'), soulT: CFG.trail * (CFG.soul.trail + 0.22 * u('soul')), soulD: CFG.soul.dmg + u('soul'), soulB: u('soul'), fieldR: CFG.field.r + 1.6 * u('field'), fieldT: CFG.field.t + 1.2 * u('field'), fieldY: 0.25 * u('field'),
       riftR: CFG.rift.r + 2 * u('rift'), riftD: CFG.rift.dmg + u('rift'), titanR: CFG.titan.r + 1.6 * u('titan'), titanN: has(S, 'giant') ? 1 : Math.max(1, CFG.titan.every - u('titan')),
-      armour: 1 - by('body', 0.12, 0.5), xp: 1 + by('insight', 0.1, 0.45), age: (1 - by('long', 0.15, 0.55)) * (1 + by('blood', 0.2, 0.35)), swords: Math.round(by('swords', 1, 6)), swordT: 2.6 - 1.3 * Math.max(0, bk('swords')), swordD: 1 + Math.round(by('swords', 0, 2)), after5: Math.round(by('thunder', 1, 6)),
-      frost: by('frost', 5, 9.5), cold: 1 - by('frost', 0.35, 0.65), quakeR: by('quake', 4, 7.5), quakeT: 5 - 2 * Math.max(0, bk('quake')), wraiths: Math.round(by('banner', 3, 12)), bone: by('bone', 0.18, 0.55), boneR: 2.2 + by('bone', 0, 1.8), harsh: S.arts.defy === undefined ? 0 : 1 + Math.floor(S.arts.defy / 7)
+      armour: 1 - by('body', 0.12, 0.5), xp: 1 + by('insight', 0.1, 0.45), age: 1 - by('long', 0.15, 0.55), swords: Math.round(by('swords', 1, 6)), swordT: 2.6 - 1.3 * Math.max(0, bk('swords')), swordD: 1 + Math.round(by('swords', 0, 2)), after5: Math.round(by('thunder', 1, 6)),
+      frost: by('frost', 5, 9.5), cold: 1 - by('frost', 0.35, 0.65), quakeR: by('quake', 4, 7.5), quakeT: 5 - 2 * Math.max(0, bk('quake'))
     };
   }
   function bpm(S) { return CFG.bpm[S.realm] + S.hot * 6; }
@@ -169,7 +167,7 @@
     meta = meta || {};
     const S = {
       meta, hero: HERO[meta.hero] ? meta.hero : 'sword', ev: [], phase: 'play', t: 0, real: 0, beat: 0, bps: CFG.bpm[0] / 60, fk: 0, slow: 0, mag: 0, hold: 0, ease: 0, dis: null, tut: null,
-      realm: 0, rt: 0, arts: {}, dark: 0, gems: null, book: null, bookT: CFG.book.first, folds: null, verse: null, rifts: [], titan: null, titanN: 0, dragon: null, reborn: -1, river: null, kin: [], kinT: 0, zapB: 0, swordT: 1, quakeT: 2, wrT: 0, pops: [], shaken: 0, years: Math.max(CFG.start - CFG.debtFloor, CFG.start + HERO[HERO[meta.hero] ? meta.hero : 'sword'].years - CFG.debtYears * (meta.debt || 0)), cap: CFG.cap[0], bank: 0, bankT: 0, bankV: 0,
+      realm: 0, rt: 0, arts: {}, gems: null, book: null, bookT: CFG.book.first, folds: null, verse: null, rifts: [], titan: null, titanN: 0, dragon: null, reborn: -1, zapB: 0, swordT: 1, quakeT: 2, shaken: 0, years: Math.max(CFG.start - CFG.debtFloor, CFG.start + HERO[HERO[meta.hero] ? meta.hero : 'sword'].years - CFG.debtYears * (meta.debt || 0)), cap: CFG.cap[0], bank: 0, bankT: 0, bankV: 0,
       loans: 0, hot: Math.min(2, meta.debt || 0), up: Object.assign({}, meta.up), stat: null, lv: 0, notch: 0, pending: 0, chooseT: 0, offer: null,
       kills: 0, best: 0, flow: 0, bestFlow: 0, n: 0, bar: 0, barNeed: CFG.bar[0], full: false, riseT: 0,
       p: { x: 0, z: 0, vx: 0, vz: 0, ax: 0, az: -1, hx: 0, hz: -1, turn: 0, buf: 0, dt: 0, dx: 0, dz: -1, ch: 1, cdT: 0, kbuf: 0, kT: 0, parry: 0, dome: 0, mist: 0, thread: 0, inv: 0, live: 0, stun: 0, wardT: 0, last: { b: -99, x: 0, z: 0, s: 0 } },
@@ -182,7 +180,6 @@
       S.realm = WORLD[meta.from] || 0; S.cap = CAP[S.realm]; S.barNeed = CFG.bar[S.realm]; S.years = S.cap * CFG.start / 100; S.known = SHAPES.slice(); S.peaks = N.peaks(meta.from + 1); S.reborn = S.realm >= 7 ? meta.from : -1;
       for (let i = 0; i < [0, 9, 16, 26][meta.from]; i++) { const o = roll(S); if (!o.length) break; const k = o[Math.floor(rnd() * o.length)]; S.up[k] = (S.up[k] || 0) + 1; S.lv++; } const L = BOOKS.slice(), m = Math.round((S.realm / LAST) * 13); for (let i = 0; i < [0, 2, 4, 6][meta.from]; i++) S.arts[L.splice(Math.floor(rnd() * L.length), 1)[0]] = Math.max(0, m - 1 - i); if (S.realm >= 5) grow(S); S.from = S.realm; // and a few manuals
     }
-    if (S.hero === 'fiend') S.dark = 1; // born to it
     recalc(S); S.p.ch = S.stat.dashes; N.level(S, meta.level);
     S.strike = { from: 0, at: 6, led: false };
     return S;
@@ -221,7 +218,6 @@
     if (S.hero === 'shade') return S.shade ? 'go' : 'no';
     if (S.hero === 'bloom') return S.marked > 0 || (S.phase === 'trib' && S.trail.length > 20) ? 'go' : 'no'; // nobody to drink from in a tribulation, so it drinks the thunder
     if (S.hero === 'storm') return callAt(S) ? 'go' : 'no';
-    if (S.hero === 'fiend') return S.trail.length > 12 ? 'go' : 'no';
     return 'go';
   };
   function ask(S) { // the key went down
@@ -240,7 +236,6 @@
       let y = 0, n = 0; S.foes.forEach((f) => { if (f.dead || !(f.mark || f.loop)) return; const k = (f.sigs ? 5 : f.k === 2 ? 3 : 1) * (f.loop ? 1.5 : 1); y += k; n++; if (!f.sigs) f.dry = 3.2; ev(S, 'sip', { f, k }); });
       y = Math.pow(y, 0.72) * S.stat.sip * CFG.soft[S.realm] * CFG.mul[S.realm] * S.stat.eat; if (S.phase === 'trib') { y = S.cap * 0.035 * S.stat.sip; n = 1; hush(S, S.p.x, S.p.z, 8); } pay(S, y); ev(S, 'drink', { n, y, x: S.p.x, z: S.p.z, trail: S.trail }); S.p.kT = S.stat.kcd;
     },
-    fiend(S) { S.river = { P: S.trail.filter((_, i) => i % 2 === 0).map((q) => [q.x, q.z]), t: 0, T: S.stat.river, tick: 0 }; S.p.kT = S.stat.kcd; ev(S, 'river', S.river); if (S.phase === 'trib' && S.stat.kin && S.kin.length < S.stat.kin) spawnKin(S, S.p.x, S.p.z); },
     storm(S) {
       const at = callAt(S), was = S.strike; S.years -= S.stat.cost * CFG.mul[S.realm];
       if (was.at - at < 1.2) { was.from = was.at; was.at += CFG.beats; } // the one that was coming anyway would land right behind it, so it waits a bar
@@ -277,7 +272,6 @@
   function hush(S, x, z, r) { S.cols = S.cols.filter((c) => { if (c.mine || hyp(c.x - x, c.z - z) > r + c.r * 0.5) return true; ev(S, 'fizzle', { x: c.x, z: c.z }); return false; }); }
   const worthy = (S) => CFG.pay[S.realm] * CFG.mul[S.realm];
   /** One of theirs, now one of yours. */
-  function spawnKin(S, x, z) { S.kin.push({ x, z, vx: 0, vz: 0, t: 0, cd: 0, yaw: 0, i: S.uid++ }); ev(S, 'kin', { x, z }); }
   /** Years for the ones that just came apart without a bolt. */
   function reap(S, k) { if (!k) return; pay(S, k * CFG.kill * S.stat.eat * worthy(S)); S.foes = S.foes.filter((f) => !f.dead); }
   /** Something ran into the bell while it was up. */
@@ -293,10 +287,9 @@
   /** Is this a good moment for K? The game uses it to point the key out, the test hands to decide. */
   N.worth = function (S) {
     const k = N.k(S), p = S.p; if (k === 'catch') return 9; if (k !== 'go') return 0;
-    if (S.phase === 'trib' && S.hero !== 'storm' && S.hero !== 'shade') return S.hero === 'fiend' ? +(S.kin.length < S.stat.kin || S.cols.length > 6) : S.hero === 'bloom' ? +(S.years + S.bank < S.cap * 0.9) : S.hero === 'sword' ? +(S.trail.length > 40) : +S.cols.some((c) => !c.mine && c.at - S.beat < 0.8 && hyp(c.x - p.x, c.z - p.z) < c.r + 0.5);
+    if (S.phase === 'trib' && S.hero !== 'storm' && S.hero !== 'shade') return S.hero === 'bloom' ? +(S.years + S.bank < S.cap * 0.9) : S.hero === 'sword' ? +(S.trail.length > 40) : +S.cols.some((c) => !c.mine && c.at - S.beat < 0.8 && hyp(c.x - p.x, c.z - p.z) < c.r + 0.5);
     if (S.hero === 'sword') return S.foes.reduce((n, f) => n + (f.mark && !f.sigs && !f.dead ? 1 : 0), 0) / 4;
     if (S.hero === 'shade') { const q = S.shade, dx = q.x - p.x, dz = q.z - p.z, L = hyp(dx, dz); let n = S.join ? S.join.c * 9 + S.join.n : 0; if (L > 7) S.foes.forEach((f) => { if (f.dead || f.mark || f.sigs) return; const u = ((f.x - p.x) * dx + (f.z - p.z) * dz) / (L * L); if (u > 0 && u < 1 && hyp(p.x + dx * u - f.x, p.z + dz * u - f.z) < 1.5) n++; }); return n / 5; }
-    if (S.hero === 'fiend') return S.marked / 5;
     if (S.hero === 'bell') return S.foes.reduce((n, f) => n + (!f.dead && !f.loop && hyp(f.x - p.x, f.z - p.z) < 5 ? 1 : 0), 0) / 5;
     if (S.hero === 'bloom') return S.years + S.bank < S.cap * 0.9 ? S.marked / 5 : 0;
     const R = S.read; if (!R) return 0; let n = S.marked; if (R.loop) n += R.loop.n * 1.2; if (R.lance) S.foes.forEach((f) => { if (inBeam(R.lance, f) >= 0) n++; }); if (R.eight) n += 3; S.foes.forEach((f) => { if (f.met && f.met.length) n += 7; }); if (S.verse && R.kinds.includes(S.verse.k)) n += 9; return n / 5;
@@ -317,7 +310,7 @@
     if (p.dt > 0) {
       const k = Math.min(dp, p.dt), v = HERO[S.hero].len / HERO[S.hero].time;
       p.x += p.dx * v * k; p.z += p.dz * v * k; p.dt -= dp; p.hx = p.dx; p.hz = p.dz; p.turn *= 0.8;
-      if (st.cut || S.hero === 'fiend') { const fang = S.hero === 'fiend' ? st.fang : 0; let n = 0; S.foes.forEach((f) => { if (!f.dead && !f.sigs && f.cutBy !== p.last.b && hyp(f.x - p.x, f.z - p.z) < 1.7 + f.r + fang * 0.25) { f.cutBy = p.last.b; if (hurt(S, f, Math.max(1, fang), fang ? 'fang' : 'blade')) n++; } }); reap(S, n * (1 + fang)); if (fang && n) p.cdT -= 0.1 * n; }
+      if (st.cut) { let n = 0; S.foes.forEach((f) => { if (!f.dead && !f.sigs && f.cutBy !== p.last.b && hyp(f.x - p.x, f.z - p.z) < 1.7 + f.r) { f.cutBy = p.last.b; if (hurt(S, f, 1, 'blade')) n++; } }); reap(S, n); }
       if (p.dt <= 0) { p.dt = 0; p.vx = p.dx * sp * 1.35; p.vz = p.dz * sp * 1.35; }
     } else {
       const k = 1 - exp(-CFG.grip * dp); p.vx += (p.ax * sp * mag - p.vx) * k; p.vz += (p.az * sp * mag - p.vz) * k;
@@ -432,7 +425,7 @@
   N.add = add;
   /** Whatever dies counts, and however it died, towards the next realm. */
   function count(S, f) { const w = KIND[f.k].w; f.dead = true; S.kills++; if (!S.tut) S.bar = Math.min(S.barNeed * (1 + CFG.head), S.bar + w * S.stat.xp); return w; }
-  function kill(S, f, how) { const w = count(S, f); ev(S, 'kill', { f, how, w }); if (S.stat.bone && how !== 'bone' && S.pops.length < 8 && rnd() < S.stat.bone) S.pops.push({ x: f.x, z: f.z }); }
+  function kill(S, f, how) { const w = count(S, f); ev(S, 'kill', { f, how, w }); }
   /** The sky clears the board. They count too. */
   function sweep(S) { S.foes.forEach((f) => { if (!f.dead) { const w = count(S, f); ev(S, 'sweep', { f, w }); } }); S.foes = []; }
   function hurt(S, f, dmg, how) {
@@ -535,7 +528,7 @@
   function crowd(S, x, z, R) { const F = S.foes.filter((f) => !f.dead && hyp(f.x - x, f.z - z) < R), step = Math.max(1, Math.floor(F.length / 24)); let b = null, m = 0; for (let i = 0; i < F.length; i += step) { let n = 0; for (const g of F) if (Math.abs(g.x - F[i].x) < 5 && Math.abs(g.z - F[i].z) < 5) n += g.sigs ? 3 : 1; if (n > m) { m = n; b = F[i]; } } return b && { x: b.x, z: b.z, n: m }; }
   /** You're in the circle and it's coming down. Does anything you did stop it? Only the shadow draws it away from wherever you are. */
   function guard(S, st) {
-    if (tamed(S)) return 'tame'; const p = S.p, inn = caught(S, st); if (S.hero === 'shade' && S.shade && p.last.b >= st.lockB - 0.12) return 'shade'; if (!inn) return 'out'; if (p.parry > 0) return 'bell'; if (p.mist > 0) return 'mist'; if (p.dt > 0 || ((S.hero === 'sword' || S.hero === 'storm' || S.hero === 'fiend') && dashOff(S, st) > -CFG.dashInv)) return 'dash'; return p.dome > 0 ? 'dome' : S.kin.length && S.t > S.kinT ? 'kin' : ''; // or one of your own steps into it, now and then
+    if (tamed(S)) return 'tame'; const p = S.p, inn = caught(S, st); if (S.hero === 'shade' && S.shade && p.last.b >= st.lockB - 0.12) return 'shade'; if (!inn) return 'out'; if (p.parry > 0) return 'bell'; if (p.mist > 0) return 'mist'; if (p.dt > 0 || ((S.hero === 'sword' || S.hero === 'storm') && dashOff(S, st) > -CFG.dashInv)) return 'dash'; return p.dome > 0 ? 'dome' : '';
   }
   /** Would J do any good right now? A dash or a shadow helps from the moment it locks, petals for as long as they last, a bell only at the very end. */
   N.jay = function (S) { const st = S.strike, h = S.stat; if (S.pend > 0) return true; if (!st || !st.spot || S.dis || S.p.dome > 0 || N.clear(S)) return false; const sec = (st.at - S.beat) / S.bps; return sec < (S.hero === 'bell' ? HERO.bell.parry - 0.04 : S.hero === 'bloom' ? h.mist - 0.04 : 9); };
@@ -589,7 +582,7 @@
   const PAT = [[4], [4, 4, 2], [4, 4, 2], [4, 4, 2, 4, 2], [4, 2, 4, 4, 2], [4, 2, 4, 2, 4, 4, 2, 2]]; // beats between bolts, for each of the six tribulations
   function strike(S, st) {
     const p = S.p, by = guard(S, st), dodged = !!by, key = dodged && p.last.b >= st.lockB, far = hyp(p.x - st.spot.x, p.z - st.spot.z) - CFG.spot, near = by === 'out' && far < CFG.shave, perfect = by !== 'dome' && (near || (key && dashOff(S, st) >= -CFG.perfect && hyp(p.last.x - st.spot.x, p.last.z - st.spot.z) < CFG.spot)), D = CFG.dmg, plus = perfect ? 1 : 0;
-    const kin = by === 'kin', at = by === 'shade' && S.shade ? S.shade : by === 'bell' || by === 'dome' || kin || !dodged ? p : st.spot, x = at.x, z = at.z, s = key ? p.last.s : S.ts, M = new Map(), kinds = new Set(), rung = by === 'bell' || by === 'dome'; let R = null; // it lands where it said it would, unless you hold up a bell or leave it a shadow
+    const at = by === 'shade' && S.shade ? S.shade : by === 'bell' || by === 'dome' || !dodged ? p : st.spot, x = at.x, z = at.z, s = key ? p.last.s : S.ts, M = new Map(), kinds = new Set(), rung = by === 'bell' || by === 'dome'; let R = null; // it lands where it said it would, unless you hold up a bell or leave it a shadow
     if (dodged) { // it takes the line as it stood when it locked, when you jumped or right now, whichever makes more of it
       const e = S.trail.length - 1, A = read(S, upTo(S, s)), B = read(S, e), C = read(S, upTo(S, st.s)), L = A.loop || B.loop || C.loop; if (L) grab(S, L, true); R = { forks: B.forks, lance: A.lance || B.lance || C.lance, loop: null, eight: eight(S, S.loops) };
     }
@@ -614,7 +607,6 @@
     wipe(S); if (S.ghost) S.ghost.trail = [];
     if (S.hero === 'shade' && dodged && S.shade && S.shade.t < 1.2) { S.trail.push({ x: S.shade.x, z: S.shade.z, s: S.ts, d: 2, c: 0 }); p.thread = 1; } // the new line starts at the feet of the one who took the bolt
     if (rung) clang(S, true); if (by === 'bell' || by === 'shade') gain(S); // a bolt that rings the bell, or falls for the shadow, leaves some years behind
-    if (kin) { const q = S.kin.shift(); S.flow = 0; S.kinT = S.t + 11; ev(S, 'martyr', { x: q.x, z: q.z }); }
     else if (dodged) { S.flow++; S.bestFlow = Math.max(S.bestFlow, S.flow); if (perfect) { p.live = S.stat.live; ev(S, 'live'); } }
     else { S.flow = 0; harm(S, CFG.struck, 'struck'); p.stun = 0.22; }
     if (st.called) { S.strike = st.next; return; } // one you asked for: the next one still comes when it was always going to
@@ -722,21 +714,12 @@
       const D = S.dragon, v = 46; D.t += dt; let t = null, d = 15; S.foes.forEach((f) => { if (f.dead || f.sigs || D.hit.has(f)) return; const l = hyp(f.x - D.x, f.z - D.z); if (l < d) { d = l; t = f; } }); if (t && D.t > 0.12) { const a = Math.atan2(t.z - D.z, t.x - D.x), b = Math.atan2(D.dz, D.dx); let q = a - b; q -= Math.round(q / TAU) * TAU; const c = b + clamp(q, -15 * dt, 15 * dt); D.dx = Math.cos(c); D.dz = Math.sin(c); }
       D.x += D.dx * v * dt; D.z += D.dz * v * dt; D.P.push(D.x, D.z); if (D.P.length > 90) D.P.splice(0, 2); each(D.x, D.z, 1.5, (f) => { if (f.sigs || D.hit.has(f)) return; D.hit.add(f); if (hurt(S, f, 3, 'dragon')) k++; }); if (D.t > 1.5) S.dragon = null;
     }
-    if (S.river) { // whoever's in it can't get out, and what it takes from them it gives to you
-      const Q = S.river; Q.t += dt; Q.tick -= dt; if (Q.tick <= 0) { Q.tick = 0.24; let n = 0; if (S.phase === 'trib') { S.cols = S.cols.filter((c) => { if (c.mine || !Q.P.some((q) => hyp(q[0] - c.x, q[1] - c.z) < c.r)) return true; ev(S, 'fizzle', { x: c.x, z: c.z }); return false; }); } S.foes.forEach((f) => { if (f.dead || f.sigs || !Q.P.some((q) => hyp(q[0] - f.x, q[1] - f.z) < 1.5 + f.r * 0.5)) return; f.dry = Math.max(f.dry || 0, 0.5); f.bleed = (f.bleed || 0) + 1; if (f.bleed % 2 === 0 && hurt(S, f, 1, 'river')) { n++; if (S.kin.length < st.kin && rnd() < 0.4) spawnKin(S, f.x, f.z); } }); if (n) { reap(S, n * 1.6); } } if (Q.t >= Q.T) S.river = null;
-    }
-    if (S.kin.length) S.kin = S.kin.filter((q, i) => { // they go for whoever is near you, and come back when there's nobody
-      q.t += dt; q.cd -= dt; while (S.kin.length > 12) return false; let t = null, d = 13; if (S.phase === 'play') S.foes.forEach((f) => { if (f.dead || f.sigs || hyp(f.x - p.x, f.z - p.z) > 17) return; const l = hyp(f.x - q.x, f.z - q.z) + ((f.id + q.i) % 5) * 0.8; if (l < d) { d = l; t = f; } }); const a = (i / S.kin.length) * TAU + S.t * 0.6, tx = t ? t.x : p.x + Math.cos(a) * 3.2, tz = t ? t.z : p.z + Math.sin(a) * 3.2, dx = tx - q.x, dz = tz - q.z, l = hyp(dx, dz) || 1, v = t ? 17 : Math.min(20, l * 5), g = 1 - exp(-8 * dt); q.vx += ((dx / l) * v - q.vx) * g; q.vz += ((dz / l) * v - q.vz) * g; q.x += q.vx * dt; q.z += q.vz * dt; if (l > 0.2) q.yaw = Math.atan2(dx, dz);
-      if (t && q.cd <= 0 && hyp(t.x - q.x, t.z - q.z) < 1.3 + t.r) { q.cd = 0.42; ev(S, 'claw', { x: t.x, z: t.z }); if (hurt(S, t, 1 + (S.realm > 11 ? 1 : 0), 'kin')) k++; } return q.t < 16 || S.phase === 'trib';
-    });
     const near = (n, r) => S.foes.filter((f) => !f.dead && !f.sigs && hyp(f.x - p.x, f.z - p.z) < r).sort((a, b) => hyp(a.x - p.x, a.z - p.z) - hyp(b.x - p.x, b.z - p.z)).slice(0, n);
     if (has(S, 'armor') && Math.floor(S.beat) !== S.zapB && S.phase === 'play') { S.zapB = Math.floor(S.beat); near(3, 8.5).forEach((f) => { ev(S, 'zap', { f }); if (hurt(S, f, 2, 'zap')) k++; }); }
     if (S.phase === 'play' && !S.dis) {
       if (st.swords && (S.swordT -= dt) <= 0) { S.swordT = st.swordT; const F = near(st.swords, 19); if (F.length) ev(S, 'volley', { F: F.map((f) => [f.x, f.z]) }); F.forEach((f) => { if (hurt(S, f, st.swordD, 'swords')) k++; }); }
       if (st.quakeR && (S.quakeT -= dt) <= 0) { const c = crowd(S, p.x, p.z, 20); S.quakeT = c ? st.quakeT : 0.5; if (c) { ev(S, 'quake', { x: c.x, z: c.z, r: st.quakeR }); each(c.x, c.z, st.quakeR, (f) => { if (hurt(S, f, 3, 'quake')) k++; }); } }
-      if (st.wraiths && (S.wrT -= dt) <= 0) { S.wrT = 0.3; let n = Math.ceil(st.wraiths / 2.5); each(p.x, p.z, 4, (f) => { if (n > 0 && !f.sigs) { n--; ev(S, 'bite', { f }); if (hurt(S, f, 1, 'wraith')) k++; } }); }
     }
-    if (S.pops.length) { const L = S.pops; S.pops = []; L.forEach((q) => { ev(S, 'pyre', { x: q.x, z: q.z, r: st.boneR }); each(q.x, q.z, st.boneR, (f) => { if (!f.sigs && hurt(S, f, 1, 'bone')) k++; }); }); }
     reap(S, k);
   }
   /** Something with a blade went through the old part of your line. What's behind the cut is gone; a ring you've closed is not. */
@@ -832,15 +815,15 @@
    * it, and the next bolt goes back up where it came from.
    */
   function startTrib(S) {
-    const p = S.p, t = TIER[S.realm], n = FOLDS[S.realm] + (S.dark ? 3 : 0), b = Math.ceil(S.beat); S.phase = 'trib'; S.full = false; S.cols = []; S.orbs = []; S.blade = null; S.shade = null; p.kT = 0; S.fields = []; S.rifts = []; S.dragon = S.titan = S.book = S.gems = S.river = null;
+    const p = S.p, t = TIER[S.realm], n = FOLDS[S.realm], b = Math.ceil(S.beat); S.phase = 'trib'; S.full = false; S.cols = []; S.orbs = []; S.blade = null; S.shade = null; p.kT = 0; S.fields = []; S.rifts = []; S.dragon = S.titan = S.book = S.gems = null;
     S.folds = { n, left: n, t: 0, x: p.x, z: p.z, tier: t }; S.verse = null; ev(S, 'trib', { n, tier: t }); sweep(S); S.seeds = []; wipe(S); S.eye = t > 3 ? { x: p.x * 0.5, z: p.z * 0.5, nx: b + 17, w: 0 } : null;
     S.strike = { from: S.beat, at: b + 9, led: false }; S.n = 0; S.grace = 2.8; p.inv = 2.8; // time to look around
   }
   /** Some folds of it are gone. The last one opens the sky. */
   function fold(S, n, k, x, z) { const F = S.folds; if (!F || F.left <= 0) return; n = Math.min(n, F.left); F.left -= n; ev(S, 'fold', { n, k, x, z, left: F.left }); }
   function verdict(S, D) {
-    const V = S.verse, C = CFG.fold, by = V && D.made.includes(V.k); if (!D.dodged || D.by === 'kin') { S.verse = null; return; }
-    fold(S, (by ? C.answer + S.stat.harsh : D.perfect ? C.close : C.dodge), by ? V.k : null, D.x, D.z); if (by) { pay(S, S.cap * 0.03); if (!S.known.includes(V.k)) { S.known.push(V.k); ev(S, 'learn', { k: V.k }); } } if (V && (by || --V.n <= 0)) S.verse = null;
+    const V = S.verse, C = CFG.fold, by = V && D.made.includes(V.k); if (!D.dodged) { S.verse = null; return; }
+    fold(S, (by ? C.answer : D.perfect ? C.close : C.dodge), by ? V.k : null, D.x, D.z); if (by) { pay(S, S.cap * 0.03); if (!S.known.includes(V.k)) { S.known.push(V.k); ev(S, 'learn', { k: V.k }); } } if (V && (by || --V.n <= 0)) S.verse = null;
   }
   /** What heaven writes, in steps along the way you're going and to the side of it: where the thunder comes down and when, and the way through. */
   const VERSE = {
@@ -876,7 +859,7 @@
   }
   function rise(S, dt) {
     S.p.inv = 1; S.riseT -= dt; S.years = Math.min(S.cap, S.years + (S.heal * dt) / (S.riseN * 0.8)); if (S.riseT > 0) return;
-    if (S.realm === LAST) { S.phase = 'won'; ev(S, 'won', { dark: S.dark > 0 }); return; }
+    if (S.realm === LAST) { S.phase = 'won'; ev(S, 'won'); return; }
     S.phase = 'play'; S.folds = null; S.pending++; S.lv++; S.chooseT = 1.6; S.spawn = { acc: 8, wait: 0.8, brute: 12, ring: 30, chief: 3 }; S.seeds = []; S.shade = null; wipe(S); const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 6, led: false }; S.n = 0; S.bookT = Math.min(S.bookT, 9); up(S, false);
   }
   /** One realm further. You keep the share of a life you had. */
@@ -895,7 +878,7 @@
     const p = S.p, G = S.gems; if (!G || dt <= 0) return;
     G.L = G.L.filter((g) => {
       g.t += dt; const dx = g.x - p.x, dz = g.z - p.z, d = hyp(dx, dz) || 1;
-      if (g.k === 'feather') { g.a += dt * 0.55; g.x = g.x0 + Math.cos(g.a) * 8; g.z = g.z0 + Math.sin(g.a) * 8; } // on the wind
+      if (g.k === 'feather') { g.a += dt * 0.55; g.x = g.x0 + Math.cos(g.a) * 8; g.z = g.z0 + Math.sin(g.a) * 8; const R = hyp(g.x, g.z), e = CFG.arena - 4; if (R > e) { g.x *= e / R; g.z *= e / R; } } // on the wind, and never off the edge
       else if (g.k === 'ginseng') { // it has legs, and it has seen you
         const run = d < 12 && g.legs > 0; g.legs = run ? g.legs - dt : Math.min(2.4, g.legs + dt * (g.legs <= 0 ? 0.8 : 0.5)); if (g.legs <= 0) g.legs = -0.9; if (run) { let ux = dx / d, uz = dz / d; const R = hyp(g.x, g.z); if (R > 34) { ux -= (g.x / R) * 1.3; uz -= (g.z / R) * 1.3; } const s = Math.sin(g.t * 5) * 0.5, l = hyp(ux, uz) || 1, vx = (ux / l) - (uz / l) * s, vz = (uz / l) + (ux / l) * s; g.x += vx * 12 * dt; g.z += vz * 12 * dt; g.yaw = Math.atan2(vx, vz); g.run = 1; } else { g.run = 0; g.yaw = Math.atan2(-dx, -dz); } if (S.land > 0) S.peaks.forEach((q) => { const ax = g.x - q.x, az = g.z - q.z, L = hyp(ax, az) || 1, m = q.r + 1.4; if (L < m) { g.x = q.x + (ax / L) * m; g.z = q.z + (az / L) * m; } });
       } else if (g.k === 'star' && S.beat > g.nx && d < 30) { g.nx = Math.ceil(S.beat) + 4; const a = rnd() * TAU; for (let i = 0; i < 5; i++) S.cols.push({ x: g.x + Math.cos(a + (i / 5) * TAU) * 4.4, z: g.z + Math.sin(a + (i / 5) * TAU) * 4.4, r: 1.7, from: S.beat, at: g.nx - 2 + i * 0.12 }); } // it fell out of a storm, and brought some of it along
@@ -906,15 +889,15 @@
   /** Every so often somebody's old manual turns up, better ones the higher you go. */
   function library(S, dt) {
     const B = S.book, C = CFG.book, p = S.p; if (dt <= 0) return;
-    if (!B) { if ((S.bookT -= dt) > 0) return; S.bookT = rr(C.wait[0], C.wait[1]); const dark = S.hero === 'fiend' ? rnd() < 0.5 : S.realm > 0 && rnd() < (S.dark ? 0.55 : C.dark), L = (dark ? DARK : BOOKS).filter((k) => S.arts[k] === undefined || S.arts[k] < 14); if (!L.length) return;
-      const id = L[Math.floor(rnd() * L.length)], q = scatter(S, 13, 24, S.gems ? S.gems.L : []); let rank = clamp(Math.round((S.realm / LAST) * 13 + rr(-1.4, 1.9)), 0, 14); if (S.arts[id] !== undefined) rank = Math.min(14, Math.max(rank, S.arts[id] + 1)); S.book = { id, rank, dark, x: q[0], z: q[1], t: 0 }; ev(S, 'book', S.book); return; }
+    if (!B) { if ((S.bookT -= dt) > 0) return; S.bookT = rr(C.wait[0], C.wait[1]); const L = BOOKS.filter((k) => S.arts[k] === undefined || S.arts[k] < 14); if (!L.length) return;
+      const id = L[Math.floor(rnd() * L.length)], q = scatter(S, 13, 24, S.gems ? S.gems.L : []); let rank = clamp(Math.round((S.realm / LAST) * 13 + rr(-1.4, 1.9)), 0, 14); if (S.arts[id] !== undefined) rank = Math.min(14, Math.max(rank, S.arts[id] + 1)); S.book = { id, rank, x: q[0], z: q[1], t: 0 }; ev(S, 'book', S.book); return; }
     B.t += dt; if (B.t > C.stay) { ev(S, 'bookGone', B); S.book = null; return; }
     if (B.t > 0.6 && hyp(B.x - p.x, B.z - p.z) < C.r && !S.dis && !(S.strike && S.strike.spot) && S.hold <= 0) { S.found = B; S.book = null; S.resume = S.phase; S.phase = 'book'; ev(S, 'found', B); }
   }
   /** You've read the first page. Do you go on? */
   N.study = function (S, yes) {
     const B = S.found; S.found = null; S.phase = S.resume || 'play'; S.ease = 0.5; S.p.inv = Math.max(S.p.inv, 0.8); if (!B || !yes) { ev(S, 'left', B); return; }
-    const first = B.dark && !S.dark; S.arts[B.id] = B.rank; if (B.dark) S.dark++; recalc(S); S.p.ch = S.stat.dashes; ev(S, 'learnt', { id: B.id, rank: B.rank, dark: B.dark, first }); if (first) { shock(S, S.p.x, S.p.z, 12, 3, 'fall'); shove(S, 20, 20); }
+    S.arts[B.id] = B.rank; recalc(S); S.p.ch = S.stat.dashes; ev(S, 'learnt', { id: B.id, rank: B.rank });
   };
 
   /* ------------------------------ first steps ----------------------- */
