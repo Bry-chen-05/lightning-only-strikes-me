@@ -10,32 +10,57 @@
 
   /* ------------------------------ palettes -------------------------- */
   const lin = (h) => [16, 8, 0].map((s) => Math.pow(((h >> s) & 255) / 255, 2.2));
-  const PAL = [ // the five realms: before dawn, at dusk, at night, among the stars, and under a sky of black and molten gold. Then the storm, the title, the last storm, and what's behind it
+  const REALM = [ // a sky for every realm. The mortal world has its days and nights
     { lit: 0xa9b6bb, shd: 0x34485a, deep: 0x0a121c, fog: 0x7d8f9b, sky: 0x3a5064, sunc: 0xffe9c8, glow: 0x6fe4ff, sun: [-0.55, 0.60, -0.58] },
     { lit: 0xc58a72, shd: 0x47304a, deep: 0x120b18, fog: 0x8d5a58, sky: 0x47304f, sunc: 0xff8a45, glow: 0x8ee2ff, sun: [0.60, 0.52, -0.60] },
     { lit: 0x7285b8, shd: 0x1b2344, deep: 0x04050d, fog: 0x35416e, sky: 0x121833, sunc: 0xd9e4ff, glow: 0xa9b6ff, sun: [-0.35, 0.66, -0.66] },
     { lit: 0x8a78cc, shd: 0x2a1a5c, deep: 0x060318, fog: 0x46348a, sky: 0x1a1044, sunc: 0xe4ddff, glow: 0xb4d4ff, sun: [0.45, 0.62, -0.62], far: [1, 0, 0] },
+    { lit: 0xb08a92, shd: 0x33203c, deep: 0x0b0510, fog: 0x6e4c5c, sky: 0x2c1a34, sunc: 0xffc98a, glow: 0xffd8b0, sun: [-0.42, 0.58, -0.68], far: [0.5, 0, 0] },
+    // the spirit world is lit from underneath, by whatever it is that grows down there
+    { lit: 0x7fb8a4, shd: 0x1d4a4c, deep: 0x03140f, fog: 0x4f8a80, sky: 0x1d4a50, sunc: 0xd8ffe6, glow: 0x8dffd8, sun: [-0.5, 0.62, -0.6], far: [0, 0, 1] },
+    { lit: 0x86a8c8, shd: 0x1c3560, deep: 0x030c1c, fog: 0x44709a, sky: 0x16305a, sunc: 0xdff2ff, glow: 0x8fecff, sun: [0.45, 0.62, -0.62], far: [0.4, 0, 1.1] },
+    { lit: 0xe09a6a, shd: 0x6a2230, deep: 0x1c0406, fog: 0xb05a48, sky: 0x6a2430, sunc: 0xffb060, glow: 0xffe08a, sun: [0.60, 0.50, -0.62], far: [0, 0.8, 0] },
+    { lit: 0xa890d0, shd: 0x3a1f66, deep: 0x0a0318, fog: 0x6a4a98, sky: 0x2c1658, sunc: 0xffe2a8, glow: 0xe6c4ff, sun: [-0.35, 0.66, -0.66], far: [0.7, 0, 0.5] },
+    // the immortal world is in daylight
+    { lit: 0xc9cbc2, shd: 0x5f82ac, deep: 0x1c5496, fog: 0x9db0c4, sky: 0x6296c8, sunc: 0xfff2d0, glow: 0x74dcff, sun: [-0.45, 0.70, -0.55] },
+    { lit: 0xd6bc8a, shd: 0x7c6c84, deep: 0x2a5488, fog: 0xbfa680, sky: 0x8a90a8, sunc: 0xffe2a0, glow: 0x7ce0ff, sun: [0.55, 0.60, -0.58] },
+    { lit: 0xa9c4d8, shd: 0x40699e, deep: 0x0a2c66, fog: 0x7a9dc2, sky: 0x3f70b0, sunc: 0xf0faff, glow: 0xb0f4ff, sun: [-0.30, 0.74, -0.60] },
+    { lit: 0xdcb062, shd: 0x8a4a34, deep: 0x461a0c, fog: 0xc0904e, sky: 0x9a6a44, sunc: 0xffe0a0, glow: 0xfff2c0, sun: [0.45, 0.62, -0.62], far: [0, 0.5, 0] },
+    { lit: 0xdca2ac, shd: 0x7a4c86, deep: 0x2c1e56, fog: 0xb8809c, sky: 0x80508c, sunc: 0xffe0d0, glow: 0xffe6f4, sun: [-0.55, 0.58, -0.60] },
+    { lit: 0x86a4dc, shd: 0x26418a, deep: 0x06123e, fog: 0x4f73b8, sky: 0x203c8c, sunc: 0xe8f0ff, glow: 0xc4e6ff, sun: [0.35, 0.68, -0.64], far: [0.9, 0, 0] },
+    { lit: 0xbe98be, shd: 0x523270, deep: 0x15082c, fog: 0x8a6696, sky: 0x4a2c68, sunc: 0xffd8a0, glow: 0xffe2b4, sun: [-0.42, 0.58, -0.68], far: [0.6, 0.35, 0] },
+    { lit: 0xa09a8c, shd: 0x443f40, deep: 0x0a0808, fog: 0x6c655c, sky: 0x34302f, sunc: 0xfff6e0, glow: 0xffffff, sun: [0.42, 0.60, -0.66], far: [0.4, 0.5, 0.4] },
+    // and the world of the gods hangs over nothing at all
     { lit: 0x96734a, shd: 0x1c1312, deep: 0x050202, fog: 0x553a1d, sky: 0x1c110b, sunc: 0xffd79a, glow: 0xffeccb, sun: [-0.42, 0.58, -0.68], far: [0, 1, 0] },
-    { lit: 0x7d86a3, shd: 0x20263c, deep: 0x05060e, fog: 0x363d55, sky: 0x181d30, sunc: 0x9fb6ff, glow: 0xa2c6ff, sun: [0.2, 0.74, -0.5] },
-    { lit: 0x8b9cc4, shd: 0x1c2748, deep: 0x05070f, fog: 0x2b3860, sky: 0x141b38, sunc: 0xdce6ff, glow: 0x86d8ff, sun: [-0.30, 0.52, -0.80] }, // the title: a clear night with a grudge
-    { lit: 0xa98a68, shd: 0x2c2028, deep: 0x090405, fog: 0x57402f, sky: 0x20161a, sunc: 0xffe0a4, glow: 0xfff0d2, sun: [0.2, 0.74, -0.5], far: [0, 1.25, 0] },
-    { lit: 0xffecd0, shd: 0xc58f72, deep: 0x7fa6cf, fog: 0xf6d6a4, sky: 0x7fa9d8, sunc: 0xfff0c8, glow: 0xffe9b0, sun: [0.10, 0.60, -0.79] }
-  ].map((p) => { const o = { far: [0, 0, 0] }; Object.keys(p).forEach((k) => { o[k] = k === 'far' ? p[k] : k === 'sun' ? G.norm(p[k]) : lin(p[k]); }); return o; });
-  const SKY = { storm: 5, title: 6, last: 7, clear: 8 };
-  for (let r = 0; r < 4; r++) { const o = {}; Object.keys(PAL[r]).forEach((k) => { o[k] = PAL[r][k].map((v, i) => mix(PAL[SKY.storm][k][i], v, k === 'far' ? 0.7 : k === 'sun' || k === 'glow' ? 0.3 : 0.34)); }); PAL.push(o); } // 9 to 12: a storm keeps some of the colour of the realm it breaks over
+    { lit: 0xb0604a, shd: 0x2c1014, deep: 0x0a0203, fog: 0x6a2c20, sky: 0x280c0c, sunc: 0xffb078, glow: 0xffd4a0, sun: [0.5, 0.56, -0.66], far: [0.3, 1.25, 0] },
+    { lit: 0xb8ace0, shd: 0x382870, deep: 0x060214, fog: 0x6c5ca8, sky: 0x201448, sunc: 0xf4eeff, glow: 0xf0e8ff, sun: [-0.30, 0.66, -0.68], far: [1.6, 0, 0] },
+    { lit: 0xa48452, shd: 0x181018, deep: 0x030104, fog: 0x5a4022, sky: 0x140c10, sunc: 0xfff0c8, glow: 0xfff4dc, sun: [0.2, 0.68, -0.70], far: [1.2, 1.2, 0] }
+  ], NAMED = {
+    storm: { lit: 0x7d86a3, shd: 0x20263c, deep: 0x05060e, fog: 0x363d55, sky: 0x181d30, sunc: 0x9fb6ff, glow: 0xa2c6ff, sun: [0.2, 0.74, -0.5] },
+    title: { lit: 0x8b9cc4, shd: 0x1c2748, deep: 0x05070f, fog: 0x2b3860, sky: 0x141b38, sunc: 0xdce6ff, glow: 0x86d8ff, sun: [-0.30, 0.52, -0.80] }, // a clear night with a grudge
+    last: { lit: 0xa98a68, shd: 0x2c2028, deep: 0x090405, fog: 0x57402f, sky: 0x20161a, sunc: 0xffe0a4, glow: 0xfff0d2, sun: [0.2, 0.74, -0.5], far: [0, 1.25, 0] },
+    clear: { lit: 0xffecd0, shd: 0xc58f72, deep: 0x7fa6cf, fog: 0xf6d6a4, sky: 0x7fa9d8, sunc: 0xfff0c8, glow: 0xffe9b0, sun: [0.10, 0.60, -0.79] },
+    fall: { lit: 0xb8303a, shd: 0x26060e, deep: 0x080103, fog: 0x7a1420, sky: 0x3a0810, sunc: 0xff7a4a, glow: 0xff6a4a, sun: [0.10, 0.60, -0.79], far: [0, 1.5, 0] } // what's up there if you came by the other road
+  };
+  const load = (p) => { const o = { far: [0, 0, 0] }; Object.keys(p).forEach((k) => { o[k] = k === 'far' ? p[k] : k === 'sun' ? G.norm(p[k]) : lin(p[k]); }); return o; }, PAL = REALM.map(load).map((p, r) => { if (r > 8 && r < 17) p.lit = p.lit.map((v) => v * 0.80); return p; }), SKY = {}; Object.keys(NAMED).forEach((k) => { SKY[k] = load(NAMED[k]); });
+  const STORM = PAL.map((p) => { const o = {}; Object.keys(p).forEach((k) => { o[k] = p[k].map((v, i) => mix(SKY.storm[k][i], v, k === 'far' ? 0.7 : k === 'sun' || k === 'glow' ? 0.3 : 0.34)); }); return o; }); // a storm keeps some of the colour of the realm it breaks over
+  /** The same sky with blood in it, for those who took the other road. */
+  const RED0 = { lit: lin(0xa8483c), shd: lin(0x2a0a14), deep: lin(0x080103), fog: lin(0x5a1c1c), sky: lin(0x240a10), sunc: lin(0xff9a70), glow: lin(0xff5a48) }, REDK = { lit: 0.5, shd: 0.62, deep: 0.7, fog: 0.58, sky: 0.6, sunc: 0.5, glow: 0.85 }, stained = new Map();
+  const stain = (p) => { let o = stained.get(p); if (!o) { o = {}; Object.keys(p).forEach((k) => { o[k] = RED0[k] ? p[k].map((v, i) => mix(v, RED0[k][i], REDK[k])) : k === 'far' ? [p.far[0] * 0.5, p.far[1] * 0.6 + 0.55, 0] : p[k].slice(); }); stained.set(p, o); } return o; };
   const pal = JSON.parse(JSON.stringify(PAL[0]));
   const KEYS = ['lit', 'shd', 'deep', 'fog', 'sky', 'sunc', 'glow', 'sun', 'far'];
   V.pal = pal;
   const GOLD = [1.0, 0.66, 0.20], INK = [0.012, 0.013, 0.02], RED = [1.0, 0.10, 0.05], WHITE = [1, 1, 1], PAPER = [0.86, 0.80, 0.67];
   const KC = (V.KC = { ring: GOLD, fork: [0.52, 0.24, 1.0], lance: [0.25, 0.78, 1.0], eight: [1.0, 0.20, 0.06] }), KN = { ring: 0, fork: 1, lance: 2, eight: 3 }; // one colour and one number for each shape
-  const DUSK = [0.46, 0.20, 1.0], SOUL = [0.60, 0.26, 1.0], PINK = [1.0, 0.36, 0.52], SPARK = [1.0, 0.90, 0.42];
-  /** What trails behind each of the five: what colour their line runs to, what flutters off them, and where it's tied on. */
+  const DUSK = [0.46, 0.20, 1.0], SOUL = [0.60, 0.26, 1.0], PINK = [1.0, 0.36, 0.52], SPARK = [1.0, 0.90, 0.42], GORE = [1.0, 0.07, 0.05], JADE = [0.30, 1.0, 0.62], TIER = [[1, 0.72, 0.20], [0.36, 0.52, 1], [1, 0.44, 0.14], [0.22, 0.82, 1], [1, 0.94, 0.78]];
+  /** What trails behind each of the six: what colour their line runs to, what flutters off them, and where it's tied on. */
   const WEAR = {
     sword: { line: null, a: [0.80, 0.05, 0.03], at: [[0.09, 1.02, -0.14], [-0.09, 1.02, -0.14]] },
     shade: { line: DUSK, a: [0.26, 0.08, 0.66], at: [[0.16, 1.34, -0.24], [-0.16, 1.34, -0.24]] },
     bell: { line: [1.0, 0.58, 0.22], a: [0.80, 0.30, 0.05], at: [[0.34, 0.86, -0.34], [-0.34, 0.86, -0.34]] },
     bloom: { line: PINK, a: [0.275, 0.716, 0.479], at: [[0.72, 0.70, -0.44], [-0.86, 0.605, -0.46]] },
-    storm: { line: SPARK, a: [0.87, 0.47, 0.05], at: [[0.72, 0.14, -1.94], [-0.72, 0.14, -1.94]] }
+    storm: { line: SPARK, a: [0.87, 0.47, 0.05], at: [[0.72, 0.14, -1.94], [-0.72, 0.14, -1.94]] },
+    fiend: { line: GORE, a: [0.62, 0.01, 0.02], at: [[0.12, 1.02, -0.16], [-0.12, 1.02, -0.16]] }
   };
   const lineC = (S) => { const c = pal.glow, t = WEAR[S.hero].line; return t ? [mix(c[0], t[0], 0.62), mix(c[1], t[1], 0.62), mix(c[2], t[2], 0.62)] : c; };
 
@@ -53,18 +78,20 @@
     // the sea: a grid that is fine near you and coarse at the horizon
     const K = lite ? 130 : 230, a = [], ix = []; for (let j = 0; j <= K; j++) for (let i = 0; i <= K; i++) a.push((i / K) * 2 - 1, (j / K) * 2 - 1); for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const p = j * (K + 1) + i; ix.push(p, p + K + 1, p + 1, p + 1, p + K + 1, p + K + 2); }
     sea = { va: gl.createVertexArray(), n: ix.length }; gl.bindVertexArray(sea.va); let b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); b = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ix), gl.STATIC_DRAW);
-    const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; G.coarse = lite ? 1.5 : 1; /* a phone draws a hundred ghosts an inch tall: carve those a little rougher, never the five */ mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 8); mk('chief', 12); mk('sword', 170); G.coarse = 1; mk('bell', 4); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); KM = [MS.imp, MS.lancer, MS.brute, MS.lamp, MS.drum, MS.chief];
+    const mk = (k, n) => { MS[k] = N.models[k]().done(n); }; G.coarse = lite ? 1.5 : 1; /* a phone draws a hundred ghosts an inch tall: carve those a little rougher, never the five */ mk('imp', 200); mk('lancer', 60); mk('brute', 30); mk('lamp', 50); mk('drum', 24); mk('chief', 12); mk('sword', 170); ['yao', 'bing', 'idol', 'zheng'].forEach((k) => mk(k, 200)); mk('mo', 16); mk('xia', 60); mk('jiang', 60); mk('vajra', 30); mk('dao', 50); mk('marshal', 12); mk('elder', 12); G.coarse = 1; mk('bell', 4); N.models.HOARD.forEach((k) => mk(k, 3)); mk('tome', 2); mk('zhang', 3); HM = {}; N.HEROES.forEach((h) => { mk('h_' + h, 14); HM[h] = MS['h_' + h]; }); // who comes for you: ghosts, spirits, soldiers, idols. And people, if it's you they ought to be afraid of
+    SETS = [['imp', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['yao', 'lancer', 'brute', 'lamp', 'drum', 'chief'], ['bing', 'jiang', 'vajra', 'dao', 'drum', 'marshal'], ['idol', 'jiang', 'vajra', 'dao', 'drum', 'marshal'], ['zheng', 'xia', 'vajra', 'dao', 'drum', 'elder']].map((L) => L.map((k) => MS[k]));
+    CROWD = ['imp', 'lancer', 'brute', 'lamp', 'yao', 'bing', 'idol', 'zheng', 'mo', 'xia', 'jiang', 'vajra', 'dao'].map((k) => MS[k]); CAPS = [MS.chief, MS.marshal, MS.elder]; THINGS = ['drum', 'tome', 'zhang'].concat(N.models.HOARD).map((k) => MS[k]);
     part = pbuf(PMAX); decal = pbuf(300); signs = pbuf(40); stampBuf = pbuf(420, 8); glowS = strip(5200); clothS = strip(900); topS = strip(3600);
     const w = lite ? 512 : 1024; W = [G.target(w, w), G.target(w, w)]; W.n = w; [0, 1].forEach((i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, W[i].b); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); });
   }
-  let KM, HM, decal, signs, stampBuf, glowS, clothS, topS;
+  let SETS, CROWD, CAPS, THINGS, HM, decal, signs, stampBuf, glowS, clothS, topS;
   /** Valleys, kept while they might be wanted: the first one (every life starts there), this one, and the next, built a bit at a time while the fight stands still. */
   let lands = {}, soon = 0, sown = 0;
   function land(list, seed) {
     return lands[seed] || (lands[seed] = { job: N.models.valley(list, seed), L: [], set n(v) { this.L.forEach((o) => { o.n = v; }); }, put(...a) { this.L.forEach((o) => o.put(...a)); }, send() { this.L.forEach((o) => o.send()); }, draw() { this.L.forEach((o) => o.draw()); }, free() { this.L.forEach((o) => o.free()); }, step() { G.coarse = lite ? 1.4 : 1; const o = this.job.step(); G.coarse = 1; if (o) this.L.push(o.done(1)); } });
   }
   V.sow = function (list, seed) { land(list, seed); soon = seed; };
-  V.setPeaks = function (list, seed) { V.peakList = list; V.peakSeed = seed; soon = 0; const l = land(list, seed); while (l.job.more()) l.step(); Object.keys(lands).forEach((k) => { if (+k !== 1 && +k !== seed && +k !== seed + 1) { lands[k].free(); delete lands[k]; } }); MS.peaks = l; if (seed <= N.LAST) V.sow(N.peaks(seed + 1), seed + 1); };
+  V.setPeaks = function (list, seed) { V.peakList = list; V.peakSeed = seed; soon = 0; const l = land(list, seed); while (l.job.more()) l.step(); Object.keys(lands).forEach((k) => { if (+k !== 1 && +k !== seed && +k !== seed + 1) { lands[k].free(); delete lands[k]; } }); MS.peaks = l; if (seed < N.WORLD.length) V.sow(N.peaks(seed + 1), seed + 1); };
 
   /** Instanced quads: particles, ground marks, wake stamps. */
   function pbuf(cap, stride) {
@@ -223,13 +250,15 @@
   V.shake = shake;
 
   /** A ghost comes apart: ink, splinters of mask, and the years it was keeping. */
+  /** What they're made of, and how much of it stays on the clouds. */
+  const STUFF = [[INK, 1], [[0.01, 0.10, 0.08], 0.7], [[0.62, 0.42, 0.13], 0.16], [[0.55, 0.26, 0.05], 0.45], [[0.34, 0.012, 0.02], 0.7]];
   function burst(x, z, k, how, crowd, dx, dz) {
-    const big = k === 2 || k > 3, q = clamp(1.25 - crowd * 0.018, 0.35, 1), n = Math.round((big ? 26 : 8) * q), y = big ? 1.4 : 0.9;
+    const [INK, wet] = STUFF[V.folk || 0], big = k === 2 || k > 3, q = clamp(1.25 - crowd * 0.018, 0.35, 1), n = Math.round((big ? 26 : 8) * q), y = big ? 1.4 : 0.9;
     for (let i = 0; i < n; i++) { const a = R() * TAU, s = rr(2, big ? 13 : 9); puff(x, y, z, rr(0.07, big ? 0.26 : 0.17), Math.cos(a) * s + dx * 4, rr(2, big ? 13 : 9), Math.sin(a) * s + dz * 4, 0, INK, 1.4, { g: 27 }); }
     puff(x, y + 0.2, z, big ? 2.6 : 1.25, 0, 0.6, 0, 6, INK, big ? 0.55 : 0.38, { grow: big ? 5 : 3.4 }); if (big) puff(x, y, z, 1.6, 0, 1, 0, 6, INK, 0.7, { grow: 7 });
     for (let i = 0; i < (big ? 7 : 2); i++) puff(x, y + 0.5, z, rr(0.13, big ? 0.34 : 0.22), rr(-5, 5), rr(4, 10), rr(-5, 5), 5, k === 4 ? [0.4, 0.12, 0.05] : [0.86, 0.82, 0.72], rr(0.5, 0.95), { g: 22, spin: rr(-14, 14) });
     puff(x, y, z, big ? 3.4 : 1.7, 0, 0, 0, 7, pal.glow, 0.16, { k: how === 'sweep' ? 0.5 : 1.8 }); spark(x, y, z, big ? 12 : Math.round(4 * q), 11, pal.glow);
-    stamp(x, z, big ? 3.6 : 1.7, 0.5, big ? 1.5 : 1.05, 0.5);
+    stamp(x, z, big ? 3.6 : 1.7, 0.5, (big ? 1.5 : 1.05) * wet, 0.5);
     if (how !== 'sweep') { const m = big ? 9 : 1 + (R() < 0.4 * q ? 1 : 0); for (let i = 0; i < m; i++) { const a = R() * TAU, s = rr(3, 8); puff(x, y + 0.3, z, rr(0.20, 0.30), Math.cos(a) * s, rr(2, 6), Math.sin(a) * s, 4, GOLD, 4, { a: rr(0.16, 0.42), k: 1 }); } }
   }
 
@@ -261,15 +290,15 @@
         light(0, e.x, 5, e.z, 2.4 + big * 1.6, cool); stamp(e.x, e.z, 4.6, 2, 0, 1.6); shake(e.dodged ? 0.42 + big * 0.4 : 0.85); fx.kz = 1; fx.dim = n || !e.dodged ? 0.20 : 0.45; fx.inv = fx.calm ? 0 : 1; fx.invT = 0; fx.invK = e.perfect || n >= 8 ? 2 : n ? 1 : 0; if (fx.calm) fx.flash = 0.12; fx.chroma = 0.012 + big * 0.012;
         for (let i = 0; i < 26; i++) { const a = R() * TAU, s = rr(4, 17); puff(e.x, 0.4, e.z, rr(0.5, 1.2), Math.cos(a) * s, rr(0, 5), Math.sin(a) * s, 2, [0.7, 0.75, 0.8], rr(0.4, 0.9), { grow: 2.6, a: 0.55, drag: 4 }); } spark(e.x, 0.6, e.z, 34, 21, c, 5); puff(e.x, 0.5, e.z, 1, 0, 0, 0, 11, c, 0.45, { grow: 21, a: 0.15, k: 2.4 }); puff(e.x, 1.5, e.z, 5, 0, 0, 0, 7, c, 0.2, { k: 0.8 });
         { const T = e.trail; let j = T.length - 1; while (j > 0 && T[j].s > e.s) j--; const q = T[j]; if (q && e.dodged && Math.hypot(q.x - e.x, q.z - e.z) > 1.5) bolt([e.x, 0.8, e.z], [q.x, 0.9, q.z], 0.34, 0.3, c, { k: 4.4, amp: 0.9, n: 12, forks: 1 }); } // from where it landed, into your line
-        cast(e, S); fuse(e.trail, e.s, e.dur, g, S.hold); if (e.ghost) fuse(e.ghost, 0, e.dur, GOLD, S.hold); if (e.soul) fuse(e.soul, 0, e.dur, SOUL, S.hold); e.loops.forEach((L) => { if (L.v) { flats.push({ v: L.v, t: 0, L }); bolt([L.x + rr(-4, 4), 40, L.z - 10], [L.x, 0, L.z], 0.6, 0.3, GOLD, { k: 4, amp: 2.4, n: 20, forks: 3, delay: S.hold }); } }); break;
+        cast(e, S); if (e.sprout) e.sprout.forEach(([a, b], i) => bolt([a.x, 1.2, a.z], [b.x, 1.2, b.z], 0.22, 0.32, KC.fork, { k: 4.6, amp: 1.2, n: 10, forks: 1, delay: S.hold + 0.06 + i * 0.012 })); fuse(e.trail, e.s, e.dur, g, S.hold); if (e.ghost) fuse(e.ghost, 0, e.dur, GOLD, S.hold); if (e.soul) fuse(e.soul, 0, e.dur, SOUL, S.hold); e.loops.forEach((L) => { if (L.v) { flats.push({ v: L.v, t: 0, L }); bolt([L.x + rr(-4, 4), 40, L.z - 10], [L.x, 0, L.z], 0.6, 0.3, GOLD, { k: 4, amp: 2.4, n: 20, forks: 3, delay: S.hold }); } }); break;
       }
       case 'kill': case 'hit': {
         const f = e.f, h = e.how; if (h === 'ring') bolt([f.x + rr(-2.5, 2.5), 17, f.z - 6], [f.x, 0.8, f.z], 0.24, 0.2, GOLD, { k: 3, amp: 1.4, n: 9 }); else if (h === 'band') { const c = f.chief; bolt([c.x, 1.6, c.z], [f.x, 1.1, f.z], 0.17, 0.2, V.sealC || GOLD, { k: 3.4, amp: 0.9, n: 8 }); } else if (h === 'line' && R() < 0.5) bolt([f.x + rr(-1.5, 1.5), 9, f.z - 3], [f.x, 0.8, f.z], 0.15, 0.14, g, { k: 2.4, amp: 0.8, n: 7 });
         V.lastHit = { x: f.x, z: f.z }; shake(f.k === 2 || f.k > 3 ? 0.6 : 0.2 + Math.min(0.25, V.chain * 0.012)); V.chain++;
-        if (e.t === 'kill') { corpses.push({ x: f.x, z: f.z, yaw: f.yaw, k: f.k, ph: f.ph, t: 0 }); const dx = f.x - p.x, dz = f.z - p.z, l = Math.hypot(dx, dz) || 1; burst(f.x, f.z, f.k, h, V.chain, dx / l, dz / l); if (f.k > 3) { V.sealC = KC[(e.f.walk || 'ring')]; light(0, f.x, 4, f.z, 6, g); fx.dim = 0.2; fx.flash = 0.10; fx.chroma = 0.02; puff(f.x, 1, f.z, 1, 0, 0, 0, 11, g, 0.7, { grow: 24, a: 0.3, k: 2.4 }); } } else spark(f.x, 1.6, f.z, 9, 11, WHITE, 4);
+        if (e.t === 'kill') { corpses.push({ x: f.x, z: f.z, yaw: f.yaw, k: f.k, m: f.m, ph: f.ph, t: 0 }); const dx = f.x - p.x, dz = f.z - p.z, l = Math.hypot(dx, dz) || 1; burst(f.x, f.z, f.k, h, V.chain, dx / l, dz / l); if (f.k > 3) { V.sealC = KC[(e.f.walk || 'ring')]; light(0, f.x, 4, f.z, 6, g); fx.dim = 0.2; fx.flash = 0.10; fx.chroma = 0.02; puff(f.x, 1, f.z, 1, 0, 0, 0, 11, g, 0.7, { grow: 24, a: 0.3, k: 2.4 }); } } else spark(f.x, 1.6, f.z, 9, 11, WHITE, 4);
         break;
       }
-      case 'sweep': corpses.push({ x: e.f.x, z: e.f.z, yaw: e.f.yaw, k: e.f.k, ph: e.f.ph, t: 0 }); burst(e.f.x, e.f.z, e.f.k, 'sweep', S.foes.length, 0, 0); break;
+      case 'sweep': corpses.push({ x: e.f.x, z: e.f.z, yaw: e.f.yaw, k: e.f.k, m: e.f.m, ph: e.f.ph, t: 0 }); burst(e.f.x, e.f.z, e.f.k, 'sweep', S.foes.length, 0, 0); break;
       case 'tally': V.chain = 0; break;
       case 'live': fx.live = 1; puff(p.x, 1.2, p.z, 0.8, 0, 0, 0, 8, GOLD, 0.4, { grow: 9, k: 2.4 }); spark(p.x, 1.2, p.z, 18, 13, GOLD, 5); break;
       case 'hurt': fx.hurt = 1; shake(0.75); fx.chroma = 0.03; for (let i = 0; i < 16; i++) { const a = R() * TAU; puff(p.x, 1.2, p.z, rr(0.08, 0.18), Math.cos(a) * rr(3, 9), rr(3, 9), Math.sin(a) * rr(3, 9), 0, [0.55, 0.02, 0.015], 1.2, { g: 24 }); } puff(p.x, 1.2, p.z, 1, 0, 0, 0, 11, RED, 0.35, { grow: 12, a: 0.3, k: 1.6 }); break;
@@ -282,11 +311,14 @@
       case 'col': { const c = e.mine ? GOLD : [0.72, 0.42, 1]; bolt([e.x + rr(-3, 3), 40, e.z - 10], [e.x, 0, e.z], 0.5 + e.r * 0.12, 0.28, c, { k: 4, amp: 1.8, n: 20, forks: 2 }); light(1, e.x, 3, e.z, 3, c); stamp(e.x, e.z, e.r * 1.25, 1.5, 0, 1.1); shake(0.32); puff(e.x, 0.5, e.z, e.r * 0.4, 0, 0, 0, 11, c, 0.35, { grow: e.r * 3, a: 0.2, k: 2 }); spark(e.x, 0.6, e.z, 14, 13, c); for (let i = 0; i < 8; i++) { const a = R() * TAU; puff(e.x, 0.3, e.z, 0.8, Math.cos(a) * 8, rr(1, 5), Math.sin(a) * 8, 2, [0.6, 0.62, 0.7], 0.6, { grow: 2.4, a: 0.5, drag: 3 }); } break; }
       case 'cast': spark(e.f.x, 2.4, e.f.z, 10, 9, g); puff(e.f.x, 2.4, e.f.z, 1.6, 0, 0, 0, 8, g, 0.4, { grow: 5, k: 2 }); break;
       case 'borrow': fx.inv = 1; fx.invT = 0; fx.invK = 3; shake(0.8); puff(p.x, 1, p.z, 1, 0, 0, 0, 11, RED, 1, { grow: 30, a: 0.5, k: 2.6 }); puff(p.x, 1.4, p.z, 6, 0, 0, 0, 7, RED, 0.6, { k: 2 }); break;
-      case 'trib': V.cut('omen', 2.1); shake(0.7); break;
+      case 'trib': V.cut('omen', 2.1); shake(0.7); V.gone = []; break;
+      case 'verse': V.vt = 0; V.glyph(e.x, e.z, e.k, 3, 13, 1.5, 1.7); if (e.first) { shake(0.25); bolt([e.x + rr(-6, 6), 46, e.z - 14], [e.x, 9, e.z], 0.4, 0.4, KC[e.k], { k: 4, amp: 2.4, n: 20, forks: 4 }); } break;
+      case 'fold': { const F = S.folds; for (let i = 0; i < e.n; i++) { const d = drumAt(S, F.n - F.left - e.n + i), c = e.k ? KC[e.k] : GOLD; bolt([p.x, 1.4, p.z], [d[0], d[1], d[2]], e.k ? 0.5 : 0.3, 0.4, c, { k: 5, amp: 1.2, n: 16, forks: 2, delay: S.hold + i * 0.06 }); V.gone.push({ x: d[0], y: d[1], z: d[2], yaw: d[3], t: -(S.hold + 0.05 + i * 0.06), c }); } if (e.k) { shake(0.8); V.glyph(p.x, p.z, e.k, 2.4, 20, 0.9, 4); pillar(p.x, p.z, KC[e.k], 0.9, 1.1); } break; }
+      case 'rift': case 'crush': case 'titan': case 'slam': case 'awe': case 'seal': case 'dragon': case 'claw': case 'taiji': case 'echo': case 'zap': case 'volley': case 'quake': case 'bite': case 'pyre': case 'phoenix': case 'river': case 'kin': case 'martyr': case 'grown': case 'gem': case 'full': case 'book': case 'bookGone': case 'learnt': wonder(e, S); break;
       case 'blade': case 'swap': case 'gone': case 'dome': case 'domeEnd': case 'shock': case 'clang': case 'sip': case 'drink': case 'beckon': case 'catch': case 'fumble': case 'home': case 'flourish': case 'kready': kay(e, S); break;
-      case 'rise': if (S.realm === N.LAST) { V.up = 0.001; V.cut('ascend', 9); fx.flash = 0.2; shake(0.9); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; bolt([p.x + Math.cos(a) * 16, 40, p.z + Math.sin(a) * 16 - 6], [p.x + Math.cos(a) * 7, 0, p.z + Math.sin(a) * 7], 0.5, 0.5, i % 2 ? WHITE : GOLD, { k: 5, amp: 2.2, n: 20, forks: 3, delay: i * 0.05 }); } puff(p.x, 1, p.z, 1, 0, 0, 0, 11, GOLD, 1.8, { grow: 40, a: 0.4, k: 3 }); light(0, p.x, 5, p.z, 5, GOLD); break; }
-        V.cut('rise', 3.1); puff(p.x, 1, p.z, 1, 0, 0, 0, 11, GOLD, 1.4, { grow: 34, a: 0.4, k: 2.6 }); light(0, p.x, 5, p.z, 5, GOLD); break;
-      case 'realm': V.setPeaks(S.peaks, S.realm + 1); fx.fade = 0.9; fx.fadeC = [1, 0.97, 0.9]; break;
+      case 'rise': if (e.last || e.world) { const c = V.fall ? GORE : GOLD; V.up = 0.001; V.cut('ascend', e.last ? 9 : 4.6); fx.flash = 0.2; shake(0.9); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; bolt([p.x + Math.cos(a) * 16, 40, p.z + Math.sin(a) * 16 - 6], [p.x + Math.cos(a) * 7, 0, p.z + Math.sin(a) * 7], 0.5, 0.5, i % 2 ? WHITE : c, { k: 5, amp: 2.2, n: 20, forks: 3, delay: i * 0.05 }); } puff(p.x, 1, p.z, 1, 0, 0, 0, 11, c, 1.8, { grow: 40, a: 0.4, k: 3 }); light(0, p.x, 5, p.z, 5, c); break; }
+        V.cut('rise', 2.6); pillar(p.x, p.z, GOLD, 2.6, 1.5, true); puff(p.x, 1, p.z, 1, 0, 0, 0, 11, GOLD, 1.4, { grow: 34, a: 0.4, k: 2.6 }); light(0, p.x, 5, p.z, 5, GOLD); break;
+      case 'realm': if (e.world) { V.setPeaks(S.peaks, N.world(e.realm) + 1); fx.fade = 1; fx.fadeC = V.fall ? [0.10, 0, 0.01] : [1, 0.97, 0.9]; S.foes.forEach((f) => { f.m = null; }); look.mode = 'play'; look.dur = 0; look.from = { e: [p.x, 52, p.z + 30], t: [p.x, 1, p.z], fov: 54, roll: 0 }; look.t = 0; look.blend = 1.9; look.x = p.x; look.z = p.z; } breakout(S, e); break;
       case 'pearlOn': puff(p.x, 1.4, p.z, 2.2, 0, 0, 0, 8, GOLD, 0.35, { grow: -4, k: 2.2 }); spark(p.x, 1.4, p.z, 8, 7, GOLD, 4); break;
       case 'pearl': light(1, e.x, 4, e.z, 5, GOLD); shake(0.6); fx.flash = Math.max(fx.flash, 0.08); stamp(e.x, e.z, e.r, 1.8, 0, 2); [[1, 3.4], [0.72, 2.2], [0.4, 3]].forEach(([k, b], i) => puff(e.x, 0.6 + i * 0.3, e.z, 0.8, 0, 0, 0, 11, i === 1 ? WHITE : GOLD, 0.38 + i * 0.06, { grow: e.r * k / 0.38, a: 0.26, k: b })); puff(e.x, 1.4, e.z, 5, 0, 0, 0, 7, GOLD, 0.24, { k: 2.6 }); spark(e.x, 1, e.z, 40, 24, GOLD, 6); for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; puff(e.x + Math.cos(a), 0.5, e.z + Math.sin(a), rr(0.12, 0.2), Math.cos(a) * 20, rr(1, 4), Math.sin(a) * 20, 1, GOLD, 0.45, { k: 6, drag: 2 }); } break;
       case 'lungeSoul': [[0.55, SOUL], [0.18, WHITE]].forEach(([w, c]) => bolt([e.x, 1.3, e.z], [e.x1, 1.1, e.z1], w, 0.3, c, { k: 4.6, amp: 0.35, n: 16 })); puff(e.x1, 1.2, e.z1, 0.8, 0, 0, 0, 11, SOUL, 0.3, { grow: 11, a: 0.25, k: 2.6 }); spark(e.x1, 1.2, e.z1, 14, 14, SOUL, 5); stamp(e.x1, e.z1, 2.6, 1, 0, 1); break;
@@ -300,21 +332,24 @@
       default:
     }
   };
-  /** J, five ways. */
+  /** J, six ways. */
   function jay(e, S) {
     const p = S.p, g = pal.glow, dust = (x, z, n, dx, dz) => { for (let i = 0; i < n; i++) puff(x + rr(-0.7, 0.7), rr(0.1, 1), z + rr(-0.7, 0.7), rr(0.4, 0.9), -dx * rr(1, 6) + rr(-2, 2), rr(0, 2), -dz * rr(1, 6) + rr(-2, 2), 2, [0.75, 0.78, 0.8], rr(0.3, 0.6), { grow: 2, a: 0.5, drag: 3 }); };
     fx.radial = Math.max(fx.radial, 0.05); stamp(e.x, e.z, 2.4, 0.8, 0, 0);
     if (e.who === 'shade') { fx.fov = 0.6; ink(e.x, e.z, 14); ink(p.x, p.z, 10); puff(e.x, 0.6, e.z, 0.6, 0, 0, 0, 11, DUSK, 0.45, { grow: 11, a: 0.25, k: 2.2 }); puff(p.x, 1.4, p.z, 2.6, 0, 0, 0, 7, DUSK, 0.18, { k: 2 }); V.pale = 0.7; return; }
     if (e.who === 'bell') { V.bell = { t: 0, x: e.x, z: e.z }; dust(e.x, e.z, 10, 0, 0); puff(e.x, 0.5, e.z, 1.4, 0, 0, 0, 11, GOLD, 0.28, { grow: 6, a: 0.3, k: 1.8 }); shake(0.22); return; }
     if (e.who === 'bloom') { petals(e.x, e.z, 34, 8, e.dx * 7, e.dz * 7); puff(e.x, 0.8, e.z, 0.8, 0, 0, 0, 11, PINK, 0.4, { grow: 10, a: 0.2, k: 1.6 }); fx.fov = 0.7; return; }
+    if (e.who === 'fiend') { fx.fov = 0.9; V.pale = 0.5; const L = 8.6; for (let i = 0; i < 3; i++) bolt([e.x, 0.9 + i * 0.4, e.z], [e.x + e.dx * L, 0.9 + i * 0.4, e.z + e.dz * L], [0.7, 0.34, 0.12][i], 0.34, i === 2 ? WHITE : GORE, { k: 3.6, amp: 0.5, n: 14 }); gore(e.x, e.z, 18, e.dx * 9, e.dz * 9); puff(e.x, 0.6, e.z, 0.7, 0, 0, 0, 11, GORE, 0.36, { grow: 12, a: 0.25, k: 2 }); return; }
     echoes.push({ x: e.x, z: e.z, yaw: Math.atan2(e.dx, e.dz), roll: 0, t: 0 }); fx.fov = 1; dust(e.x, e.z, 12, e.dx, e.dz); puff(e.x, 0.5, e.z, 0.6, 0, 0, 0, 11, WHITE, 0.3, { grow: 9, a: 0.2, k: 1.2 });
     if (e.who === 'storm') { bolt([e.x, 1, e.z], [e.x + e.dx * 5.4, 1, e.z + e.dz * 5.4], 0.26, 0.24, SPARK, { k: 4, amp: 1.2, n: 12, forks: 2 }); spark(e.x, 1, e.z, 12, 13, SPARK, 5); }
   }
   const ink = (x, z, n) => { for (let i = 0; i < n; i++) { const a = R() * TAU, s = rr(1, 6); puff(x + Math.cos(a) * 0.4, rr(0.3, 2.4), z + Math.sin(a) * 0.4, rr(0.5, 1.2), Math.cos(a) * s, rr(0.5, 4), Math.sin(a) * s, 6, [0.03, 0.012, 0.075], rr(0.3, 0.6), { grow: 2.2, drag: 3 }); } spark(x, 1.2, z, 9, 8, DUSK, 4); };
+  const gore = (x, z, n, vx, vz) => { for (let i = 0; i < n; i++) { const a = R() * TAU, s = rr(1, 7); puff(x + rr(-0.4, 0.4), rr(0.4, 2.2), z + rr(-0.4, 0.4), rr(0.10, 0.24), Math.cos(a) * s + (vx || 0) * rr(0.2, 1), rr(1, 7), Math.sin(a) * s + (vz || 0) * rr(0.2, 1), 0, [0.42, 0.008, 0.012], 1.1, { g: 22 }); } spark(x, 1.2, z, 8, 9, GORE, 4); };
+  const hoop = (x, z, r, c, t, k) => puff(x, 0.6, z, 0.8, 0, 0, 0, 11, c, t, { grow: r / t * 1.08, a: 0.26, k: k || 2.4 });
   const petals = (x, z, n, v, vx, vz) => { for (let i = 0; i < n; i++) { const a = R() * TAU, s = v * rr(0.15, 1); puff(x + rr(-0.4, 0.4), rr(0.4, 2.4), z + rr(-0.4, 0.4), rr(0.11, 0.25), Math.cos(a) * s + (vx || 0) * rr(0.3, 1), rr(-1, 4), Math.sin(a) * s + (vz || 0) * rr(0.3, 1), 5, R() < 0.25 ? [1, 0.84, 0.82] : [1.0, 0.36, 0.48], rr(0.6, 1.3), { g: 3, spin: rr(-8, 8), drag: 1.8 }); } };
-  /** K, five ways, and what comes of it. */
+  /** K, six ways, and what comes of it. */
   function kay(e, S) {
-    const p = S.p, g = pal.glow, hoop = (x, z, r, c, t, k) => puff(x, 0.6, z, 0.8, 0, 0, 0, 11, c, t, { grow: r / t * 1.08, a: 0.26, k: k || 2.4 });
+    const p = S.p, g = pal.glow;
     switch (e.t) {
       case 'blade': V.edge = []; if (e.pass > 1) { fx.radial = 0.07; shake(0.2); } spark(e.x, 1, e.z, 12, 12, WHITE, 5); puff(e.x, 1, e.z, 1.6, 0, 0, 0, 7, WHITE, 0.16, { k: 2.4 }); break;
       case 'catch': V.pale = 0.8; hoop(p.x, p.z, 5, SPARK, 0.3, 2.6); spark(p.x, 1.4, p.z, 16, 15, SPARK, 6); puff(p.x, 1.4, p.z, 3, 0, 0, 0, 8, SPARK, 0.22, { grow: 6, k: 3 }); fx.fov = 0.8; break;
@@ -325,7 +360,7 @@
       case 'gone': ink(e.x, e.z, 12); if (e.boom) { bolt([e.x + rr(-3, 3), 40, e.z - 10], [e.x, 0, e.z], 0.6, 0.3, DUSK, { k: 5, amp: 2, n: 20, forks: 3 }); light(1, e.x, 3, e.z, 4, DUSK); } break;
       case 'dome': V.bell = null; shake(0.7); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); hoop(e.x, e.z, 9, GOLD, 0.5, 3); spark(e.x, 1, e.z, 30, 18, GOLD, 5); break;
       case 'domeEnd': shake(0.8); fx.flash = Math.max(fx.flash, 0.10); light(0, e.x, 4, e.z, 5, GOLD); break;
-      case 'shock': hoop(e.x, e.z, e.r + 0.6, e.how === 'blade' ? WHITE : GOLD, 0.32, 3); hoop(e.x, e.z, e.r * 0.7, WHITE, 0.24, 1.6); stamp(e.x, e.z, e.r * 1.1, 1.2, 0, 0.8); for (let i = 0; i < 14; i++) { const a = R() * TAU, s = e.r * rr(1.6, 3); puff(e.x + Math.cos(a), 0.3, e.z + Math.sin(a), rr(0.5, 1), Math.cos(a) * s, rr(1, 4), Math.sin(a) * s, 2, [0.72, 0.72, 0.74], rr(0.35, 0.7), { grow: 2.4, a: 0.5, drag: 4 }); } break;
+      case 'shock': hoop(e.x, e.z, e.r + 0.6, e.how === 'blade' ? WHITE : e.how === 'fall' ? GORE : e.how === 'gem' ? JADE : GOLD, 0.32, 3); hoop(e.x, e.z, e.r * 0.7, WHITE, 0.24, 1.6); stamp(e.x, e.z, e.r * 1.1, 1.2, 0, 0.8); for (let i = 0; i < 14; i++) { const a = R() * TAU, s = e.r * rr(1.6, 3); puff(e.x + Math.cos(a), 0.3, e.z + Math.sin(a), rr(0.5, 1), Math.cos(a) * s, rr(1, 4), Math.sin(a) * s, 2, [0.72, 0.72, 0.74], rr(0.35, 0.7), { grow: 2.4, a: 0.5, drag: 4 }); } break;
       case 'clang': shake(0.55); V.ring = 1; light(1, e.x, 3, e.z, 3.4, GOLD); spark(e.x, 1.6, e.z, 26, 19, GOLD, 6); hoop(e.x, e.z, e.r, GOLD, 0.34, 3.2); break;
       case 'sip': { const f = e.f, n = Math.min(5, Math.ceil(e.k)); for (let i = 0; i < n; i++) puff(f.x + rr(-0.4, 0.4), rr(0.8, 2), f.z + rr(-0.4, 0.4), rr(0.20, 0.34), rr(-3, 3), rr(2, 6), rr(-3, 3), 4, i % 2 ? GOLD : PINK, 4, { a: rr(0.05, 0.3), k: 1.1 }); puff(f.x, 1.2, f.z, 1.6, 0, 0, 0, 7, PINK, 0.2, { k: 1.6 }); petals(f.x, f.z, 2, 3); stamp(f.x, f.z, 1.4, 0.4, 0, 0.8); break; }
       case 'drink': fuse(e.trail, S.ts, 0.24, PINK, 0); hoop(e.x, e.z, 6, PINK, 0.4); petals(e.x, e.z, 26, 9); light(1, e.x, 3, e.z, 3, PINK); break;
@@ -400,17 +435,17 @@
   /* -------------------------------- frame --------------------------- */
   /** Somebody else is standing there now. */
   V.born = function (S) { const p = S.p; cloth.forEach((c) => { c.on = false; }); echoes = []; V.bell = null; V.mist = 0; V.pale = 0.9; jay({ who: S.hero, x: p.x, z: p.z, dx: p.hx, dz: p.hz }, S); fx.fov = 0; fx.radial = 0; };
-  V.reset = function () { V.up = 0; V.bead = 0; part.n = 0; bolts = []; fuses = []; corpses = []; echoes = []; flats = []; beams = []; burns = []; stamps.length = 0; V.scroll = null; V.child = null; V.bell = null; V.edge = []; V.mist = V.pale = V.rush = 0; cloth.forEach((c) => { c.on = false; }); Object.assign(fx, { inv: 0, flash: 0, shake: 0, hurt: 0, kz: 0, desat: 0, live: 0 }); fx.L.forEach((l) => { l.i = 0; }); };
+  V.reset = function () { V.up = 0; V.bead = 0; pillars = []; drops = []; palms = []; trigs = []; wings = []; V.gone = []; V.fall = false; part.n = 0; bolts = []; fuses = []; corpses = []; echoes = []; flats = []; beams = []; burns = []; stamps.length = 0; V.scroll = null; V.child = null; V.bell = null; V.edge = []; V.mist = V.pale = V.rush = 0; cloth.forEach((c) => { c.on = false; }); Object.assign(fx, { inv: 0, flash: 0, shake: 0, hurt: 0, kz: 0, desat: 0, live: 0 }); fx.L.forEach((l) => { l.i = 0; }); };
   V.wipe = function () { W.forEach((t) => { gl.bindFramebuffer(gl.FRAMEBUFFER, t.b); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); }); };
   /** Straight to a sky, by realm or by name. */
-  V.snapPal = function (r) { KEYS.forEach((k) => { pal[k] = PAL[SKY[r] || r][k].slice(); }); };
+  V.snapPal = function (r) { KEYS.forEach((k) => { pal[k] = (SKY[r] || PAL[r])[k].slice(); }); };
 
   V.big = 1;
   V.draw = function (S, dt, o) {
-    if (!gl || V.lost) return; o = o || {}; if (soon && lands[soon] && (S.phase === 'choose' || S.phase === 'rise') && ++sown % 4 === 0) { lands[soon].step(); if (!lands[soon].job.more()) soon = 0; } const p = S.p, st = S.strike, hold = S.hold > 0 || S.pend > 0; dt = Math.min(dt, 0.05); time += dt * (o.held ? 0.25 : 1);
+    if (!gl || V.lost) return; o = o || {}; if (soon && lands[soon] && (S.phase === 'choose' || S.phase === 'book' || S.phase === 'rise') && ++sown % 4 === 0) { lands[soon].step(); if (!lands[soon].job.more()) soon = 0; } const p = S.p, st = S.strike, hold = S.hold > 0 || S.pend > 0; dt = Math.min(dt, 0.05); time += dt * (o.held ? 0.25 : 1);
     slow += ((hold ? 0.08 : o.held ? 0.15 : 1 - 0.55 * S.fk) - slow) * (hold ? 1 : damp(14, dt)); const fdt = o.still ? 0 : dt * slow;
     // palette eases towards the realm, and towards storm when the drums are out
-    const top = S.realm === N.LAST, want = PAL[look.mode === 'title' ? SKY.title : S.phase === 'trib' ? (top ? SKY.last : S.realm + 9) : S.phase === 'rise' && top ? SKY.clear : S.realm], kq = damp(o.still ? 0 : S.phase === 'rise' ? 2.6 : 1.6, dt); V.up = S.phase === 'rise' && top ? (V.up || 0) + dt : 0; KEYS.forEach((k) => { for (let i = 0; i < 3; i++) pal[k][i] += (want[k][i] - pal[k][i]) * kq; });
+    const top = S.realm === N.LAST, away = S.phase === 'rise' && S.riseN > 4, dark = S.dark > 0 && look.mode !== 'title'; let want = look.mode === 'title' ? SKY.title : S.phase === 'trib' ? (top ? SKY.last : STORM[S.realm]) : away ? (dark && top ? SKY.fall : SKY.clear) : PAL[S.realm]; if (dark && want !== SKY.fall) want = stain(want); const kq = damp(o.still ? 0 : S.phase === 'rise' ? 2.6 : 1.8, dt); V.up = away ? (V.up || 0) + dt : 0; V.fall = dark && top; V.folk = S.dark ? 4 : N.world(S.realm); KEYS.forEach((k) => { for (let i = 0; i < 3; i++) pal[k][i] += (want[k][i] - pal[k][i]) * kq; });
     let ch = 0; if (st && !S.dis && S.phase !== 'rise') { const span = Math.min(4, st.at - st.from); ch = clamp(1 - (st.at - S.beat) / span, 0, 1); ch = ch * ch; } fx.charge += (ch - fx.charge) * damp(ch < fx.charge ? 16 : 9, dt); fx.storm += ((S.phase === 'trib' ? 1 : 0) - fx.storm) * damp(1.6, dt); fx.live += ((p.live > 0 ? 1 : 0) - fx.live) * damp(12, dt);
     fx.shake = Math.max(0, fx.shake - dt * (hold ? 0.4 : 1.9)); fx.kz *= Math.exp(-dt * 11); fx.fov *= Math.exp(-dt * 6); fx.flash *= Math.exp(-dt * 13); fx.chroma *= Math.exp(-dt * 7); fx.radial += ((S.fk > 0.05 ? 0.012 * S.fk : 0) - fx.radial) * damp(8, dt); fx.hurt = Math.max(0, fx.hurt - dt * 1.7); if (!hold && !S.dis) fx.dim += (1 - fx.dim) * damp(5, dt); fx.year *= Math.exp(-dt * 8); fx.fade = Math.max(0, fx.fade - dt * 0.9); if (!hold) fx.L.forEach((l, i) => { l.i *= Math.exp(-dt * (i ? 8 : 6)); });
     // two hard frames, negative then positive, the way a print is struck
@@ -420,14 +455,14 @@
     /* ---- uniforms ---- */
     const L0 = fx.L[0], L1 = fx.L[1], put = (i, a, w) => { U[i] = a[0]; U[i + 1] = a[1]; U[i + 2] = a[2]; U[i + 3] = w; };
     const gw = p.live > 0 || S.phase === 'rise' ? GOLD : pal.glow, sf = 1 - fx.storm * 0.25;
-    U.set(cam.vp, 0); put(16, cam.eye, time); put(20, cam.r, fx.charge); put(24, cam.u, fx.storm); const cut = Math.abs(fx.x) > 0.6 ? 1 : 0, dm = fx.dim; put(28, cam.f, cut); put(32, [p.x, 1.5, p.z], p.live); put(36, pal.sun, pal.far[0]); put(40, pal.lit.map((v) => v * sf * dm), pal.far[1]); put(44, pal.shd.map((v) => v * dm), 0); put(48, pal.deep, 0); put(52, look.mode === 'scroll' ? PAPER : pal.fog.map((v) => v * dm), look.mode === 'title' ? 58 : look.mode === 'scroll' ? Math.max(40, cam.eye[1] * 0.88) : 66); put(56, pal.sky.map((v) => v * dm), 0); put(60, pal.sunc, 0); put(64, pal.glow, 0); put(68, [L0.x, L0.y, L0.z], L0.i); put(72, L0.c, 0); const idle = L1.i < 0.6; put(76, idle ? [p.x, 1.2, p.z] : [L1.x, L1.y, L1.z], idle ? 0.55 + fx.charge * 0.9 + fx.live : L1.i); put(80, idle ? gw : L1.c, 0); put(84, [C.arena, 1 / 132, 0], sf * dm);
+    U.set(cam.vp, 0); put(16, cam.eye, time); put(20, cam.r, fx.charge); put(24, cam.u, fx.storm); const cut = Math.abs(fx.x) > 0.6 ? 1 : 0, dm = fx.dim; put(28, cam.f, cut); put(32, [p.x, 1.5, p.z], p.live); put(36, pal.sun, pal.far[0]); put(40, pal.lit.map((v) => v * sf * dm), pal.far[1]); put(44, pal.shd.map((v) => v * dm), pal.far[2]); put(48, pal.deep, 0); put(52, look.mode === 'scroll' ? PAPER : pal.fog.map((v) => v * dm), look.mode === 'title' ? 58 : look.mode === 'scroll' ? Math.max(40, cam.eye[1] * 0.88) : 66); put(56, pal.sky.map((v) => v * dm), 0); put(60, pal.sunc, 0); put(64, pal.glow, 0); put(68, [L0.x, L0.y, L0.z], L0.i); put(72, L0.c, 0); const idle = L1.i < 0.6; put(76, idle ? [p.x, 1.2, p.z] : [L1.x, L1.y, L1.z], idle ? 0.55 + fx.charge * 0.9 + fx.live : L1.i); put(80, idle ? gw : L1.c, 0); put(84, [C.arena, 1 / 132, 0], sf * dm);
     gl.bindBuffer(gl.UNIFORM_BUFFER, ubo); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, U);
 
     /* ---- gather ---- */
     decal.n = signs.n = 0; const dq = (x, z, r, ty, c, a, k, y) => { if (decal.n >= decal.cap) return; const d = decal.data, i = decal.n++ * 20; d.fill(0, i, i + 20); d[i] = x; d[i + 1] = y || 0.25; d[i + 2] = z; d[i + 3] = r; d[i + 8] = c[0]; d[i + 9] = c[1]; d[i + 10] = c[2]; d[i + 11] = a || 0; d[i + 12] = ty; d[i + 14] = k; };
     [glowS, clothS, topS].forEach((b) => { b.n = 0; b.o = 0; }); Object.keys(MS).forEach((k) => { MS[k].n = 0; });
     if (MS.peaks) MS.peaks.put(0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1);
-    foes(S, fdt, dq); hero(S, dt, fdt, dq, o); arts(S, dt, fdt, dq); trails(S, dt); drawBolts(hold ? dt * 0.35 : fdt); drawFuses(hold ? dt : fdt); drawBeams(hold ? dt : fdt); drawBurns(hold ? dt : fdt); rings(S, dt, fdt); reading(S, dt, dq); grounds(S, fdt, dq); marks(S, dq); if (V.up) ascend(S, dt); if (V.scroll) painting(dt); if (V.child) kid(V.child, dq);
+    foes(S, fdt, dq); hero(S, dt, fdt, dq, o); arts(S, dt, fdt, dq); trails(S, dt); drawBolts(hold ? dt * 0.35 : fdt); drawFuses(hold ? dt : fdt); drawBeams(hold ? dt : fdt); drawBurns(hold ? dt : fdt); rings(S, dt, fdt); reading(S, dt, dq); grounds(S, fdt, dq); relics(S, dt, fdt, dq); marks(S, dq); if (V.up) ascend(S, dt); if (V.scroll) painting(dt); if (V.child) kid(V.child, dq);
 
     /* ---- the wake ---- */
     if (!o.still) wake(fdt, dt);
@@ -440,8 +475,8 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); use('part'); decal.send(); decal.draw();
     gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
     const su = PG.solid.u; use('solid'); gl.uniform1f(su.uHull, 0); gl.uniform1f(su.uGrow, 1); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uCut, look.mode === 'play' ? 1 : 0); gl.uniform1f(su.uDuck, look.duck < 0.01 ? 0 : look.duck); look.sink += (1 - S.land - look.sink) * damp(3.2, dt); gl.uniform1f(su.uSink, look.sink < 0.002 ? 0 : look.sink); if (MS.peaks && look.sink < 0.97) { MS.peaks.send(); MS.peaks.draw(); } gl.uniform1f(su.uCut, 0); gl.uniform1f(su.uDuck, 0); gl.uniform1f(su.uSink, 0);
-    gl.uniform1f(su.uLean, look.lean); gl.uniform1f(su.uSway, 1); KM.forEach((m, i) => { if (i < 4) { m.send(); m.draw(); } }); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); MS.drum.send(); MS.drum.draw(); gl.uniform1f(su.uSway, 0.6); gl.uniform1f(su.uLean, look.lean); MS.chief.send(); MS.chief.draw(); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); MS.sword.send(); MS.sword.draw(); gl.uniform1f(su.uLean, look.lean); gl.uniform1f(su.uGrow, 1 + fx.charge * 0.4 + fx.live * 1.8); us((m) => { m.send(); m.draw(); }); gl.uniform1f(su.uGrow, 1); MS.bell.send(); MS.bell.draw();
-    gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); const px = (look.mode === 'play' ? 1.15 : 1.5) * Math.max(1, T.h / 900) * 2 * cam.tany / T.h; gl.uniform1f(su.uHull, px); us((m) => m.draw()); gl.uniform1f(su.uSway, 1); KM.forEach((m, i) => { if (i < 4) m.draw(); }); gl.uniform1f(su.uSway, 0.6); MS.chief.draw(); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); if (MS.peaks && look.sink < 0.97) { gl.uniform1f(su.uCut, look.mode === 'play' ? 1 : 0); gl.uniform1f(su.uDuck, look.duck < 0.01 ? 0 : look.duck); gl.uniform1f(su.uSink, look.sink < 0.002 ? 0 : look.sink); MS.peaks.draw(); gl.uniform1f(su.uCut, 0); gl.uniform1f(su.uDuck, 0); gl.uniform1f(su.uSink, 0); } MS.drum.draw(); gl.disable(gl.CULL_FACE);
+    gl.uniform1f(su.uLean, look.lean); gl.uniform1f(su.uSway, 1); CROWD.forEach((m) => { if (m.n) { m.send(); m.draw(); } }); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); THINGS.forEach((m) => { if (m.n) { m.send(); m.draw(); } }); gl.uniform1f(su.uSway, 0.6); gl.uniform1f(su.uLean, look.lean); CAPS.forEach((m) => { if (m.n) { m.send(); m.draw(); } }); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); MS.sword.send(); MS.sword.draw(); gl.uniform1f(su.uLean, look.lean); gl.uniform1f(su.uGrow, 1 + fx.charge * 0.4 + fx.live * 1.8); us((m) => { m.send(); m.draw(); }); gl.uniform1f(su.uGrow, 1); MS.bell.send(); MS.bell.draw();
+    gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); const px = (look.mode === 'play' ? 1.15 : 1.5) * Math.max(1, T.h / 900) * 2 * cam.tany / T.h; gl.uniform1f(su.uHull, px); us((m) => m.draw()); gl.uniform1f(su.uSway, 1); CROWD.forEach((m) => { if (m.n) m.draw(); }); gl.uniform1f(su.uSway, 0.6); CAPS.forEach((m) => { if (m.n) m.draw(); }); gl.uniform1f(su.uSway, 0); gl.uniform1f(su.uLean, 0); if (MS.peaks && look.sink < 0.97) { gl.uniform1f(su.uCut, look.mode === 'play' ? 1 : 0); gl.uniform1f(su.uDuck, look.duck < 0.01 ? 0 : look.duck); gl.uniform1f(su.uSink, look.sink < 0.002 ? 0 : look.sink); MS.peaks.draw(); gl.uniform1f(su.uCut, 0); gl.uniform1f(su.uDuck, 0); gl.uniform1f(su.uSink, 0); } THINGS.forEach((m) => { if (m.n) m.draw(); }); gl.disable(gl.CULL_FACE);
     use('strip'); clothS.send(); clothS.draw();
     gl.enable(gl.BLEND); gl.depthMask(false); glowS.send(); glowS.draw(); use('part'); part.send(); part.draw(); gl.disable(gl.DEPTH_TEST); use('strip'); topS.send(); topS.draw(); if (signs.n) { use('part'); signs.send(); signs.draw(); } gl.disable(gl.BLEND); gl.depthMask(true);
 
@@ -471,7 +506,7 @@
     S.foes.forEach((f) => {
       if (f.dead) return; f.mk = (f.mk || 0) + ((f.mark ? 1 : 0) - (f.mk || 0)) * damp(16, fdt); const y = f.k === 4 ? 2.75 + Math.sin(time * 1.4 + f.ph) * 0.3 : 0.22 + Math.sin(time * 3.1 + f.ph) * 0.11, sc = f.k === 2 ? 1.05 : f.k === 4 ? 1.12 : f.k === 5 ? 1.18 : 1.16;
       const lunge = f.k === 1 && f.st === 2, back = f.k === 1 && f.st === 1, held = f.loop ? 1 : 0, jx = held ? Math.sin(time * 61 + f.ph * 7) * 0.05 : 0;
-      KM[f.k].put(f.x + jx, y + held * 0.35, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, f.fl * 0.85, 0, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
+      const Q = f.m || (f.m = SETS[S.dark ? 4 : N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = !S.dark && S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, f.fl * 0.85, gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
       if (R() < fdt * 4) stamp(f.x, f.z, f.r * 1.7, 0.12, 0, 0);
       if (f.mk > 0.5 && R() < fdt * (2 + fx.charge * 9)) puff(f.x + rr(-0.4, 0.4), rr(0.5, 2), f.z + rr(-0.4, 0.4), rr(0.03, 0.05), rr(-3, 3), rr(1, 5), rr(-3, 3), 1, pal.glow, rr(0.1, 0.24), { k: 4 });
       if (f.keen && !f.loop) { const o = back || lunge ? 0.18 + 0.5 * Math.abs(Math.sin(time * 22)) : 0.42, h = f.yaw, b = back || lunge ? 2.6 : 1.2; [-1, 1].forEach((s) => { const a = h + s * o; P[0] = f.x - Math.sin(a) * 0.5; P[1] = 1.5; P[2] = f.z - Math.cos(a) * 0.5; P[3] = f.x + Math.sin(a) * 1.75; P[4] = 1.5; P[5] = f.z + Math.cos(a) * 1.75; ribbon(topS, 2, (i) => 0.11 * (1 - i * 0.6), () => set(1.0 * b, 0.16 * b, 0.22 * b, 0.3), 0, true); }); } // shears
@@ -481,8 +516,8 @@
         f.sigs.forEach((k, i) => { const on = f.met && f.met.includes(k) ? 1 : 0; f.lit[k] = (f.lit[k] || 0) + (on - (f.lit[k] || 0)) * damp(on ? 26 : 12, fdt || 0.016); const m = f.lit[k], o = (i - (n - 1) / 2) * s * 1.32 + jx, q = s * (1 + 0.16 * m * (1 + 0.3 * Math.sin(time * 16))); sign(f.x + cam.r[0] * o, y0 + cam.r[1] * o, f.z + cam.r[2] * o, q, k, m, al); if (m > 0.5 && R() < fdt * 26) puff(f.x + o + rr(-0.8, 0.8), y0 + rr(-1, 1), f.z, rr(0.04, 0.07), rr(-2, 2), rr(2, 6), 0, 1, KC[k], 0.35, { k: 5 }); });
       }
     });
-    corpses = corpses.filter((c) => (c.t += fdt) < 0.15); corpses.forEach((c) => { const k = c.t / 0.15; KM[c.k].put(c.x, (c.k === 4 ? 2.75 : 0.25) + k * 0.5, c.z, 1.18 + k * 0.25, c.yaw, -0.2, 0, c.ph, 0, 1, 0, 1 - k); });
-    S.orbs.forEach((q) => { puff(q.x, 1.1, q.z, 0.95, 0, 0, 0, 7, [1, 0.07, 0.20], 0.05, { k: 2.2 }); puff(q.x, 1.1, q.z, 0.30, 0, 0, 0, 7, [1, 0.42, 0.5], 0.05, { k: 5 }); if (R() < fdt * 26) puff(q.x, 1.1, q.z, rr(0.03, 0.06), rr(-1, 1), rr(0, 2), rr(-1, 1), 1, [1, 0.10, 0.24], 0.35, { k: 3 }); dq(q.x, q.z, 1.2, 10, [0.5, 0.03, 0.10], 0, 0.3); });
+    corpses = corpses.filter((c) => (c.t += fdt) < 0.15); corpses.forEach((c) => { const k = c.t / 0.15; (c.m || SETS[0][c.k]).put(c.x, (c.k === 4 ? 2.75 : 0.25) + k * 0.5, c.z, 1.18 + k * 0.25, c.yaw, -0.2, 0, c.ph, 0, 1, 0, 1 - k); });
+    S.orbs.forEach((q) => { if (q.ball) { const c = q.i === undefined ? (q.i = R()) : q.i; puff(q.x, 1.2, q.z, 1.5, 0, 0, 0, 7, [0.45, 0.6, 1], 0.05, { k: 2.4 }); puff(q.x, 1.2, q.z, 0.42, 0, 0, 0, 7, WHITE, 0.05, { k: 5 }); for (let i = 0; i < 2; i++) { const a = R() * TAU; bolt([q.x, 1.2, q.z], [q.x + Math.cos(a) * 1.3, 1.2 + rr(-0.8, 0.8), q.z + Math.sin(a) * 1.3], 0.06, 0.05, [0.6, 0.75, 1], { k: 3, amp: 0.35, n: 5 }); } dq(q.x, q.z, 1.7, 10, [0.1, 0.16, 0.5], 0, 0.34); void c; return; } puff(q.x, 1.1, q.z, 0.95, 0, 0, 0, 7, [1, 0.07, 0.20], 0.05, { k: 2.2 }); puff(q.x, 1.1, q.z, 0.30, 0, 0, 0, 7, [1, 0.42, 0.5], 0.05, { k: 5 }); if (R() < fdt * 26) puff(q.x, 1.1, q.z, rr(0.03, 0.06), rr(-1, 1), rr(0, 2), rr(-1, 1), 1, [1, 0.10, 0.24], 0.35, { k: 3 }); dq(q.x, q.z, 1.2, 10, [0.5, 0.03, 0.10], 0, 0.3); });
   }
   /** Part of a circle lying on the clouds. */
   function arc(x, y, z, r, a0, a1, w, c, k, B, al, st) { const n = Math.max(3, Math.ceil((Math.abs(a1 - a0) / TAU) * 60)); for (let i = 0; i <= n; i++) { const a = a0 + ((a1 - a0) * i) / n; P[i * 3] = x + Math.cos(a) * r; P[i * 3 + 1] = y; P[i * 3 + 2] = z + Math.sin(a) * r; } ribbon(B, n + 1, () => w, () => set(c[0] * k, c[1] * k, c[2] * k, al || 0), st || 0, true); }
@@ -501,17 +536,17 @@
     const c = Math.cos(yaw), s = Math.sin(yaw), at = ([x, h, z]) => { const rx = x * Math.cos(V.roll) - h * Math.sin(V.roll), ry = x * Math.sin(V.roll) + h * Math.cos(V.roll); return [p.x + (rx * c + z * s) * 1.16, y + ry * 1.16, p.z + (-rx * s + z * c - ry * look.lean) * 1.16]; };
     if (dt > 0) { const wx = -p.vx * 3.2 + Math.sin(time * 5) * 14, wz = -p.vz * 3.2 + Math.cos(time * 4.3) * 14; [[at(wear.at[0]), 9], [at(wear.at[1]), 3]].forEach(([a, lift], i) => { const n = Math.max(1, Math.round(Math.min(dt, 0.034) / 0.008)); for (let j = 0; j < n; j++) pull(cloth[i], a[0], a[1], a[2], wx + p.hz * Math.sin(time * 13 + i * 2.4) * 30, lift + Math.sin(time * 9 + i * 2) * 22, wz - p.hx * Math.sin(time * 13 + i * 2.4) * 30, dt / n); }); }
     if (V.mist < 0.5) cloth.forEach((q, i) => silk(q, i ? 0.085 : 0.10, wear.a, i));
-    if (S.soul && !o.still) gift(S, fdt, me, dq); else if (S.soul) me.put(S.soul.x, 1.5, S.soul.z, 0.92, S.soul.yaw, 0.12, 0, 0, 0, 0, 3, 0.7); if (S.realm > 1 && S.phase !== 'rise') bead(S, dt);
+    if (S.soul && !o.still) [S.soul].concat(S.soul.more || []).forEach((q) => gift(S, q, fdt, me, dq)); else if (S.soul) me.put(S.soul.x, 1.5, S.soul.z, 0.92, S.soul.yaw, 0.12, 0, 0, 0, 0, 3, 0.7); if (S.realm > 1 && S.phase !== 'rise') for (let i = 0, n = N.has(S, 'three') ? 3 : 1; i < n; i++) bead(S, dt, (i * TAU) / n, i > 0);
     if (S.ghost && S.ghost.on && S.ghost.px !== undefined) { const g = S.ghost, dx = g.x - g.px, dz = g.z - g.pz; if (dx || dz) g.yaw = Math.atan2(dx, dz); (HM[g.hero] || me).put(g.x, 1.1, g.z, 1.16, g.yaw || 0, 0.1, 0, 0, 0, 0, 0.9, 0.62); stamp(g.x, g.z, 1.5, 3.5 * fdt, 0, fdt); if (R() < fdt * 14) puff(g.x, rr(0.6, 2.4), g.z, 0.05, 0, rr(1, 3), 0, 1, GOLD, 0.5, { k: 3 }); }
   }
 
   /** The spirit at your shoulder: smaller than you, violet and cyan, a little behind the beat. */
-  function gift(S, fdt, me, dq) {
-    const q = S.soul, fast = q.out > 0; V.tilt = mix(V.tilt || 0, fast ? 0.7 : 0.12, damp(12, fdt)); me.put(q.x, 1.5 + Math.sin(time * 2.1 + 2) * 0.12, q.z, 0.92, q.yaw, V.tilt, 0, 0, 0, 0, 3, 0.72); dq(q.x, q.z, 1.5, 10, [SOUL[0] * 0.4, SOUL[1] * 0.4, SOUL[2] * 0.4], 0, 0.3); if (R() < fdt * 22) puff(q.x + rr(-0.4, 0.4), rr(0.5, 2.2), q.z + rr(-0.4, 0.4), rr(0.04, 0.08), 0, rr(1, 3), 0, 1, R() < 0.5 ? SOUL : [0.3, 0.8, 1], 0.5, { k: 3 });
+  function gift(S, q, fdt, me, dq) {
+    const fast = S.soul.out > 0; V.tilt = mix(V.tilt || 0, fast ? 0.7 : 0.12, damp(12, fdt)); me.put(q.x, 1.5 + Math.sin(time * 2.1 + 2) * 0.12, q.z, 0.92, q.yaw, V.tilt, 0, 0, 0, 0, 3, 0.72); dq(q.x, q.z, 1.5, 10, [SOUL[0] * 0.4, SOUL[1] * 0.4, SOUL[2] * 0.4], 0, 0.3); if (R() < fdt * 22) puff(q.x + rr(-0.4, 0.4), rr(0.5, 2.2), q.z + rr(-0.4, 0.4), rr(0.04, 0.08), 0, rr(1, 3), 0, 1, R() < 0.5 ? SOUL : [0.3, 0.8, 1], 0.5, { k: 3 });
   }
   /** The pearl: a dull bead while it fills, a small sun when it's ready. */
-  function bead(S, dt) {
-    const p = S.p, q = S.pearl; V.bead = mix(V.bead || 0, q.on ? 1 : q.c ? 0.34 : 0.10, damp(9, dt)); const k = V.bead, a = time * (1.6 + k * 1.8), x = p.x + Math.cos(a) * 1.75, z = p.z + Math.sin(a) * 1.75, y = 1.45 + Math.sin(a * 0.7) * 0.25;
+  function bead(S, dt, off, more) {
+    const p = S.p, q = S.pearl; if (!more) { V.bead = mix(V.bead || 0, q.on ? 1 : q.c ? 0.34 : 0.10, damp(9, dt)); V.orbit = (V.orbit || 0) + dt * (1.6 + V.bead * 1.8); } const k = V.bead, a = V.orbit + (off || 0), x = p.x + Math.cos(a) * 1.75, z = p.z + Math.sin(a) * 1.75, y = 1.45 + Math.sin(a * 0.7) * 0.25;
     puff(x, y, z, 0.18 + k * 0.16, 0, 0, 0, 7, [1, 0.92, 0.7], 0.034, { k: 1.4 + k * 6 }); puff(x, y, z, 0.4 + k * 0.85, 0, 0, 0, 7, GOLD, 0.034, { k: 0.3 + k * 1.5 }); if (k < 0.2) return;
     const n = 9; for (let i = 0; i <= n; i++) { const b = a - (1 - i / n) * (0.5 + k); P[i * 3] = p.x + Math.cos(b) * 1.75; P[i * 3 + 1] = y; P[i * 3 + 2] = p.z + Math.sin(b) * 1.75; } ribbon(glowS, n + 1, (i, u) => 0.11 * u * k, (i, u) => set(GOLD[0] * 2.4 * u * k, GOLD[1] * 2.4 * u * k, GOLD[2] * 2.4 * u * k, 0), 0);
   }
@@ -524,16 +559,16 @@
       for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + time * 0.16 * s; for (let h = 0; h < 3; h++) { const R0 = r * (0.70 + h * 0.055), w = 0.24; if ((BARS[i] >> h) & 1) arc(f.x, y, f.z, R0, a - w, a + w, 0.055, c, 1.0 * k, glowS, 0.08); else { arc(f.x, y, f.z, R0, a - w, a - 0.05, 0.055, c, 1.0 * k, glowS, 0.08); arc(f.x, y, f.z, R0, a + 0.05, a + w, 0.055, c, 1.0 * k, glowS, 0.08); } } }
       if (R() < dt * 7) { const a = R() * TAU, b = a + rr(0.3, 0.8), q = r * rr(0.5, 1); bolt([f.x + Math.cos(a) * q, 0.5, f.z + Math.sin(a) * q], [f.x + Math.cos(b) * q, 0.5, f.z + Math.sin(b) * q], 0.05, 0.16, GOLD, { k: 2, amp: 0.5, n: 7 }); }
     });
-    if (S.phase === 'trib' && S.realm === N.LAST && S.eye) { // the eye of the last storm, and how long until it opens again
-      const e = S.eye, left = clamp((e.nx - S.beat) / 9, 0, 1), k = 0.5 + (1 - left) * 1.2, c = [1, 0.66, 0.30]; dq(e.x, e.z, 4.2, 10, [0.30, 0.10, 0.02], 0, 0.45); for (let i = 0; i < 3; i++) { const a = time * (0.9 + i * 0.5) * (i % 2 ? -1 : 1) + i; arc(e.x, 0.45, e.z, 1.2 + i * 1.0, a, a + 4.4 - i * 0.5, 0.09 - i * 0.015, c, 1.2 * k, glowS, 0.1); } arc(e.x, 0.45, e.z, 4.2, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - left), 0.12, [1, 0.3, 0.12], 1.8 * k, glowS, 0.1);
+    if (S.phase === 'trib' && S.eye) { // the eye of the last storm, and how long until it opens again
+      const e = S.eye, left = clamp((e.nx - S.beat) / 11, 0, 1), k = 0.5 + (1 - left) * 1.2, c = [1, 0.66, 0.30]; dq(e.x, e.z, 4.2, 10, [0.30, 0.10, 0.02], 0, 0.45); for (let i = 0; i < 3; i++) { const a = time * (0.9 + i * 0.5) * (i % 2 ? -1 : 1) + i; arc(e.x, 0.45, e.z, 1.2 + i * 1.0, a, a + 4.4 - i * 0.5, 0.09 - i * 0.015, c, 1.2 * k, glowS, 0.1); } arc(e.x, 0.45, e.z, 4.2, -Math.PI / 2, -Math.PI / 2 + TAU * (1 - left), 0.12, [1, 0.3, 0.12], 1.8 * k, glowS, 0.1);
     }
   }
   /** On the way up for good: a pillar of light, rings that climb with you, and the clouds drawing back. */
   function ascend(S, dt) {
-    const p = S.p, t = V.up, h = lifted(), k = clamp(t / 0.7, 0, 1); [[3.4, 0.09], [1.5, 0.16], [0.5, 0.26]].forEach(([w, a]) => { P[0] = p.x; P[1] = -6; P[2] = p.z; P[3] = p.x; P[4] = 30 + h; P[5] = p.z; P[6] = p.x; P[7] = 90; P[8] = p.z; ribbon(glowS, 3, () => w * k * (1 + 0.06 * Math.sin(time * 9)), (i) => { const b = a * k * (1 - i * 0.3); set(b * 1.6, b * 1.2, b * 0.62, 0); }, 1); });
+    const p = S.p, t = V.up, h = lifted(), k = clamp(t / 0.7, 0, 1), F = V.fall, GOLD = F ? GORE : [1.0, 0.66, 0.20], dy = F ? [2.4, 0.16, 0.10] : [1.6, 1.2, 0.62]; [[3.4, 0.09], [1.5, 0.16], [0.5, 0.26]].forEach(([w, a]) => { P[0] = p.x; P[1] = -6; P[2] = p.z; P[3] = p.x; P[4] = 30 + h; P[5] = p.z; P[6] = p.x; P[7] = 90; P[8] = p.z; ribbon(glowS, 3, () => w * k * (1 + 0.06 * Math.sin(time * 9)), (i) => { const b = a * k * (1 - i * 0.3); set(b * dy[0], b * dy[1], b * dy[2], 0); }, 1); }); if (F && R() < dt * 16) { const a = R() * TAU, r = rr(7, 22); bolt([p.x + Math.cos(a) * r, rr(0, 26), p.z + Math.sin(a) * r], [p.x, 1.6 + h, p.z], 0.34, 0.26, GORE, { k: 5, amp: 2, n: 16, forks: 2 }); }
     for (let i = 0; i < 5; i++) { const u = ((t * 0.55 + i / 5) % 1), y = 0.6 + u * (6 + h), r = 1.6 + u * 3.4; arc(p.x, y, p.z, r, 0, TAU, 0.10 * (1 - u) + 0.02, GOLD, 3 * (1 - u) * k, glowS, 0); }
     if (R() < dt * 90) { const a = R() * TAU, r = rr(0.8, 7); puff(p.x + Math.cos(a) * r, rr(0, 3) + h * rr(0, 1), p.z + Math.sin(a) * r, rr(0.05, 0.13), 0, rr(6, 18), 0, 1, R() < 0.3 ? WHITE : GOLD, rr(0.5, 1.1), { k: 4 }); }
-    const R0 = 3 + t * 11; for (let i = 0; i < 7; i++) { const a = R() * TAU, r = R0 * Math.sqrt(R()); stamp(p.x + Math.cos(a) * r, p.z + Math.sin(a) * r, 5, 3.2 * dt * 7, 0, 0.5 * dt); } if (t > 3.5) { fx.fade = Math.max(fx.fade, clamp((t - 3.5) / 0.7, 0, 1)); fx.fadeC = [1, 0.95, 0.84]; }
+    const R0 = 3 + t * 11; for (let i = 0; i < 7; i++) { const a = R() * TAU, r = R0 * Math.sqrt(R()); stamp(p.x + Math.cos(a) * r, p.z + Math.sin(a) * r, 5, 3.2 * dt * 7, 0, 0.5 * dt); } if (t > 3.5) { fx.fade = Math.max(fx.fade, clamp((t - 3.5) / 0.7, 0, 1)); fx.fadeC = F ? [0.10, 0.0, 0.01] : [1, 0.95, 0.84]; }
   }
 
   /** The shadow you left, the bell over your head, petals, and a sword on its way home. */
@@ -609,6 +644,89 @@
     if (head < n) { const i = Math.floor(head); puff(Q[i][0], 0.9, Q[i][1], 0.55, 0, 0, 0, 7, c, 0.05, { k: 3.4 }); }
   }
 
+  /* ---------------- what the higher realms bring with them ----------------- */
+  let pillars = [], drops = [], palms = [], trigs = [], wings = []; V.gone = [];
+  const beamUp = (B, x, z, y0, y1, w, c, k) => { P[0] = x; P[1] = y0; P[2] = z; P[3] = x; P[4] = (y0 + y1) / 2; P[5] = z - 0.5; P[6] = x; P[7] = y1; P[8] = z - 1; ribbon(B, 3, () => w, (i) => { const b = k * (1 - i * 0.5); set(c[0] * b, c[1] * b, c[2] * b, 0); }, 1); };
+  /** Light coming down, or going up, for a while. */
+  function pillar(x, z, c, life, w, mine) { if (pillars.length < 24) pillars.push({ x, z, c, life, w, t: 0, mine }); }
+  /** Where drum i of n hangs: an arch over the far side of the storm. */
+  function drumAt(S, i) { const n = S.folds.n, c = V.arch || S.p, u = n > 1 ? i / (n - 1) : 0.5, a = Math.PI * (1.06 - 1.12 * u), r = 15.5; return [c.x + Math.cos(a) * r, 2.6 + Math.sin(a) * 2.2 + Math.sin(time * 1.7 + i) * 0.2, c.z - 1.5 - Math.sin(a) * r * 0.74, -Math.cos(a) * 0.9]; }
+
+  function relics(S, dt, fdt, dq) {
+    const p = S.p, me = HM[S.hero]; pillars = pillars.filter((q) => (q.t += fdt) < q.life); pillars.forEach((q) => { const u = q.t / q.life, k = Math.min(1, q.t * 9) * (1 - u), x = q.mine ? p.x : q.x, z = q.mine ? p.z : q.z; beamUp(topS, x, z, -2, 46, q.w * (0.6 + 0.6 * (1 - u)), q.c, 0.34 * k); beamUp(topS, x, z, -2, 46, q.w * 0.28, WHITE, 0.5 * k); if (R() < fdt * 40) { const a = R() * TAU, r = q.w * rr(0.4, 1.6); puff(x + Math.cos(a) * r, rr(0, 2), z + Math.sin(a) * r, rr(0.04, 0.10), 0, rr(6, 15), 0, 1, R() < 0.3 ? WHITE : q.c, rr(0.4, 0.9), { k: 4 }); } });
+    // treasures: a light you can see from a long way off
+    if (S.gems) S.gems.L.forEach((g) => { const m = MS['gem_' + g.k], c = GEMC[g.k], u = ease(g.t / 0.6), hop = g.run ? Math.abs(Math.sin(g.t * 11)) * 0.7 : 0, near = clamp(1 - Math.hypot(g.x - p.x, g.z - p.z) / 12, 0, 1); m.put(g.x, 1.55 + Math.sin(time * 2 + g.x) * 0.2 + hop + (1 - u) * 14, g.z, 1.5, g.k === 'ginseng' ? g.yaw : time * 0.9, g.run ? 0.35 : 0, g.run ? Math.sin(g.t * 22) * 0.25 : 0, g.a, 0.3 + near * 0.5, 0, 0, 1); dq(g.x, g.z, 3.4, 10, c, 0, 0.36 + near * 0.3); beamUp(glowS, g.x, g.z, 0, 24, 1.5, c, 0.16 * u); beamUp(glowS, g.x, g.z, 0, 24, 0.32, c, 0.5 * u); for (let i = 0; i < 2; i++) { const a = time * (i ? -1.1 : 1.5); arc(g.x, 0.5, g.z, 1.9 + i * 0.5, a, a + 4.2, 0.06, c, 1.5 + near * 2, topS, 0.1); } if (R() < fdt * 14) { const a = R() * TAU; puff(g.x + Math.cos(a) * 1.4, rr(0.3, 2.6), g.z + Math.sin(a) * 1.4, rr(0.03, 0.08), 0, rr(1, 3), 0, 1, c, 0.8, { k: 4 }); } });
+    // a manual, open, with its grade for a colour
+    if (S.book) { const b = S.book, c = b.dark ? GORE : TIER[Math.floor(b.rank / 3)], u = ease(b.t / 0.7), left = 24 - b.t, bl = left < 5 && Math.sin(time * 12) > 0.2 ? 0.35 : 1; MS.tome.put(b.x, 2.0 + Math.sin(time * 1.8) * 0.25 + (1 - u) * 16, b.z, 1.9, time * 0.7, 0.55, 0, 0, 0.5, 0, 0, bl); dq(b.x, b.z, 3.6, 10, c, 0, 0.42 * bl); beamUp(glowS, b.x, b.z, 0, 26, 1.7, c, 0.2 * u * bl); beamUp(glowS, b.x, b.z, 0, 26, 0.3, b.dark ? RED : WHITE, 0.55 * u * bl); for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + time * 0.8; arc(b.x, 0.5, b.z, 2.3, a, a + 0.62, 0.10, c, 2.2 * bl, topS, 0.1); } if (R() < fdt * 16) puff(b.x + rr(-1, 1), 2.2, b.z + rr(-1, 1), rr(0.10, 0.2), rr(-1, 1), rr(1.5, 4), rr(-1, 1), b.dark ? 6 : 5, b.dark ? [0.3, 0.01, 0.02] : [0.95, 0.88, 0.7], 0.9, { spin: rr(-6, 6), a: 0.9 }); }
+    // demons of your own
+    S.kin.forEach((q) => { const u = ease((q.t || 0) / 0.35); MS.mo.put(q.x, 0.35 + Math.sin(time * 4 + q.i) * 0.12, q.z, 1.12 * (0.4 + 0.6 * u), q.yaw, 0.2, 0, q.i, 0.2, 1 - u, 0, u); dq(q.x, q.z, 1.7, 10, [0.45, 0.02, 0.03], 0, 0.5); arc(q.x, 0.45, q.z, 1.05, time * 3, time * 3 + 3.6, 0.05, GORE, 1.6, topS, 0.1); });
+    // the giant: gold, see-through, and only its hand is real
+    if (S.titan) { const q = S.titan, u = clamp(q.t / q.T, 0, 1), o = clamp((q.t - q.T) / 0.7, 0, 1), k = Math.min(1, q.t * 5) * (1 - o); me.put(q.x, 0.2, q.z - 7.5, 6.2, 0, 0.30 * u + 0.12 * o, 0, 0, 0.5, u >= 1 ? 0.5 * (1 - o) : 0, 1.9, 0.40 * k); MS.zhang.put(q.x, 0.2 + (1 - u * u) * 7, q.z, q.r * 0.5, 0.3, 0, 0, 0, 0.4, u >= 1 ? 0.2 * (1 - o) : 0.1, 1.9, (0.12 + 0.6 * u * u * u) * k); dq(q.x, q.z, q.r, 12, [1.5, 1.0, 0.3], 0, u, 0.5); }
+    palms = palms.filter((q) => (q.t += fdt) < 0.6); palms.forEach((q) => { const u = clamp(q.t / 0.2, 0, 1), o = clamp((q.t - 0.28) / 0.3, 0, 1); MS.zhang.put(q.x, 0.2 + (1 - u * u) * 6.5, q.z, q.r * 0.42, q.a, 0, 0, 0, 0.3, 0, 0, Math.min(1 - o, 0.25 + u * 0.75)); });
+    // your own likeness, behind you, while the bolt is on its way
+    if (N.has(S, 'giant') && S.phase !== 'rise' && !S.titan) { V.idol = mix(V.idol || 0, 0.10 + fx.charge * 0.24 + fx.live * 0.2, damp(6, dt)); me.put(p.x, 0.1, p.z - 5.2, 4.2, Math.atan2(p.hx, p.hz) * 0.25, 0, 0, 1, 0.4, 0, 1.9, V.idol); }
+    // rifts: the light goes in and doesn't come out
+    S.rifts.forEach((q) => { const u = clamp(q.t / q.T, 0, 1), r = S.stat.riftR, k = Math.min(1, q.t * 5), c = [0.55, 0.22, 1]; dq(q.x, q.z, r * 0.55 * k, 11 - 1, [0.0, 0.0, 0.0], 0, 0.9); for (let i = 0; i < 6; i++) { const a0 = (i / 6) * TAU - time * (3 + u * 5); for (let j = 0; j <= 14; j++) { const v = j / 14, a = a0 + v * 2.6, d = r * k * (1 - v) + 0.5; P[j * 3] = q.x + Math.cos(a) * d; P[j * 3 + 1] = 0.6 + v * 0.3; P[j * 3 + 2] = q.z + Math.sin(a) * d; } ribbon(glowS, 15, (n, v) => 0.30 * v * (1 - v * 0.5), (n, v) => set(c[0] * 2.4 * v, c[1] * 2.4 * v, c[2] * 2.4 * v, 0), 1, true); } arc(q.x, 0.7, q.z, 0.8 + 0.5 * u, 0, TAU, 0.16, WHITE, 2 + u * 3, topS, 0.1); if (R() < fdt * 40) { const a = R() * TAU, d = r * rr(0.6, 1); puff(q.x + Math.cos(a) * d, rr(0.4, 1.4), q.z + Math.sin(a) * d, rr(0.05, 0.12), -Math.cos(a) * d * 2.4, 0, -Math.sin(a) * d * 2.4, 1, c, 0.4, { k: 3 }); } });
+    // a dragon made of nothing but lightning
+    if (S.dragon) { const D = S.dragon, L = D.P, n = Math.min(60, L.length / 2); if (n > 3) { const yaw = Math.atan2(D.dx, D.dz), lay = (w, c, k, B, st) => { for (let i = 0; i < n; i++) { const j = L.length - 2 * (n - i), v = i / n, s = Math.sin(v * 11 - time * 15) * 0.9 * (1 - v * 0.7); P[i * 3] = L[j] - D.dz * s; P[i * 3 + 1] = 2.1 + Math.sin(v * 9 - time * 11) * 0.8; P[i * 3 + 2] = L[j + 1] + D.dx * s; } ribbon(B, n, (i, v) => w * (0.15 + 0.85 * Math.pow(v, 0.6)), (i, v) => set(c[0] * k * v, c[1] * k * v, c[2] * k * v, 0), st, false); }; lay(1.5, KC.lance, 1.2, glowS, 1); lay(0.55, KC.lance, 4, topS, 0); lay(0.2, WHITE, 4, topS, 0); const hx = D.x, hz = D.z, s = Math.sin(yaw), c = Math.cos(yaw); [-1, 1].forEach((q) => { [[2.0, 1.5, 2.2], [1.0, 2.2, 1.2], [-1.2, 0.8, 0.6]].forEach(([f, w, h]) => bolt([hx, 2.3, hz], [hx + s * f + c * q * w, 2.3 + h * 0.6, hz + c * f - s * q * w], 0.20, 0.05, KC.lance, { k: 5, amp: 0.12, n: 5 })); }); puff(hx, 2.2, hz, 1.7, 0, 0, 0, 7, KC.lance, 0.06, { k: 3 }); light(1, hx, 3, hz, 4, KC.lance); if (R() < 0.8) spark(hx, 1.4, hz, 3, 12, KC.lance, 5); stamp(hx, hz, 2.4, 1.1, 0, 1); } }
+    // a river of what they had left
+    if (S.river) { const Q = S.river, L = Q.P, n = Math.min(L.length, 220), k = Math.min(1, Q.t * 4) * clamp((Q.T - Q.t) / 0.7, 0, 1), lay = (w, c, g) => { for (let i = 0; i < n; i++) { const q = L[L.length - n + i]; P[i * 3] = q[0]; P[i * 3 + 1] = 0.5; P[i * 3 + 2] = q[1]; } if (n > 1) ribbon(glowS, n, (i, v) => w * (0.75 + 0.25 * Math.sin(i * 0.5 - time * 9)) * Math.min(1, v * 6, (1 - v) * 6 + 0.2), () => set(c[0] * g * k, c[1] * g * k, c[2] * g * k, 0.55 * k), 0, true); }; lay(1.7, [0.34, 0.0, 0.01], 1); lay(0.9, [0.8, 0.03, 0.03], 1); lay(0.22, [1, 0.35, 0.2], 1.6); if (n && R() < fdt * 50) { const q = L[Math.floor(R() * L.length)]; puff(q[0] + rr(-1, 1), 0.5, q[1] + rr(-1, 1), rr(0.10, 0.22), 0, rr(2, 6), 0, 0, [0.5, 0.01, 0.015], 0.8, { g: 12 }); } }
+    // yin and yang, turning, on ground that's yours
+    S.fields.forEach((f) => { if (!f.tai) return; const u = ease(f.t / 0.35), o = clamp((f.T - f.t) / 0.6, 0, 1), r = f.r * u * 0.9, a = time * 1.6, L = [], D = []; for (let s = 0; s < 2; s++) { const T = s ? D : L, q = a + s * Math.PI, pt = (x, y) => [f.x + (Math.cos(q) * x - Math.sin(q) * y) * r, f.z + (Math.sin(q) * x + Math.cos(q) * y) * r], B = []; for (let i = 0; i <= 18; i++) { const b = -Math.PI / 2 + (i / 18) * Math.PI; B.push(pt(Math.cos(b), Math.sin(b))); } const E = []; for (let i = 0; i <= 18; i++) { const y = -1 + (i / 18) * 2, x = y < 0 ? Math.sqrt(Math.max(0, 0.25 - (y + 0.5) * (y + 0.5))) : -Math.sqrt(Math.max(0, 0.25 - (y - 0.5) * (y - 0.5))); E.push(pt(x, y)); } for (let i = 0; i < 18; i++) T.push(B[i], B[i + 1], E[i], E[i], B[i + 1], E[i + 1]); } floor(L, [1.0, 0.92, 0.75], 0.42 * o, 0.2, 1, f.x, f.z); floor(D, [0.03, 0.03, 0.10], 1.0 * o, 0.62 * o, 1, f.x, f.z); [0, 1].forEach((s) => { const q = a + (s ? 1.5 : 0.5) * Math.PI, x = f.x + Math.cos(q) * r * 0.5, z = f.z + Math.sin(q) * r * 0.5; arc(x, 0.6, z, r * 0.12, 0, TAU, r * 0.09, s ? [0.05, 0.05, 0.14] : WHITE, s ? 1 : 1.6 * o, topS, s ? 0.9 * o : 0.1); }); arc(f.x, 0.6, f.z, r, 0, TAU, 0.14, WHITE, 2 * o, topS, 0.1); });
+    // what the manuals leave around you
+    const st = S.stat; if (st.frost && S.phase !== 'rise') { dq(p.x, p.z, st.frost, 10, [0.05, 0.22, 0.34], 0, 0.30); arc(p.x, 0.42, p.z, st.frost, time * 0.3, time * 0.3 + TAU, 0.05, [0.5, 0.9, 1], 0.8, glowS, 0.1); if (R() < fdt * 26) { const a = R() * TAU, d = st.frost * Math.sqrt(R()); puff(p.x + Math.cos(a) * d, rr(1, 3), p.z + Math.sin(a) * d, rr(0.05, 0.11), rr(-1, 1), -1.5, rr(-1, 1), 5, [0.75, 0.95, 1], 0.9, { spin: rr(-5, 5) }); } }
+    if (st.wraiths && S.phase !== 'rise') for (let i = 0; i < Math.min(8, st.wraiths); i++) { const a = time * (1.5 + (i % 3) * 0.35) + i * 1.9, r = 2.6 + Math.sin(time * 1.3 + i * 2) * 0.9; for (let j = 0; j < 9; j++) { const b = a - j * 0.10; P[j * 3] = p.x + Math.cos(b) * r; P[j * 3 + 1] = 1.3 + Math.sin(b * 2 + i) * 0.5; P[j * 3 + 2] = p.z + Math.sin(b) * r; } ribbon(glowS, 9, (n, v) => 0.24 * (1 - v), (n, v) => set(0.10 * (1 - v), 0.55 * (1 - v), 0.40 * (1 - v), 0.45 * (1 - v)), 0); }
+    if (st.swords && S.phase !== 'rise') for (let i = 0; i < Math.min(6, st.swords); i++) { const a = (i / Math.min(6, st.swords)) * TAU + time * 1.2; MS.sword.put(p.x + Math.cos(a) * 1.9, 2.9 + Math.sin(time * 2 + i) * 0.15, p.z + Math.sin(a) * 1.9, 0.72, -a, 0, 0, i, 0.5, 0, 0, 1); }
+    drops = drops.filter((q) => (q.t += fdt) < 0.6); drops.forEach((q) => { if (q.t < 0) return; const u = clamp(q.t / 0.13, 0, 1), o = clamp((q.t - 0.3) / 0.3, 0, 1); if (u >= 1 && !q.hit) { q.hit = 1; spark(q.x, 0.6, q.z, 6, 10, WHITE, 4); stamp(q.x, q.z, 1.5, 0.8, 0, 0.7); } MS.sword.put(q.x, 1.4 + (1 - u) * 14, q.z, 1.7, q.x, 0, 0, 0, 0.7, u < 1 ? 0.6 : 0, 0, 1 - o); });
+    if (N.has(S, 'armor') && S.phase === 'play' && R() < fdt * 9) { const a = R() * TAU, b = a + rr(0.6, 1.6); bolt([p.x + Math.cos(a) * 1.2, rr(0.8, 2.4), p.z + Math.sin(a) * 1.2], [p.x + Math.cos(b) * 1.2, rr(0.8, 2.4), p.z + Math.sin(b) * 1.2], 0.06, 0.1, pal.glow, { k: 3, amp: 0.4, n: 6 }); }
+    if (S.book === null && N.has(S, 'phoenix') && S.reborn < N.world(S.realm) && S.phase === 'play' && R() < fdt * 7) puff(p.x + rr(-0.6, 0.6), 0.8, p.z + rr(-0.6, 0.6), rr(0.05, 0.1), rr(-1, 1), rr(1, 3), rr(-1, 1), 1, [1, 0.42, 0.10], 0.7, { k: 4 });
+    // wings of fire, once
+    wings = wings.filter((q) => (q.t += dt) < 1.5); wings.forEach((q) => { const u = q.t / 1.5, k = Math.min(1, q.t * 6) * (1 - u); [-1, 1].forEach((s) => { for (let i = 0; i < 9; i++) { const a = 0.15 + i * 0.15 + Math.sin(q.t * 9) * 0.12, L = (3 + i * 0.75) * ease(q.t / 0.35); for (let j = 0; j < 8; j++) { const v = j / 7; P[j * 3] = q.x + s * Math.cos(a) * L * v; P[j * 3 + 1] = 1.6 + Math.sin(a) * L * v * 0.9 + u * 3; P[j * 3 + 2] = q.z - 0.6 + Math.sin(v * 3 + i) * 0.4 + v * v * 1.6; } ribbon(topS, 8, (n, v) => 0.42 * Math.sin(Math.min(1, v + 0.12) * Math.PI) + 0.03, (n, v) => set(3.2 * k, (1.3 - v * 0.9) * k, 0.25 * k, 0), 0); } }); });
+    // the storm: its drums, and what it has just written
+    if (S.phase === 'trib' && S.folds) {
+      const F = S.folds, A = V.arch || (V.arch = { x: p.x, z: p.z }); A.x += (look.x - A.x) * damp(3, dt); A.z += (look.z - A.z) * damp(3, dt); const up = ease(F.t / 1.6), sc = clamp(8.4 / F.n, 0.42, 0.66), beat = Math.pow(1 - (S.beat % 1), 3);
+      for (let i = F.n - F.left; i < F.n; i++) { const d = drumAt(S, i), nx = i === F.n - F.left; MS.drum.put(d[0], d[1] + (1 - up) * 18, d[2], sc * (1 + beat * 0.10 * (nx ? 2 : 1)), d[3], -0.35, 0, i, nx ? 0.4 : 0.1, nx ? beat * 0.4 : 0, 0, 1); if (nx) puff(d[0], d[1], d[2], 1.6, 0, 0, 0, 7, GOLD, 0.04, { k: 0.8 + beat }); }
+      if (S.verse) { const Q = S.verse, c = KC[Q.k], L = Q.P, n = L.length, u = clamp(Q.t / 0.5, 0, 1), m = Math.max(2, Math.floor(n * u)), pulse = 0.75 + 0.25 * Math.sin(time * 9); for (let i = 0; i < m; i++) { P[i * 3] = L[i][0]; P[i * 3 + 1] = 0.62; P[i * 3 + 2] = L[i][1]; } ribbon(glowS, m, () => 0.95, () => set(c[0] * 0.55 * pulse, c[1] * 0.55 * pulse, c[2] * 0.55 * pulse, 0.05), 1, true); ribbon(topS, m, () => 0.09, () => set(c[0] * 2.6, c[1] * 2.6, c[2] * 2.6, 0.1), 0, true); for (let h = 0; h < 3; h++) { const v = ((time * 0.45 + h / 3) % 1) * (m - 1), i = Math.floor(v), a = L[i], b = L[Math.min(m - 1, i + 1)], x = mix(a[0], b[0], v - i), z = mix(a[1], b[1], v - i); arc(x, 0.7, z, 0.34, 0, TAU, 0.16, WHITE, 1.8, topS, 0.1); } sign(p.x - 3.3, 3.6 + Math.sin(time * 3) * 0.1, p.z - 0.6, 1.4, Q.k, 1, clamp(Q.t * 4, 0, 1)); }
+    } else V.arch = null;
+    V.gone = V.gone.filter((q) => (q.t += fdt) < 0.5); V.gone.forEach((q) => { if (q.t < 0) { MS.drum.put(q.x, q.y, q.z, 0.55, q.yaw, -0.35, 0, 0, 1, 0.6, 0, 1); return; } if (!q.on) { q.on = 1; shake(0.35); puff(q.x, q.y, q.z, 3.4, 0, 0, 0, 7, q.c, 0.3, { k: 3 }); spark(q.x, q.y, q.z, 22, 16, q.c, 5); for (let i = 0; i < 14; i++) puff(q.x, q.y, q.z, rr(0.14, 0.42), rr(-9, 9), rr(1, 11), rr(-7, 9), 5, i % 2 ? [0.62, 0.12, 0.06] : [0.85, 0.62, 0.25], rr(0.7, 1.3), { g: 20, spin: rr(-12, 12) }); } });
+  }
+  const GEMC = { lingzhi: [1, 0.42, 0.16], peach: [1, 0.40, 0.55], lotus: [0.45, 0.85, 1], ginseng: [0.55, 1, 0.35], feather: [1, 0.52, 0.12], star: [0.55, 0.65, 1] };
+
+  /** What the higher gifts and the manuals look like when they go off. */
+  function wonder(e, S) {
+    const p = S.p, burst = (x, z, r, c, k) => { puff(x, 0.6, z, 1, 0, 0, 0, 11, c, 0.5, { grow: r * 2.2, a: 0.28, k: k || 2.6 }); puff(x, 1.4, z, r * 0.7, 0, 0, 0, 7, c, 0.24, { k: 2 }); spark(x, 1, z, 22, 16, c, 5); light(1, x, 4, z, 4, c); }, V0 = [0.62, 0.28, 1], ICE = [0.5, 0.9, 1], FIRE = [1, 0.42, 0.10];
+    switch (e.t) {
+      case 'rift': puff(e.x, 1, e.z, 1, 0, 0, 0, 11, V0, 0.4, { grow: e.r * 1.6, a: 0.25, k: 2 }); break;
+      case 'crush': burst(e.x, e.z, e.r, V0, 3.4); shake(0.6); fx.chroma = Math.max(fx.chroma, 0.02); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU + R(); bolt([e.x, 1, e.z], [e.x + Math.cos(a) * e.r * 1.3, 1, e.z + Math.sin(a) * e.r * 1.3], 0.24, 0.26, V0, { k: 4.4, amp: 0.7, n: 9 }); } break;
+      case 'titan': pillar(e.x, e.z, GOLD, 0.8, 2.2); break;
+      case 'slam': burst(e.x, e.z, e.r, GOLD, 4); shake(1); fx.flash = Math.max(fx.flash, 0.10); hoop(e.x, e.z, e.r + 1, WHITE, 0.4, 3); stamp(e.x, e.z, e.r * 1.3, 2, 0, 1.6); for (let i = 0; i < 24; i++) { const a = R() * TAU, s = rr(6, 17); puff(e.x, 0.4, e.z, rr(0.6, 1.4), Math.cos(a) * s, rr(1, 6), Math.sin(a) * s, 2, [0.85, 0.76, 0.58], rr(0.5, 1), { grow: 2.6, a: 0.55, drag: 3.6 }); } break;
+      case 'awe': for (let i = 0; i < 4; i++) puff(e.x, 0.6 + i * 0.2, e.z, 1, 0, 0, 0, 11, i % 2 ? WHITE : GOLD, 0.7 + i * 0.16, { grow: 40, a: 0.10, k: 1.3 }); pillar(e.x, e.z, GOLD, 0.9, 1.2, true); shake(0.6); fx.flash = Math.max(fx.flash, 0.06); break;
+      case 'seal': palms.push({ x: e.x, z: e.z, r: e.r, t: 0, a: 0.4 }); break;
+      case 'dragon': puff(e.x, 1, e.z, 1, 0, 0, 0, 11, KC.lance, 0.5, { grow: 20, a: 0.3, k: 3 }); shake(0.5); break;
+      case 'claw': bolt([e.x - 0.9, 1.9, e.z - 0.3], [e.x + 0.9, 0.7, e.z + 0.3], 0.20, 0.16, GORE, { k: 4, amp: 0.12, n: 4 }); gore(e.x, e.z, 5); break;
+      case 'taiji': burst(e.x, e.z, e.r, WHITE, 2); break;
+      case 'echo': bolt([e.x, 46, e.z - 12], [e.x, 1, e.z], 0.5, 0.36, V0, { k: 4, amp: 2.2, n: 20, forks: 3, delay: 0.1 }); break;
+      case 'zap': bolt([p.x, 1.5, p.z], [e.f.x, 1.2, e.f.z], 0.24, 0.2, pal.glow, { k: 4.6, amp: 0.9, n: 11, forks: 1 }); spark(e.f.x, 1.2, e.f.z, 6, 9, pal.glow, 4); break;
+      case 'volley': e.F.forEach((q, i) => { if (drops.length < 40) drops.push({ x: q[0], z: q[1], t: -i * 0.03 }); }); break;
+      case 'quake': burst(e.x, e.z, e.r, [1, 0.62, 0.22], 2.6); shake(0.7); stamp(e.x, e.z, e.r * 1.2, 2, 0.5, 0.8); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU + R() * 0.4; bolt([e.x, 0.4, e.z], [e.x + Math.cos(a) * e.r, 0.4, e.z + Math.sin(a) * e.r], 0.28, 0.5, [1, 0.45, 0.1], { k: 3, amp: 0.8, n: 8 }); } for (let i = 0; i < 16; i++) puff(e.x + rr(-2, 2), 0.3, e.z + rr(-2, 2), rr(0.18, 0.4), rr(-6, 6), rr(5, 13), rr(-6, 6), 5, [0.22, 0.18, 0.16], 0.9, { g: 24, spin: rr(-9, 9) }); break;
+      case 'bite': spark(e.f.x, 1.2, e.f.z, 3, 6, [0.2, 0.9, 0.6], 4); break;
+      case 'pyre': puff(e.x, 1, e.z, e.r * 0.7, 0, 0, 0, 7, [0.35, 1, 0.55], 0.26, { k: 2 }); for (let i = 0; i < 7; i++) puff(e.x, 1, e.z, rr(0.12, 0.26), rr(-7, 7), rr(2, 8), rr(-7, 7), 5, [0.92, 0.88, 0.74], 0.7, { g: 18, spin: rr(-9, 9) }); break;
+      case 'phoenix': wings.push({ x: e.x, z: e.z, t: 0 }); burst(e.x, e.z, 14, FIRE, 4); pillar(e.x, e.z, FIRE, 1.5, 2.2, true); fx.flash = Math.max(fx.flash, 0.16); shake(1); break;
+      case 'river': fx.fov = 0.6; gore(p.x, p.z, 16); puff(p.x, 0.6, p.z, 1, 0, 0, 0, 11, GORE, 0.45, { grow: 16, a: 0.3, k: 2 }); break;
+      case 'kin': gore(e.x, e.z, 10); pillar(e.x, e.z, GORE, 0.6, 0.7); break;
+      case 'martyr': gore(e.x, e.z, 26); bolt([e.x, 44, e.z - 10], [e.x, 0.5, e.z], 0.7, 0.36, GORE, { k: 5, amp: 2, n: 20, forks: 3 }); shake(0.6); break;
+      case 'grown': break;
+      case 'gem': { const c = GEMC[e.k] || GOLD; burst(e.x, e.z, 6, c, 3.4); pillar(e.x, e.z, c, 0.9, 1.1); for (let i = 0; i < 18; i++) puff(e.x, 1.4, e.z, rr(0.10, 0.2), rr(-6, 6), rr(2, 9), rr(-6, 6), 4, c, 4, { a: rr(0.1, 0.4), k: 2 }); break; }
+      case 'full': pillar(p.x, p.z, GOLD, 1.2, 1, true); break;
+      case 'book': { const c = e.dark ? GORE : TIER[Math.floor(e.rank / 3)]; bolt([e.x + 4, 46, e.z - 14], [e.x, 2, e.z], 0.4, 0.4, c, { k: 4, amp: 2, n: 18, forks: 2 }); burst(e.x, e.z, 5, c, 2.4); break; }
+      case 'bookGone': petals(e.x, e.z, 10, 4); break;
+      case 'learnt': { const c = e.dark ? GORE : TIER[Math.floor(e.rank / 3)]; burst(p.x, p.z, 9, c, 3.6); pillar(p.x, p.z, c, 1.3, 1.4, true); shake(0.5); if (e.first) { fx.hurt = Math.max(fx.hurt, 0.6); S.foes.forEach((f) => { f.m = null; }); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; bolt([p.x + Math.cos(a) * 13, 34, p.z + Math.sin(a) * 13], [p.x + Math.cos(a) * 4, 0, p.z + Math.sin(a) * 4], 0.44, 0.44, GORE, { k: 5, amp: 1.8, n: 18, forks: 2, delay: i * 0.03 }); } gore(p.x, p.z, 40); shake(1); } break; }
+      default:
+    }
+  }
+  /** Through to the next realm: a halo that opens out and keeps going. */
+  function breakout(S, e) { const p = S.p, c = S.dark ? GORE : GOLD; for (let i = 0; i < 3; i++) puff(p.x, 0.7, p.z, 1, 0, 0, 0, 11, i === 1 ? WHITE : c, 0.7 + i * 0.25, { grow: 34, a: 0.3, k: 3 }); pillar(p.x, p.z, c, 1.6, 1.8, true); if (!e.world) { fx.flash = Math.max(fx.flash, 0.10); shake(0.5); } for (let i = 0; i < 20; i++) { const a = (i / 20) * TAU; puff(p.x + Math.cos(a) * 1.6, 0.4, p.z + Math.sin(a) * 1.6, 0.07, Math.cos(a) * 9, rr(5, 14), Math.sin(a) * 9, 1, c, 0.9, { k: 4 }); } }
+
   /** Rings on the ground: when it lands, where it lands, where to go. */
   function marks(S, dq) {
     const p = S.p, st = S.strike; S.cols.forEach((c) => { const k = clamp((S.beat - c.from) / (c.at - c.from), 0, 1); dq(c.x, c.z, c.r, 12, c.mine ? [1.5, 1.0, 0.3] : [1.35, 0.16, 0.42], 0, k, 0.5); });
@@ -629,7 +747,6 @@
         const b = Math.pow(near, 3); P[0] = x; P[1] = q ? 0.6 : 1.8; P[2] = z; P[3] = x; P[4] = 48; P[5] = z - 6; ribbon(topS, 2, (i) => 0.05 + b * (q ? 0.34 : 0.2) + i * 0.5, (i) => { const a = b * (red ? 1.7 * blink : q ? 1.1 : 0.7) * (1 - i * 0.6); set(c[0] * a, c[1] * a, c[2] * a, 0); }, 0);
       }
     }
-    if (S.gate) { const g = S.gate, a = Math.min(1, g.t * 1.5), t = time; [[2.6, 0.13, 1.5, 1], [2.1, 0.05, 1, -1.6], [3.3, 0.05, 0.8, 0.5]].forEach(([r, w, k, v]) => { for (let i = 0; i < 6; i++) { const q = (i * TAU) / 6 + t * v * 0.4; arc(g.x, 0.6, g.z, r * a, q, q + TAU / 6 - 0.22, w, GOLD, k * 1.6, topS, 0.2); } }); for (let i = 0; i < 5; i++) { const q = t * 0.7 + (i * TAU) / 5; P[0] = g.x + Math.cos(q) * 1.9; P[1] = 0; P[2] = g.z + Math.sin(q) * 1.9; P[3] = P[0]; P[4] = 30 * a; P[5] = P[2] - 3; ribbon(topS, 2, () => 0.35, (j) => set(1.2 * (1 - j), 0.75 * (1 - j), 0.2 * (1 - j), 0), 0); } if (R() < 0.4) puff(g.x + rr(-2, 2), 0.3, g.z + rr(-2, 2), 0.05, 0, rr(4, 9), 0, 1, GOLD, 0.9, { k: 3 }); }
   }
 
   /** Get a life ready to be drawn: how big was it? */
@@ -640,6 +757,6 @@
     for (let i = 0; i < show; i += step) { P[m * 3] = X(i); P[m * 3 + 1] = 3; P[m * 3 + 2] = Z(i); m++; if (m >= 1300) { go(); i -= step; } } go();
     if (show > 1) { const x = X(show - 1), z = Z(show - 1); arc(x, 3, z, 1.5 * s.pen, 0, TAU, 0.75 * s.pen, RED, 0.62, topS, 0.9); }
   }
-  function kid(c, dq) { c.t = (c.t || 0) + 0.016; KM[0].n; dq(c.x, c.z, 1.1, 10, [0.004, 0.005, 0.01], 0, 0.5); MS.kid = MS.kid || N.models.kid().done(1); MS.kid.put(c.x, 0.55 + Math.sin(time * 1.6) * 0.04, c.z, 1.25, c.yaw || 0, 0, 0, 0, 0, 0, 0, 1); }
+  function kid(c, dq) { c.t = (c.t || 0) + 0.016; dq(c.x, c.z, 1.1, 10, [0.004, 0.005, 0.01], 0, 0.5); MS.kid = MS.kid || N.models.kid().done(1); MS.kid.put(c.x, 0.55 + Math.sin(time * 1.6) * 0.04, c.z, 1.25, c.yaw || 0, 0, 0, 0, 0, 0, 0, 1); }
   V.dbg = () => ({ parts: part.n, bolts: bolts.length, glow: glowS.n, top: topS.n, w: T.w, h: T.h, scale: V.scale, samples, stamps: stamps.length });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

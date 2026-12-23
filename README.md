@@ -25,12 +25,15 @@
 
 雷会先锁住你正要去的地方。换个方向飞出去，让雷劈在鬼身上。
 
-- **五境一局，约 8 分钟：** 炼气、筑基、金丹、元婴、化神，渡过第五场天劫就白日飞升。
+- **四界二十一境，一路飞升：** 凡界、灵界、仙界、神界，每境打几十只鬼就能晋级，进度条上写着还差多少。
+- **渡劫只有你和天雷：** 场上没有鬼怪。看清天在画什么，你也画一个，把雷打回去。渡完劫按难度回血。
+- **天材地宝：** 从灵界开始，每境还要在云海里找到灵芝、蟠桃、雪莲之类的宝物才能渡劫。
+- **功法书：** 随机掉在地图上，黄、玄、地、天、元五阶，各分上中下品，越往后越高。练不练由你。
+- **魔功：** 练了就入魔道，来杀你的换成正道修士，结局也不一样。
+- **六个角色，各有各的 J 和 K：** 一线（剑）、半影（影）、不响（钟）、采采（花）、惊蛰（雷）、无赦（魔）。
 - **越往后越快：** 境界越高，预警越短，技能冷却也越短。
-- **五个英雄，各有各的 J 和 K：** 一线（剑）、半影（影）、不响（钟）、采采（花）、惊蛰（雷）。
-- **鬼怪只要死了就算经验，** 雷劈的、钟弹回去的都一样。
 - **寿元就是血条。** 用完了可以向来世借，欠的由下一世来还。
-- **三档难度：** 红圈预警从半秒、0.2 秒到完全没有。
+- **五档难度：** 简单、中等、困难、逆天、死劫。到过的世界，下一世可以直接从那里开始。
 
 | | 飞 | 技能 | 暂停 |
 |---|---|---|---|
@@ -54,19 +57,23 @@ Lightning only ever strikes you. Wherever you fly you leave a trail, and when th
 
 The bolt picks the spot you're heading for. Turn away in time and let the ghosts take it.
 
-- **Five realms in about eight minutes.** Survive the fifth storm and you ascend.
+- **Four worlds, twenty-one realms.** A few dozen ghosts each, and the bar tells you how many are left.
+- **Tribulations are just you and the lightning.** No ghosts. See what heaven is drawing, draw one too, and send the bolt back. Survive and you win back some life, more on the easier levels.
+- **Treasures.** From the second world on, each realm also asks you to find something growing out in the clouds.
+- **Manuals** turn up at random in five ranks of three grades, better the higher you climb. Study them or leave them.
+- **Forbidden manuals** put you on the dark path: the righteous come for you instead of ghosts, and it ends differently.
+- **Six characters,** each with a J and a K of their own.
 - **It keeps getting quicker.** Every realm gives you less warning, and brings your skills back sooner.
-- **Five heroes,** each with a J and a K of their own.
-- **Every ghost that dies counts as XP,** however it died.
 - **Your years are your health.** Run out and you can borrow from your next life, which has to pay it back.
-- **Three difficulty levels,** from half a second of warning to none at all.
+- **Five difficulty levels,** and once you've reached a world you can start your next life there.
 
 Keyboard: WASD, J, K, Esc. Mouse: move, left and right click. Touch: drag on the left, two buttons on the right. Gamepad: left stick, A, X.
 
 ---
 
-<p align="center"><img src="docs/images/fight.jpg" width="49%" alt=""> <img src="docs/images/stars.jpg" width="49%" alt=""></p>
-<p align="center"><img src="docs/images/storm.jpg" width="49%" alt=""> <img src="docs/images/ascend.jpg" width="49%" alt=""></p>
+<p align="center"><img src="docs/images/fight.jpg" width="49%" alt="凡界 / Mortal World"> <img src="docs/images/heaven.jpg" width="49%" alt="仙界 / Immortal World"></p>
+<p align="center"><img src="docs/images/storm.jpg" width="49%" alt="渡劫 / A tribulation"> <img src="docs/images/manual.jpg" width="49%" alt="功法 / A manual"></p>
+<p align="center"><img src="docs/images/ascend.jpg" width="49%" alt="飞升 / Ascension"> <img src="docs/images/dark.jpg" width="49%" alt="魔道 / The dark path"></p>
 
 ## 开发 / Development
 
@@ -75,7 +82,7 @@ No dependencies and no asset files: a hand-written WebGL2 renderer, with every m
 
 - `index.html` 直接打开就能玩 / open it to play
 - `js/core.js` 规则与数值 / rules and numbers · `js/view.js` 画面 / drawing · `js/audio.js` 声音 / sound · `js/text.js` 双语文案 / both languages
-- `js/sculpt.js` 建模工具 / modelling tools · `js/heroes.js` 英雄 / heroes · `js/ghosts.js` 鬼怪 / ghosts · `js/land.js` 山石 / peaks
+- `js/sculpt.js` 建模工具 / modelling tools · `js/heroes.js` 角色 / characters · `js/ghosts.js` 鬼怪 / ghosts · `js/court.js` 灵兽、仙兵、修士和宝物 / beasts, soldiers, cultivators and treasures · `js/land.js` 山石 / peaks
 - `python3 tools/build.py` 打包成单文件和 itch.io 用的 zip / packs one file and a zip for itch.io in `dist/`
 - `tools/bots.js` 机器人试玩，用来调平衡 / bots that play the game, for balancing
 

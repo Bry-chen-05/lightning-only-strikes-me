@@ -30,7 +30,7 @@ vec4 sea(vec2 p){
 }
 vec3 flashes(vec3 p, vec3 n){
   vec3 a=L0.xyz-p, b=L1.xyz-p; float da=dot(a,a), db=dot(b,b);
-  return L0c.rgb*L0.w*(.35+.65*sat(dot(n,a)/sqrt(da+.01)))/(1.+da*.011)+L1c.rgb*L1.w*(.35+.65*sat(dot(n,b)/sqrt(db+.01)))/(1.+db*.05);
+  vec3 f=L0c.rgb*L0.w*(.35+.65*sat(dot(n,a)/sqrt(da+.01)))/(1.+da*.011)+L1c.rgb*L1.w*(.35+.65*sat(dot(n,b)/sqrt(db+.01)))/(1.+db*.05); return f/(1.+.22*max(f.r,max(f.g,f.b)));
 }
 /* the sky leans on you: everything but the ground at your feet goes dark as the bolt gathers */
 float gloom(vec3 p){ return 1.-CHARGE*.5*smoothstep(4.,24.,length(p.xz-ply.xz)); }
@@ -75,11 +75,12 @@ void main(){
   float t=top*.46+(l-.60)*1.25+(fi-.5)*.10+(pf-.7)*.16+.20, q=mix(sat(t),smoothstep(.18,.34,t)*.36+smoothstep(.50,.68,t)*.64,.38);
   vec3 c=mix(shd.rgb,lit.rgb,q);
   vec3 ab=mix(deep.rgb,shd.rgb*.42,smoothstep(.02,.30,thick+(fi-.5)*.25));               // and under it, a long way down
-  if(sun.w+lit.w>.01){ vec2 q=p-v.xz/max(v.y,.25)*15.;                                  // what's down there: a river of stars in the fourth realm, molten gold in the fifth
+  if(sun.w+lit.w+shd.w>.01){ vec2 q=p-v.xz/max(v.y,.25)*15.;                                  // what's down there: a river of stars in the fourth realm, molten gold in the fifth
     if(sun.w>.01){ vec3 st=vec3(0.); for(int i=0;i<2;i++){ vec2 g=q*(i==0?.55:1.15)+float(i)*7.3, k=floor(g), f=fract(g)-.5; float h=hash(k+3.1), d=length(f-(vec2(fract(h*17.),fract(h*91.))*.7-.35)); st+=step(.76,h)*(smoothstep(.09,.0,d)*1.7+smoothstep(.4,.0,d)*.12)*(.6+.4*sin(T*(1.+h*3.)+h*40.))*mix(vec3(.72,.85,1.),vec3(1.,.72,1.),fract(h*7.)); }
       float rv=texture(uN,q/64.+vec2(.1,T*.0014)).a; ab+=sun.w*(st+vec3(.115,.045,.27)*smoothstep(.46,.9,rv)+vec3(.02,.05,.13)*smoothstep(.55,.95,texture(uN,q/31.).r)); }
-    if(lit.w>.01){ float a=texture(uN,q/30.+T*.0035).a, b=texture(uN,q/10.-T*.005).r, e=smoothstep(.05,.0,abs(a-.56+(b-.5)*.16)); ab+=lit.w*(vec3(1.05,.30,.035)*e+vec3(.26,.075,.01)*smoothstep(.42,.9,a)); } }
-  float lip=smoothstep(.24,.36,thick)*(1.-smoothstep(.36,.52,thick)); c=mix(c,lit.rgb*1.08,lip*.34); c+=lit.w*lip*vec3(.95,.44,.09)*.42;
+    if(lit.w>.01){ float a=texture(uN,q/30.+T*.0035).a, b=texture(uN,q/10.-T*.005).r, e=smoothstep(.05,.0,abs(a-.56+(b-.5)*.16)); ab+=lit.w*(vec3(1.05,.30,.035)*e+vec3(.26,.075,.01)*smoothstep(.42,.9,a)); }
+    if(shd.w>.01){ float a=texture(uN,q/26.-T*.003).a, b=texture(uN,q/8.+T*.004).r, e=smoothstep(.06,.0,abs(a-.55+(b-.5)*.22)); ab+=shd.w*(vec3(.05,.95,.60)*e*(.6+.4*sin(T*1.3+q.x*.2))+vec3(.01,.16,.15)*smoothstep(.4,.9,a)); } }  // and roots of light under the spirit world
+  float lip=smoothstep(.24,.36,thick)*(1.-smoothstep(.36,.52,thick)); c=mix(c,lit.rgb*1.08,lip*.34); c+=lit.w*lip*vec3(.95,.44,.09)*.42; c+=shd.w*lip*vec3(.10,.80,.55)*.34;
   c=mix(ab,c,body);
   float m=texture(uN,(p+v.xz/max(v.y,.2)*2.2)/54.+vec2(T*.011,T*.004)).a; m=smoothstep(.54,.86,m); c=mix(c,lit.rgb*.94,m*.36*(1.-sat(w.r)));   // mist blowing over the top
   float ink=smoothstep(.30,.56,w.g+(gr-.5)*.8*step(.03,w.g)); c=mix(c,vec3(.010,.011,.017),ink*.86);
@@ -241,7 +242,8 @@ void main(){
   vec2 as=vec2(uZ.x,1.), c=uv-uY.xy; float r=length((uv-.5)*as); vec3 k;
   if(uY.z>.002){ k=vec3(0.); float w=0.; for(int i=0;i<7;i++){ float f=float(i)/6., g=1.-f*.6; vec2 q=uv-c*uY.z*f; k+=vec3(texture(uA,q+c*uX.w).r,texture(uA,q).g,texture(uA,q-c*uX.w).b)*g; w+=g; } k/=w; }
   else k=vec3(texture(uA,uv+c*uX.w).r,texture(uA,uv).g,texture(uA,uv-c*uX.w).b);
-  k+=texture(uB,uv).rgb*uZ.w;
+  vec3 h=texture(uB,uv).rgb*uZ.w; float hm=max(h.r,max(h.g,h.b)); k=(k+h)/(1.+2.1*smoothstep(.10,1.,hm)+1.3*max(0.,hm-.5)); // where a lot of light has gathered the eye narrows, so late storms stay readable
+  float km=max(k.r,max(k.g,k.b)); if(km>1.) k*=(1.+.42*log(km))/km; // too bright keeps its colour instead of turning white
   float g=texture(uN,uv*as*2.3).a*.5+texture(uN,uv*as*vec2(9.,14.)).a*.5; k*=.90+.2*g;
   k*=1.-uX.z*smoothstep(.36,1.02,r); k=mix(k,vec3(dot(k,vec3(.3,.59,.11))),uZ.y);
   k=k*(2.51*k+.03)/(k*(2.43*k+.59)+.14); k=pow(clamp(k,0.,1.),vec3(1./2.2));

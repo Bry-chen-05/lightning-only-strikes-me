@@ -16,6 +16,10 @@
   root.HAND = function (name, r, log, keys) {
     const H = HANDS[name], g = () => (r() + r() + r() - 1.5) * 1.15, wheel = { x: 0, z: 0 }, out = { x: 0, z: 0 }; let kx = 0, kz = 0, kt = 0, ut = 0, pass = 0, go = 9; let plan = null, st0 = null, when = 9, look = 0, tx = 1, tz = 0, wx = 0, wt = 0, ox = 0, oz = 0, spot = null, eye = 0, dodge = null;
     function choose(S) { // what to draw this time, and round whom
+      if (S.phase === 'trib') { // heaven asks for a shape; there's nobody to draw it round, so pick a spot
+        const p = S.p, V = S.verse, k = V && r() < H.read ? (r() < H.slip ? N().SHAPES[Math.floor(r() * 4)] : V.k) : 'roam', dir = p.x * -p.hz + p.z * p.hx > 0 ? -1 : 1; if (k === 'roam') return { k, dir, v: V }; const c = k === 'lance' ? 30 : k === 'ring' ? 4.4 : 6, side = k === 'ring' ? 1 : 0, ux = side ? -p.hz * dir : p.hx, uz = side ? p.hx * dir : p.hz; let x = p.x + ux * c, z = p.z + uz * c; if (hyp(x, z) > 42) { x = p.x - p.x / (hyp(p.x, p.z) || 1) * c; z = p.z - p.z / (hyp(p.x, p.z) || 1) * c; }
+        const dx = x - p.x, dz = z - p.z, d = hyp(dx, dz) || 1; return { k, t: { x, z, k: 9 }, ux: dx / d, uz: dz / d, dir: side ? (p.hx * dz - p.hz * dx > 0 ? 1 : -1) : dir, i: 0, sign: !!V, v: V, air: true };
+      }
       const p = S.p, F = S.foes.filter((f) => !f.dead), signed = F.filter((f) => f.sigs).sort((a, b) => hyp(a.x - p.x, a.z - p.z) - hyp(b.x - p.x, b.z - p.z)); let t = null, k = null;
       if (signed.length && r() < H.read) { t = signed[0]; k = r() < H.slip ? N().SHAPES[Math.floor(r() * 4)] : t.sigs[Math.floor(r() * t.sigs.length)]; }
       if (!t) { let bs = -1e9; F.forEach((f, i) => { if (F.length > 60 && i % 2) return; let n = 0; F.forEach((q) => { if (Math.abs(q.x - f.x) < 5 && Math.abs(q.z - f.z) < 5) n++; }); const s = n * 2 - hyp(f.x - p.x, f.z - p.z) * 0.55; if (s > bs) { bs = s; t = f; } }); k = r() < 0.5 ? 'ring' : r() < 0.6 ? 'lance' : 'sweep'; }
@@ -24,19 +28,21 @@
     }
     function N() { return root.NLP; }
     function aim(S, left) { // where to steer right now, in world units from here
-      const p = S.p, q = plan, t = q.t; if (S.gate && S.years > S.cap * 0.42) return [S.gate.x - p.x, S.gate.z - p.z]; if (!t || t.dead) { const a = S.real * 0.7; return [Math.cos(a) * 6 - p.x * 0.15, Math.sin(a) * 6 - p.z * 0.15]; }
+      const p = S.p, q = plan, t = q.t, G = S.phase === 'play' && S.gems ? S.gems.L : [], hurry = S.bar / S.barNeed; if (G.length && !S.tut) { let b = null, m = 1e9; G.forEach((g) => { const d = hyp(g.x - p.x, g.z - p.z); if (d < m) { m = d; b = g; } }); if (hurry > 0.55 || m < 13) return [b.x - p.x, b.z - p.z]; }
+      if (S.book && S.phase === 'play' && hyp(S.book.x - p.x, S.book.z - p.z) < 22 && (!S.book.dark || H.dark)) return [S.book.x - p.x, S.book.z - p.z]; if (!t || t.dead) { const a = S.real * 0.7; return [Math.cos(a) * 6 - p.x * 0.15, Math.sin(a) * 6 - p.z * 0.15]; }
       const dx = p.x - t.x, dz = p.z - t.z, d = hyp(dx, dz) || 1, vx = -q.uz, vz = q.ux, R = t.k === 4 ? 3.8 : t.k === 5 && t.walk === 'eight' ? 6.2 : t.k === 5 ? 5.0 : 4.4;
       if (q.k === 'ring') { if (d > R + 7) return [-dx, -dz]; const a = Math.atan2(dz, dx) + 0.75 * q.dir; return [t.x + Math.cos(a) * R - p.x, t.z + Math.sin(a) * R - p.z]; }
+      if (q.k === 'lance' && q.air) return hyp(p.x, p.z) > 40 && p.x * q.ux + p.z * q.uz > 0 ? [-p.x, -p.z] : [q.ux, q.uz];
       if (q.k === 'lance') { if (left > 1.1 && d < 17) return [dx + vx * 3 * q.dir, dz + vz * 3 * q.dir]; return [-dx, -dz]; }
       if (q.k === 'fork') { const P = q.P || (q.P = [[-5.5, 3.6], [-4.6, -3.6]]), o = P[q.i % 2], x = t.x + q.ux * o[0] + vx * o[1] - p.x, z = t.z + q.uz * o[0] + vz * o[1] - p.z; if (hyp(x, z) < 1.9) q.i++; return [x, z]; }
-      if (q.k === 'eight') { if (!q.P) { if (d > 11.5) return [-dx, -dz]; q.x = p.x + p.hx * 1.2; q.z = p.z + p.hz * 1.2; q.ux = p.hx; q.uz = p.hz; q.P = []; for (let i = 0; i <= 26; i++) { const a = (i / 26) * TAU * 2, one = a < TAU, b = one ? a : a - TAU, c = 2.9; q.P.push(one ? [Math.sin(b) * c, (1 - Math.cos(b)) * c] : [Math.sin(b) * c, -(1 - Math.cos(b)) * c]); } } const o = q.P[Math.min(q.i, 26)], ex = -q.uz * q.dir, ez = q.ux * q.dir, x = q.x + q.ux * o[0] + ex * o[1] - p.x, z = q.z + q.uz * o[0] + ez * o[1] - p.z; if (hyp(x, z) < 1.7 && q.i < 26) q.i++; return q.i >= 26 ? [p.hx, p.hz] : [x, z]; }
+      if (q.k === 'eight') { if (!q.P) { if (d > 11.5 && !q.air) return [-dx, -dz]; q.x = p.x + p.hx * 1.2; q.z = p.z + p.hz * 1.2; q.ux = p.hx; q.uz = p.hz; q.P = []; for (let i = 0; i <= 26; i++) { const a = (i / 26) * TAU * 2, one = a < TAU, b = one ? a : a - TAU, c = 2.9; q.P.push(one ? [Math.sin(b) * c, (1 - Math.cos(b)) * c] : [Math.sin(b) * c, -(1 - Math.cos(b)) * c]); } } const o = q.P[Math.min(q.i, 26)], ex = -q.uz * q.dir, ez = q.ux * q.dir, x = q.x + q.ux * o[0] + ex * o[1] - p.x, z = q.z + q.uz * o[0] + ez * o[1] - p.z; if (hyp(x, z) < 1.7 && q.i < 26) q.i++; return q.i >= 26 ? [p.hx, p.hz] : [x, z]; }
       return d < 7 ? [dx / d - (dz / d) * 0.8 * q.dir, dz / d + (dx / d) * 0.8 * q.dir] : [-dx, -dz];
     }
     function hand(S, inp, dt) {
       const p = S.p, st = S.strike, held = (now) => { if (keys === false) return; if ((kt -= dt) <= 0 || now) { kt = H.tap; kx = inp.x > 0.38 ? 1 : inp.x < -0.38 ? -1 : 0; kz = inp.z > 0.38 ? 1 : inp.z < -0.38 ? -1 : 0; } hand.kx = kx; hand.kz = kz; N().wasd(wheel, kx, kz, dt, out); inp.x = out.x; inp.z = out.z; };
       inp.dash = inp.k = false; if (S.tut === 'fly') { inp.x = Math.cos(S.real * 0.8); inp.z = Math.sin(S.real * 0.8); held(); return; }
       const sec = st ? (S.beat - st.at) / S.bps : -9;
-      if (st0 !== st || !plan) { st0 = st; if (log && plan && plan.sign) log(plan); if (!plan || !(st && st.called)) plan = choose(S); when = r() < H.miss || r() > H.j ? 9 : -0.05 + g() * H.sd * 1.6; }
+      if (st0 !== st || !plan || (S.phase === 'trib' && S.verse && plan.v !== S.verse)) { st0 = st; if (log && plan && plan.sign) log(plan); if (!plan || !(st && st.called)) plan = choose(S); when = r() < H.miss || r() > H.j ? 9 : -0.05 + g() * H.sd * 1.6; }
       if (S.tut === 'ring' && !(plan.t && plan.t.sigs && plan.k === 'ring')) { const t = S.foes.find((f) => f.sigs); if (t) plan = { k: 'ring', t, ux: 1, uz: 0, dir: r() < 0.5 ? 1 : -1, i: 0, sign: false }; } // heaven is waiting, so there's no new bolt to plan for
       if ((wt -= dt) <= 0) { wt = 0.3 + r() * 0.3; wx = g() * H.wob; }
       if ((look -= dt) <= 0) {
