@@ -6,10 +6,12 @@
 (function (root) {
   'use strict';
   const HANDS = (root.HANDS = {
-    // sd: timing error; miss: chance of losing the beat; lag: seconds between looks; wob: how shaky the line is; see: how early it swerves; read: chance of going for the sign; pick: chooses upgrades with a plan; use: chance of thinking of K in any fifth of a second it would help; grab: chance of trying to catch the sword; tap: how often a finger can change its mind; eye: seconds to see that the circle has locked and do something about it; j: how often J is what they do
-    novice: { sd: 0.11, miss: 0.18, lag: 0.26, wob: 0.40, see: 2.0, read: 0.55, slip: 0.25, pick: 0, use: 0.14, grab: 0.25, tap: 0.12, eye: 0.42, j: 0.5 },
-    average: { sd: 0.065, miss: 0.06, lag: 0.15, wob: 0.20, see: 2.2, read: 0.8, slip: 0.08, pick: 1, use: 0.4, grab: 0.6, tap: 0.085, eye: 0.32, j: 0.55 },
-    good: { sd: 0.035, miss: 0.012, lag: 0.09, wob: 0.09, see: 2.2, read: 0.95, slip: 0.02, pick: 2, use: 0.75, grab: 0.92, tap: 0.06, eye: 0.25, j: 0.7 }
+    // sd: timing error; miss: chance of losing the beat; lag: seconds between looks; wob: how shaky the line is; see: how early it swerves; read: chance of going for the sign; pick: chooses upgrades with a plan; use: chance of thinking of K in any fifth of a second it would help; grab: chance of trying to catch the sword; tap: how often a finger can change its mind; eye: seconds to see that the circle has locked and do something about it; j: how often J is what they do; ear: with no circle to see, how often they already know when it will lock
+    novice: { sd: 0.11, miss: 0.18, lag: 0.26, wob: 0.40, see: 2.0, read: 0.55, slip: 0.25, pick: 0, use: 0.14, grab: 0.25, tap: 0.12, eye: 0.42, j: 0.5, ear: 0.1 },
+    average: { sd: 0.065, miss: 0.06, lag: 0.15, wob: 0.20, see: 2.2, read: 0.8, slip: 0.08, pick: 1, use: 0.4, grab: 0.6, tap: 0.085, eye: 0.32, j: 0.55, ear: 0.3 },
+    good: { sd: 0.035, miss: 0.012, lag: 0.09, wob: 0.09, see: 2.2, read: 0.95, slip: 0.02, pick: 2, use: 0.75, grab: 0.92, tap: 0.06, eye: 0.25, j: 0.7, ear: 0.55 },
+    // flies about, gets out of the way, and never draws a thing: this one is not supposed to get far
+    idle: { sd: 0.065, miss: 0.06, lag: 0.15, wob: 0.20, see: 2.2, read: 0, slip: 0, pick: 1, use: 0.4, grab: 0.6, tap: 0.085, eye: 0.32, j: 0.55, ear: 0.3, never: true }
   });
   const hyp = Math.hypot, TAU = Math.PI * 2;
   /** keys: false steers like a stick or a mouse, anything else through WASD. */
@@ -22,7 +24,7 @@
       }
       const p = S.p, F = S.foes.filter((f) => !f.dead), signed = F.filter((f) => f.sigs).sort((a, b) => hyp(a.x - p.x, a.z - p.z) - hyp(b.x - p.x, b.z - p.z)); let t = null, k = null;
       if (signed.length && r() < H.read) { t = signed[0]; k = r() < H.slip ? N().SHAPES[Math.floor(r() * 4)] : t.sigs[Math.floor(r() * t.sigs.length)]; }
-      if (!t) { let bs = -1e9; F.forEach((f, i) => { if (F.length > 60 && i % 2) return; let n = 0; F.forEach((q) => { if (Math.abs(q.x - f.x) < 5 && Math.abs(q.z - f.z) < 5) n++; }); const s = n * 2 - hyp(f.x - p.x, f.z - p.z) * 0.55; if (s > bs) { bs = s; t = f; } }); k = r() < 0.5 ? 'ring' : r() < 0.6 ? 'lance' : 'sweep'; }
+      if (!t) { let bs = -1e9; F.forEach((f, i) => { if (F.length > 60 && i % 2) return; let n = 0; F.forEach((q) => { if (Math.abs(q.x - f.x) < 5 && Math.abs(q.z - f.z) < 5) n++; }); const s = n * 2 - hyp(f.x - p.x, f.z - p.z) * 0.55; if (s > bs) { bs = s; t = f; } }); k = H.never ? 'sweep' : r() < 0.5 ? 'ring' : r() < 0.6 ? 'lance' : 'sweep'; }
       if (!t) return { k: 'roam', dir: r() < 0.5 ? 1 : -1 };
       const dx = t.x - p.x, dz = t.z - p.z, d = hyp(dx, dz) || 1, ux = dx / d, uz = dz / d, dir = p.hx * uz - p.hz * ux > 0 ? 1 : -1; return { k, t, ux, uz, dir, i: 0, got: false, sign: !!(t.sigs && t.sigs.includes(k)) };
     }
@@ -54,7 +56,7 @@
       { // the stroke itself is one motion of the wrist; only what gets in its way has to be noticed first
         const a = aim(S, -sec); let l = hyp(a[0], a[1]) || 1; const vx = a[0] / l + ox, vz = a[1] / l + oz, w = wx * (plan.k === 'lance' ? 0.35 : 1), c = Math.cos(w), s = Math.sin(w); tx = vx * c - vz * s; tz = vx * s + vz * c; l = hyp(tx, tz) || 1; tx /= l; tz /= l;
       }
-      if ((st && st.spot) !== spot) { spot = st && st.spot; const by = S.D.show ? H.eye * (0.8 + r() * 0.5) : -sec - 0.28 + g() * H.sd * 2.2; eye = by < 0 ? 9 : by * (r() < H.miss * (S.D.show ? 0.7 : 1.4) ? 9 : 1); dodge = null; } // with nothing to see they go by the beat, and lose it more often
+      if ((st && st.spot) !== spot) { spot = st && st.spot; let by = S.D.show ? H.eye * (0.8 + r() * 0.5) : 0; if (!S.D.show) { const early = r() < H.ear ? 0.07 + g() * H.sd * 1.8 : -1; by = early > 0 ? early : H.eye * (0.75 + r() * 0.5); } eye = by * (r() < H.miss * (S.D.show ? 0.7 : 1.4) ? 9 : 1); dodge = null; } // with nothing to see they know when it locks and turn on that knock; go too soon and it follows them, so they have to hear it lock and turn again
       if (spot && (eye -= dt) <= 0 && (when > 5 || p.ch < 1) && !dodge && !S.D.show) { const a = Math.atan2(p.hz, p.hx) + (r() < 0.5 ? 1 : -1) * (1.3 + r() * 1.1); dodge = [Math.cos(a), Math.sin(a)]; } // blind: any way but this one
       if (spot && eye <= 0 && (when > 5 || p.ch < 1) && !dodge && S.D.show && !N().clear(S)) { // about to be under it: whichever way gets furthest from the middle
         const t = Math.max(0, -sec), k = (1 - Math.exp(-11 * t)) / 11, v = S.stat.speed, from = Math.floor(r() * 8); let best = -1; for (let i = 0; i < 8; i++) { const a = ((i + from) % 8) * TAU / 8, x = Math.cos(a), z = Math.sin(a), d = hyp(p.x + x * v * t + (p.vx - x * v) * k - spot.x, p.z + z * v * t + (p.vz - z * v) * k - spot.z) + (x * p.hx + z * p.hz) * 1.2; if (d > best) { best = d; dodge = [x, z]; } }

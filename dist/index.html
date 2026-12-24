@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#11151b">
 <meta name="author" content="Barry Chen">
-<title>天雷只劈我 · Lightning Only Strikes Me</title>
+<title>Lightning Only Strikes Me</title>
 <style>
 /* Ink, paper, one red. */
 :root { --ink: #14171d; --paper: #ece6d8; --red: #b3261b; --gold: #ffcf7a; --cn: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", "Noto Serif CJK SC", "SimSun", serif; --en: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --f: var(--cn); }
@@ -63,10 +63,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .jk.now { transform: scale(1.16); background: rgba(236, 230, 216, .92); color: var(--ink); box-shadow: 0 0 0 4px var(--gold), 0 0 30px rgba(255, 207, 122, .8); } .jk.hot { color: var(--gold); box-shadow: inset 0 0 0 3px var(--gold), 0 0 24px rgba(255, 207, 122, .65); animation: hot .42s infinite alternate; } .jk.live { color: var(--ink); background: var(--gold); box-shadow: 0 0 30px rgba(255, 207, 122, .9); } @keyframes hot { to { transform: scale(1.1); } } .jk.down { transform: scale(.92); } .jk.no { animation: shy .2s; } @keyframes shy { 30% { transform: translateX(-5px); } 70% { transform: translateX(5px); } }
 body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(safe-area-inset-right)); bottom: max(26px, env(safe-area-inset-bottom)); flex-direction: row-reverse; align-items: flex-end; gap: 14px; } body.touch #bJ { width: 98px; height: 98px; } body.touch #bJ .ic { left: 25px; top: 22px; width: 48px; height: 48px; } body.touch .jk > em { top: auto; bottom: 9px; font-size: 14px; } body.touch .jk > u { bottom: auto; top: 9px; } body.touch #bK .ic { top: 12px; }
 
-#panel { position: fixed; inset: 0; z-index: 5; display: none; overflow: auto; touch-action: pan-y; } #panel.on { display: flex; } #panel.dim { background: rgba(9, 12, 18, .46); } #panel:has(.rest) { background: rgba(9, 12, 18, .80); } body.panel #life .wn { opacity: 0; } body.panel:has(.rest) #life, body.panel:has(.rest) #who, body.panel:has(.rest) #pauseB { opacity: 0; } .rest .go { margin: 2.2vh 0 .6vh; } .rest .set { margin-top: 2.2vh; } .rest .book { margin-top: 2.2vh; }
+#panel { position: fixed; inset: 0; z-index: 5; display: none; overflow: auto; touch-action: pan-y; } #panel.on { display: flex; } #panel.dim { background: rgba(9, 12, 18, .46); } #panel:has(.rest), #panel.dim:has(.list), #panel.dim:has(.sheet) { background: rgba(9, 12, 18, .80); } body.panel #life .wn { opacity: 0; } body.panel:has(.rest, .list, .sheet) #life, body.panel:has(.rest, .list, .sheet) #who, body.panel:has(.rest, .list, .sheet) #pauseB { opacity: 0; } .list .go { margin: 2.6vh 0 0; } .rest .book, .list .book { margin-top: 2.2vh; }
 #panel h2 { font-weight: 600; font-size: clamp(30px, 6vh, 58px); line-height: 1.12; text-shadow: 0 2px 16px rgba(6, 9, 15, .7); } #panel .sub { font-size: clamp(15px, 2.3vh, 21px); opacity: .9; margin-top: 6px; text-shadow: 0 1px 8px rgba(6, 9, 15, .8); }
 .mid { margin: auto; padding: 24px 18px; text-align: center; max-width: 1000px; }
 .btn { display: inline-block; min-height: 48px; padding: 10px 34px; font-size: clamp(18px, 2.7vh, 25px); background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: 0 4px 22px rgba(5, 8, 14, .4); transition: transform .12s, background .12s; } .btn:hover, .btn.sel { background: #fff; transform: translateY(-2px); outline: none; } .btn.red { background: var(--red); color: #fff4e6; } .btn.red:hover, .btn.red.sel { background: #cf3124; }
+/* a menu is a column of buttons, all one width */
+.menu { display: grid; gap: 10px; width: min(300px, 78vw); } .menu .btn { width: 100%; padding-left: 12px; padding-right: 12px; } .btn.dark { min-height: 44px; padding-top: 7px; padding-bottom: 7px; font-size: clamp(16px, 2.4vh, 21px); color: var(--paper); background: rgba(16, 20, 28, .74); box-shadow: inset 0 0 0 1.5px rgba(236, 230, 216, .42), 0 4px 18px rgba(5, 8, 14, .35); } .btn.dark:hover, .btn.dark.sel { background: rgba(40, 47, 60, .94); box-shadow: inset 0 0 0 2px var(--gold), 0 4px 18px rgba(5, 8, 14, .35); } .menu .btn.sel:not(.dark) { box-shadow: 0 0 0 3px var(--gold), 0 4px 22px rgba(5, 8, 14, .4); }
+.rest .menu { margin: 2.6vh auto 0; }
+/* settings: what it is on the left, what it's set to on the right, one under the other */
+.sheet { width: min(620px, 100vw); } .opts { margin: 2.2vh 0 2.4vh; padding: 8px; text-align: left; background: rgba(12, 16, 24, .84); border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(236, 230, 216, .2); } .opts hr { border: 0; height: 1px; margin: 5px 14px; background: rgba(236, 230, 216, .17); }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 46px; padding: 4px 14px; font-size: clamp(16px, 2.3vh, 20px); border-radius: 4px; text-align: left; } .opt:hover { background: rgba(236, 230, 216, .07); } .opt.sel { outline: none; background: rgba(236, 230, 216, .13); box-shadow: inset 3px 0 0 var(--gold); }
+.opt > b { flex: none; width: min(270px, 50vw); display: flex; align-items: center; justify-content: space-between; font-weight: 600; } .opt em { flex: 1; font-style: normal; text-align: center; } .opt .ar { flex: none; width: 30px; font-style: normal; font-size: 1.5em; line-height: 1; text-align: center; opacity: .55; } .opt.sel .ar { color: var(--gold); opacity: 1; } .opt .vol { gap: 4px; padding: 0 9px; height: 34px; } .vol i { flex: 1; height: 16px; border-radius: 2px; background: rgba(236, 230, 216, .2); } .vol i.f { background: var(--paper); } .opt.sel .vol i.f { background: var(--gold); } .opt.mute .vol { opacity: .35; } .opt .bad { justify-content: center; color: #ff9a86; }
 .txt { min-height: 44px; padding: 8px 12px; font-size: clamp(14px, 2vh, 17px); opacity: .85; text-shadow: 0 1px 6px rgba(6, 9, 15, .9); } .txt:hover, .txt.sel { opacity: 1; text-decoration: underline; text-underline-offset: 4px; outline: none; }
 
 .title > :first-child, .over > :first-child { margin-top: auto; } .over > :last-child { margin-bottom: auto; }
@@ -88,7 +95,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 .book.two { max-width: 720px; padding-bottom: 2.4vh; border-bottom: 1px solid rgba(236, 230, 216, .3); } .book kbd { margin: 0 .5em 0 0; } .sub.ctl { margin-top: 10px; }
 .card .for { position: absolute; left: 12px; top: 9px; font-size: 15px; color: var(--red); } .card.own { box-shadow: 0 10px 34px rgba(4, 7, 13, .5), inset 0 0 0 3px rgba(179, 38, 27, .55); } .card.own .g { color: var(--red); }
 .title .deaf { display: none; } body.keys.deaf .title .deaf { display: block; margin-top: 1.2vh; color: var(--gold); font-size: clamp(15px, 2.1vh, 19px); text-shadow: 0 1px 6px rgba(6, 9, 15, .9); }
-.title .ctl { margin-top: 3vh; font-size: clamp(14px, 2vh, 18px); opacity: .92; text-shadow: 0 1px 6px rgba(6, 9, 15, .9); line-height: 1.8; } .ctl b { color: var(--gold); font-weight: 600; } .title .row { margin: 1.4vh 0 auto -12px; } .title .credit { position: absolute; left: 7vw; bottom: 2.2vh; font-size: 13px; opacity: .72; text-shadow: 0 1px 5px #000; }
+.title .ctl { margin-top: 3vh; font-size: clamp(14px, 2vh, 18px); opacity: .92; text-shadow: 0 1px 6px rgba(6, 9, 15, .9); line-height: 1.8; } .ctl b { color: var(--gold); font-weight: 600; } .title .ctl { margin-bottom: auto; } .title .credit { position: absolute; left: 7vw; bottom: 2.2vh; font-size: 13px; opacity: .72; text-shadow: 0 1px 5px #000; }
 
 .cards { display: flex; gap: 18px; justify-content: center; margin-top: 3.4vh; perspective: 900px; }
 .card { position: relative; width: 218px; min-height: 292px; padding: 20px 16px 18px; background: var(--paper); color: var(--ink); text-align: center; border-radius: 3px; box-shadow: 0 10px 34px rgba(4, 7, 13, .5); transition: transform .14s, box-shadow .14s, background .14s; animation: deal .34s backwards cubic-bezier(.2, 1.1, .4, 1); } .card:nth-child(2) { animation-delay: .06s; } .card:nth-child(3) { animation-delay: .12s; } @keyframes deal { from { opacity: 0; transform: translateY(46px) rotateX(24deg); } }
@@ -103,24 +110,26 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 
 @media (max-width: 760px) { .card:not(.gift):has(.for) .g { top: 58% !important; font-size: 54px !important; }
   .fin .why { font-size: 17px; line-height: 1.4; } .fin .why p { text-wrap: wrap; }
-  .card.gift .for { display: none; } .book .gift i { font-size: 28px; width: 32px; } .rest .book { gap: 8px; }
+  .card.gift .for { display: none; } .book .gift i { font-size: 28px; width: 32px; } .rest .book, .list .book { gap: 8px; }
   .book { grid-template-columns: 1fr; gap: 9px; } .book .ic { font-size: 32px; } .book b { font-size: 18px; } .art { width: 42px; height: 42px; font-size: 23px; } #arts { gap: 8px; bottom: max(12px, env(safe-area-inset-bottom)); }
   .cards { flex-direction: column; gap: 10px; align-items: center; margin-top: 2vh; } .card { width: min(430px, 92vw); min-height: 0; padding: 10px 14px 11px 92px; text-align: left; } .card .g { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 62px; } .card .n { margin-top: 0; font-size: 21px; } .card .d { margin-top: 3px; font-size: 15px; }
   .title.who { padding: 7vh 5vw 24px; background: linear-gradient(rgba(9, 13, 20, .72), rgba(9, 13, 20, .1) 30%, rgba(9, 13, 20, .1) 42%, rgba(9, 13, 20, .84) 62%); } #panel .title.who h2 { font-size: 30px; margin-top: 0; } .five { gap: 8px; margin: 14px 0 0; } .face { flex: 1; width: auto; height: 78px; } .face b { font-size: 36px; } .face small { font-size: 13px; } .bio { margin-top: auto; width: 100%; } .bio h3 small { display: none; } .lvls { margin-top: 12px; } .lvls small { margin-left: 0; width: 100%; } .bio > div { margin-top: 12px; min-height: 60px; gap: 12px; } .bio .ic { width: 44px; height: 44px; } .act { margin-top: 16px; } .title.who .ctl { display: none; }
-  #say { bottom: 218px; } body.touch #jk { right: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px); } body:not(.touch) #jk { right: 16px; bottom: 86px; gap: 14px; }
+  #say, #say.up { bottom: auto; top: calc(max(14px, env(safe-area-inset-top)) + 128px); padding: 0 52px; } #say p, #say.up p { font-size: 21px; } #say small, #say.up small { font-size: 14.5px; margin-top: 4px; opacity: 1; } #say::before { content: ''; position: absolute; z-index: -1; inset: -20px 0 -22px; background: radial-gradient(closest-side, rgba(6, 9, 15, .66), rgba(6, 9, 15, .42) 60%, transparent); } body.up #say::before { display: none; } body.touch #jk { right: 14px; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px); } body:not(.touch) #jk { right: 16px; bottom: 86px; gap: 14px; }
+  .title .menu { width: 100%; max-width: 340px; } .sheet { padding: 20px 12px; } .opt { min-height: 50px; padding: 4px 10px; gap: 8px; font-size: 16px; } .opts { padding: 5px; } .opts hr { margin: 4px 10px; }
   .title .four { gap: 13px; font-size: 15px; } .title .four .ic { font-size: 1.4em; } .title .credit { right: 7vw; }
   #life { width: 50vw; } #way { width: 92vw; margin-left: calc(25vw - 46vw); } :lang(en) #way .wl { gap: 8px; } :lang(en) #life #way i, :lang(en) #life #way em { font-size: 12.5px; letter-spacing: -.01em; } #who { font-size: 13px; top: max(20px, env(safe-area-inset-top)); left: 14px; max-width: 25vw; line-height: 1.3; } #books { position: fixed; left: 14px; top: calc(max(14px, env(safe-area-inset-top)) + 122px); width: 32px; max-width: 32px; } #flow { top: calc(max(14px, env(safe-area-inset-top)) + 122px); right: 14px; } .tome { gap: 16px; } .cov { width: 108px; height: 152px; } .cov b { font-size: 66px; } .cov i { font-size: 14px; }
   .title > :first-child { margin-top: 0; } .title { padding-top: 11vh; background: linear-gradient(rgba(9, 13, 20, .66), rgba(9, 13, 20, .15) 62%, transparent); } .title h1 { font-size: 16vw; } :root[lang="en"] .title h1 { font-size: 11.4vw; line-height: 1.08; max-width: none; text-wrap: balance; } .title .tag, .title .credit { text-wrap: balance; }
   .over { width: 100%; min-height: 0; align-self: auto; margin: auto 0 0; padding: 26px 20px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(rgba(236, 230, 216, 0), rgba(236, 230, 216, .95) 9%); } .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 8px 0 12px; font-size: 15px; } .stats b { font-size: 1.12em; white-space: nowrap; } .stats div { padding: 2px 0; } .over h2 { font-size: 23px !important; } .over h3 { font-size: 17px; margin-bottom: 0; } .take { padding: 7px 10px; margin-top: 7px; } .take .g { font-size: 38px; width: 42px; } .take b { font-size: 17px; } .take small { font-size: 14px; }
 }
-@media (max-height: 460px) { .title.who .lvls small { max-width: 20em; line-height: 1.25; text-wrap: balance; } .title.who { padding: 10px 4vw; } .title.who h2 { font-size: 24px !important; } .five { margin: 10px 0 8px; gap: 8px; } .face { width: 58px; height: 60px; padding-top: 2px; } .face b { font-size: 28px; } .face small { font-size: 12px; } .bio { width: min(430px, 54vw); } .bio h3 { font-size: 21px; } .bio h3 small { display: none; } .bio > div { min-height: 48px; margin-top: 6px; } .bio .ic { width: 38px; height: 38px; padding: 6px; } .bio b { font-size: 16px; } .bio span small { font-size: 13.5px; line-height: 1.3; margin-top: 2px; } .act { margin-top: 8px; } .title.who .ctl { display: none; } .jk { width: 66px; height: 66px; } .jk .ic { left: 15px; top: 15px; width: 36px; height: 36px; } #jk { bottom: 32px; } body.touch #bJ { width: 88px; height: 88px; } body.touch #bJ .ic { left: 22px; top: 18px; width: 44px; height: 44px; } .book { gap: 4px 22px; margin-top: 8px; } .book .ic { font-size: 26px; } .book b { font-size: 16px; } .book small { font-size: 13px; line-height: 1.25; } .art { width: 38px; height: 38px; font-size: 21px; } .card { min-height: 0; width: 200px; padding: 10px 12px; } .card .g { font-size: 52px; } .card .n { font-size: 19px; } .card .d { font-size: 14px; margin-top: 3px; } .cards { margin-top: 12px; gap: 12px; } #panel h2 { font-size: 26px; } .title h1 { font-size: 58px; } .title .ctl { margin-top: 8px; } #say { bottom: 62px; padding: 0 210px; } .title .credit { display: none; } .over { width: 54vw; padding: 10px 20px 14px; } .over h2 { font-size: 21px !important; } .over h3 { font-size: 16px; margin-bottom: 0; } .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin: 4px 0 8px; font-size: 14px; } .stats div { padding: 1px 0; } .take { padding: 5px 10px; margin-top: 5px; gap: 10px; } .take .g { font-size: 30px; width: 34px; } .take b { font-size: 16px; } .take small { font-size: 13px; line-height: 1.25; } .duo { margin-top: 14px; } .duo button { padding: 11px; } }
+@media (max-height: 460px) { .menu { grid-template-columns: 1fr 1fr; width: min(420px, 60vw); gap: 7px; } .title .menu .btn:first-child { grid-column: 1 / 3; } .menu .btn, .btn.dark { min-height: 40px; padding-top: 5px; padding-bottom: 5px; font-size: 16px; } .title .four { margin: -4px 0 10px; } .title .tag { margin: 6px 0 10px; } .title { padding-top: 14px; padding-bottom: 10px; } .sheet { width: min(760px, 94vw); padding: 8px 10px; } .opts { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: 1fr; gap: 2px 10px; margin: 8px 0; } .opts hr { display: none; } .opt { min-height: 42px; font-size: 15px; gap: 8px; } .opt > b { width: 190px; } .sheet .ctl { display: none; }
+  .title.who .lvls small { max-width: 20em; line-height: 1.25; text-wrap: balance; } .title.who { padding: 10px 4vw; } .title.who h2 { font-size: 24px !important; } .five { margin: 10px 0 8px; gap: 8px; } .face { width: 58px; height: 60px; padding-top: 2px; } .face b { font-size: 28px; } .face small { font-size: 12px; } .bio { width: min(430px, 54vw); } .bio h3 { font-size: 21px; } .bio h3 small { display: none; } .bio > div { min-height: 48px; margin-top: 6px; } .bio .ic { width: 38px; height: 38px; padding: 6px; } .bio b { font-size: 16px; } .bio span small { font-size: 13.5px; line-height: 1.3; margin-top: 2px; } .act { margin-top: 8px; } .title.who .ctl { display: none; } .jk { width: 66px; height: 66px; } .jk .ic { left: 15px; top: 15px; width: 36px; height: 36px; } #jk { bottom: 32px; } body.touch #bJ { width: 88px; height: 88px; } body.touch #bJ .ic { left: 22px; top: 18px; width: 44px; height: 44px; } .book { gap: 4px 22px; margin-top: 8px; } .book .ic { font-size: 26px; } .book b { font-size: 16px; } .book small { font-size: 13px; line-height: 1.25; } .art { width: 38px; height: 38px; font-size: 21px; } .card { min-height: 0; width: 200px; padding: 10px 12px; } .card .g { font-size: 52px; } .card .n { font-size: 19px; } .card .d { font-size: 14px; margin-top: 3px; } .cards { margin-top: 12px; gap: 12px; } #panel h2 { font-size: 26px; } .title h1 { font-size: 58px; } .title .ctl { margin-top: 8px; } #say { bottom: 62px; padding: 0 210px; } .title .credit { display: none; } .over { width: 54vw; padding: 10px 20px 14px; } .over h2 { font-size: 21px !important; } .over h3 { font-size: 16px; margin-bottom: 0; } .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin: 4px 0 8px; font-size: 14px; } .stats div { padding: 1px 0; } .take { padding: 5px 10px; margin-top: 5px; gap: 10px; } .take .g { font-size: 30px; width: 34px; } .take b { font-size: 16px; } .take small { font-size: 13px; line-height: 1.25; } .duo { margin-top: 14px; } .duo button { padding: 11px; } }
 @media (prefers-reduced-motion: reduce) { .card, .line, #pops em { animation-duration: .01s; } #pops em { animation: fadeonly 1s forwards; } @keyframes fadeonly { 0%, 70% { opacity: 1; } 100% { opacity: 0; } } }
 
 
 /* the way in, with six people, five storms and four worlds to choose from: everything has to fit, and nothing may sit on whoever you're looking at */
 @media (min-aspect-ratio: 1/1) and (min-height: 461px) { .title.who .lvls { width: min(560px, 48vw); } .title.who .lvls small { width: 100%; margin: 2px 0 0; line-height: 1.3; } :root[lang="en"] .title.who .lvl.txt { padding-left: 8px; padding-right: 8px; } }
 /* a short window, such as a game page's 960 x 540 frame: everything has to be there without scrolling */
-@media (min-aspect-ratio: 1/1) and (min-height: 461px) and (max-height: 660px) { .title.who { padding-top: 16px; padding-bottom: 12px; } #panel .title.who h2 { font-size: 27px; } .title.who .five { margin-top: 8px; } .title.who .face { height: 74px; } .title.who .face b { font-size: 34px; } .title.who .bio { margin-top: 6px; } .title.who .bio > div { margin-top: 6px; min-height: 54px; } .title.who .bio .ic { width: 42px; height: 42px; } .title.who .lvls { margin-top: 6px; width: min(560px, 60vw); } .title.who .lvl.txt { min-height: 32px; padding-top: 3px; padding-bottom: 3px; } .title.who .act { position: absolute; right: 4vw; bottom: 18px; margin: 0; } .title.who .ctl { margin: 8px 0 auto; line-height: 1.5; } .title.who .lvls small { max-width: 47vw; } }
+@media (min-aspect-ratio: 1/1) and (min-height: 461px) and (max-height: 660px) { .title .menu { gap: 7px; } .title .tag { margin: 10px 0 14px; } .title .four { margin: 0 0 16px; } .title:not(.who) { padding-top: 14px; padding-bottom: 34px; } .title:not(.who) .ctl { margin-top: 12px; } :root[lang="en"] .title:not(.who) h1 { font-size: 50px; } .sheet, .rest { padding-top: 10px; padding-bottom: 8px; } .sheet h2, .rest h2 { font-size: 30px !important; } .opts { margin: 8px 0 10px; padding: 5px; } .opt { min-height: 37px; padding-top: 1px; padding-bottom: 1px; font-size: 16px; } .opts hr { margin: 3px 14px; } .sheet .btn { min-height: 40px; padding-top: 5px; padding-bottom: 5px; } .sheet .ctl { margin-top: 6px; font-size: 14px !important; } .rest .menu { margin-top: 12px; gap: 7px; } .rest .menu .btn { min-height: 42px; padding-top: 5px; padding-bottom: 5px; } .rest .book.two { margin-top: 10px; padding: 0; border: 0; } .title.who { padding-top: 16px; padding-bottom: 12px; } #panel .title.who h2 { font-size: 27px; } .title.who .five { margin-top: 8px; } .title.who .face { height: 74px; } .title.who .face b { font-size: 34px; } .title.who .bio { margin-top: 6px; } .title.who .bio > div { margin-top: 6px; min-height: 54px; } .title.who .bio .ic { width: 42px; height: 42px; } .title.who .lvls { margin-top: 6px; width: min(560px, 60vw); } .title.who .lvl.txt { min-height: 32px; padding-top: 3px; padding-bottom: 3px; } .title.who .act { position: absolute; right: 4vw; bottom: 18px; margin: 0; } .title.who .ctl { margin: 8px 0 auto; line-height: 1.5; } .title.who .lvls small { max-width: 47vw; } }
 @media (min-aspect-ratio: 1/1) and (min-height: 461px) and (max-height: 520px) { .title.who { padding-top: 10px; } .title.who .ctl, .title.who .bio h3 small { display: none; } .title.who .face { height: 62px; } .title.who .face b { font-size: 28px; } .title.who .bio > div { margin-top: 3px; min-height: 46px; } .title.who .lvls { margin-top: 3px; } }
 @media (max-aspect-ratio: 1/1) { .title.who .lvls { gap: 2px; margin-top: 9px; } .title.who .lvls > span { margin-right: 4px; } .title.who .lvl.txt { padding: 4px 7px; min-height: 40px; } .title.who .lvls small { line-height: 1.3; } }
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) { .title.who { padding-top: 3.5vh; } .bio > div { margin-top: 7px; min-height: 50px; } .bio h3 { font-size: 24px; } .act { margin-top: 9px; } }
@@ -143,7 +152,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 <div id="say"><p></p><small></small></div>
 <div id="pops"></div>
 <div id="stick" class="off"><i></i></div>
-<div id="panel" class="on"><div class="line" style="animation:none">聚雷中…<br><small>Gathering thunder…</small></div></div>
+<div id="panel" class="on"><div class="line" style="animation:none">Gathering thunder…</div></div>
 <script>
 /* 天雷只劈我 / Lightning Only Strikes Me — the fight.
  * Pure simulation: no drawing, no sound. N.step(S, dt, input) moves the world
@@ -215,8 +224,8 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     run: 11, lance: 28, lanceW: 2.1,              // this long a straight run, and the bolt shoots this far past you
     blast: 9.5,                                   // where an eight crosses itself
     dmg: { line: 1, bolt: 1, fork: 3, ring: 3, lance: 3, eight: 5 },   // a bare line only takes one off; any of the four shapes goes straight through a thick skin
-    mult: [1, 1, 1.5, 2.2, 3],                    // years, by how many different shapes one stroke lands
-    start: 84, cap: CAP, mul: CAP.map((v) => v / 100), hit: along([0, 1], [4, 1.4], [9, 1.5], [20, 1.75]), pay: along([0, 1.25], [4, 0.52], [9, 0.5], [20, 0.44]), soft: along([0, 1], [4, 0.6], [20, 0.42]), chief: 5,   // hit, pay and soft are shares of a life, so they mean the same whatever a life is worth
+    mult: [0.4, 2.6, 3.8, 5, 6.2], auto: 0.4,     // years, by how many different shapes one stroke lands. A bare line pays least; what works by itself pays little, too
+    start: 84, cap: CAP, mul: CAP.map((v) => v / 100), hit: along([0, 1], [4, 1.4], [9, 1.5], [20, 1.75]), pay: along([0, 1.25], [4, 0.52], [9, 0.5], [20, 0.44]), soft: along([0, 1], [4, 0.6], [20, 0.42]), chief: 10,   // hit, pay and soft are shares of a life, so they mean the same whatever a life is worth
     burn: along([0, 0.8], [4, 1], [20, 1.6]), touch: 3.1, struck: 13, column: 5, kill: 0.42, kill2: 0.009, live: 0.9,
     slowmo: 0.36,
     heat: [0, 0.35, 0.65, 0.9, 1.15, 1.1, 1.35, 1.6, 1.8, 1.75, 1.9, 2.05, 2.2, 2.35, 2.5, 2.65, 2.8, 2.7, 2.85, 3, 3.15],   // how hard each realm leans on you. Everything that grows with the realm grows with this; a new world starts a little easier than the last one ended
@@ -227,9 +236,9 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     fury: along([0, 1], [4, 1.1], [20, 1.8]),   // and the more often they come at you
     signs: along([0, 0], [4, 0.6], [10, 1.1], [20, 1.7]),    // extra signs on a captain, on average
     fold: { dodge: 1, close: 2, answer: 3, burn: 0.4 },      // folds of thunder broken by getting out of the way, by only just getting out, and by drawing heaven's own shape back at it; how fast years go meanwhile
-    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [40, 56], first: 20, stay: 24 },
+    gem: { r: 1.9, heal: 0.06 }, book: { r: 2, wait: [78, 96], first: 32, stay: 26 },
     rift: { r: 9, t: 1.05, dmg: 3 }, titan: { every: 3, r: 8.5, dmg: 3 },
-    pearl: { need: 4, r: 7, dmg: 2, col: 4.2 },                           // dodges to fill it; how wide it goes off; the bolt that follows a beat later
+    pearl: { need: 6, r: 6, dmg: 2, col: 4.2 },                           // dodges to fill it; how wide it goes off; the bolt that follows a beat later
     soul: { trail: 0.42, reach: 15, dmg: 2, w: 1.7, over: 3.5 },            // its line, next to yours; how far it lunges after a close dodge, how hard, how wide, how far past
     field: { r: 8, t: 4, max: 2, slow: 0.55, tick: 0.45, run: 1.12 },       // your ground: how big, how long, how many; what it does to them, and to you
     snip: 4,                                      // seconds before anything can cut your line again
@@ -238,21 +247,21 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 
   /* How much warning you get, realm by realm: it shrinks to next to nothing by the last one. `lock`: beats between the bolt picking its spot and landing on it. `warn`: seconds the circle flashes red. `touch`: how much ghosts hurt. */
   const LEVEL = (N.LEVEL = [
-    { id: 'easy', lock: along([0, 1], [4, 0.94], [20, 0.80]), warn: along([0, 0.5], [4, 0.4], [20, 0.1]), show: true, touch: 0.8, heal: 0.5, twin: 6, fast: 1, more: 0, tough: 0, fury: 1 },
-    { id: 'mid', lock: along([0, 0.9], [4, 0.86], [20, 0.71]), warn: along([0, 0.2], [20, 0.04]), show: true, touch: 0.9, heal: 0.4, twin: 6, fast: 1, more: 0, tough: 0.1, fury: 1.1 },
-    { id: 'hard', lock: along([0, 0.7], [20, 0.56]), warn: along([0, 0], [20, 0]), show: false, touch: 1.1, heal: 0.3, twin: 5, fast: 1.03, more: 0.1, tough: 0.3, fury: 1.2 },   // nothing on the ground at all: you go by the beat
-    { id: 'defy', lock: along([0, 0.62], [20, 0.51]), warn: along([0, 0], [20, 0]), show: false, touch: 1.25, heal: 0.2, twin: 3, fast: 1.06, more: 0.35, tough: 0.6, fury: 1.4 },   // and every third bar the bolt comes twice
-    { id: 'doom', lock: along([0, 0.55], [20, 0.46]), warn: along([0, 0], [20, 0]), show: false, touch: 1.45, heal: 0.1, twin: 2, fast: 1.1, more: 0.7, tough: 0.75, fury: 1.55, stern: true }   // every other bar, shears from the first realm on, and nobody lends you a year
+    { id: 'easy', lock: along([0, 1], [4, 0.94], [20, 0.80]), warn: along([0, 0.5], [4, 0.4], [20, 0.1]), show: true, touch: 0.75, heal: 0.5, twin: 6, fast: 1, more: 0, tough: 0, fury: 1 },
+    { id: 'mid', lock: along([0, 0.9], [4, 0.86], [20, 0.71]), warn: along([0, 0.2], [20, 0.04]), show: true, touch: 0.85, heal: 0.4, twin: 6, fast: 1, more: 0, tough: 0.1, fury: 1.1 },
+    { id: 'hard', lock: along([0, 0.75], [20, 0.75]), warn: along([0, 0], [20, 0]), show: false, touch: 1.2, heal: 0.3, twin: 5, fast: 1.03, more: 0.1, tough: 0.4, fury: 1.2 },   // nothing on the ground at all: you go by ear. It locks on the first of the three quick knocks
+    { id: 'defy', lock: along([0, 0.75], [20, 0.62]), warn: along([0, 0], [20, 0]), show: false, touch: 1.25, heal: 0.2, twin: 3, fast: 1.06, more: 0.35, tough: 0.6, fury: 1.4 },   // and every third bar the bolt comes twice
+    { id: 'doom', lock: along([0, 0.68], [20, 0.55]), warn: along([0, 0], [20, 0]), show: false, touch: 1.8, heal: 0.1, twin: 2, fast: 1.1, more: 0.7, tough: 0.75, fury: 1.55, stern: true }   // every other bar, shears from the first realm on, and nobody lends you a year
   ]);
   N.level = function (S, i) { S.level = LEVEL[i] ? i : 0; const L = LEVEL[S.tut ? 0 : S.level]; S.D = Object.assign({}, L, { lock: L.lock[S.realm], warn: L.warn[S.realm], tough: S.tut ? 0 : CFG.tough[S.realm] + L.tough, fury: CFG.fury[S.realm] * L.fury }); }; // the first lessons are always the easy way
 
   /* Who you can be born as: how fast, how many years more or less to start with, how soon J and K come back, and the numbers behind them. */
   const HERO = (N.HERO = {
     sword: { speed: 15, years: 8, jcd: 1.4, kcd: 3.4, len: 7.2, time: 0.13, passes: 3, toll: 1.3 },   // J a dash; K a sword that rides your line home, again and again if you catch it
-    shade: { speed: 15.3, years: 6, jcd: 1.6, kcd: 2.3, len: 6.6, lure: 2, toll: 1.8 },               // J steps out of your shadow; K steps back into it, and the line snaps shut behind you
-    bell: { speed: 14.5, years: 6, jcd: 1.3, kcd: 9.5, parry: 0.36, gong: 4.4, dome: 2.8, toll: 3.2 },   // J takes the bolt on a bell; K is a bigger bell
-    bloom: { speed: 15, years: 0, jcd: 1.8, kcd: 6.2, mist: 0.55, sip: 1 },               // J comes apart in petals; K drinks whoever is on the line, and the line stays drawn for the bolt
-    storm: { speed: 15.3, years: 4, jcd: 1.5, kcd: 0, len: 5.4, time: 0.11, cost: 0.9, bolt: 3.8, call: 1.7 },   // J twice in a row; K pays for one more bolt, right now, and that one gives back half as much again
+    shade: { speed: 15.3, years: 6, jcd: 1.6, kcd: 2.3, len: 6.6, lure: 2, stay: 12, toll: 1.8 },               // J steps out of your shadow; K steps back into it, and the line snaps shut behind you
+    bell: { speed: 14.5, years: 4, jcd: 1.45, kcd: 12, parry: 0.36, gong: 4.4, dome: 2.8, toll: 3.2 },   // J takes the bolt on a bell; K is a bigger bell
+    bloom: { speed: 15, years: 2, jcd: 1.8, kcd: 6.2, mist: 0.55, sip: 1 },               // J comes apart in petals; K drinks whoever is on the line, and the line stays drawn for the bolt
+    storm: { speed: 15.3, years: 6, jcd: 1.25, kcd: 0, len: 5.4, time: 0.11, cost: 0.9, bolt: 3.8, call: 1.7 },   // J twice in a row; K pays for one more bolt, right now, and that one gives back half as much again
   });
   N.HEROES = Object.keys(HERO);
 
@@ -302,8 +311,8 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       live: CFG.live + 1.1 * u('live'), eat: 1 + 0.32 * u('eat') + by('devour', 0.15, 0.7), ward: u('ward'), bolt: (h.bolt || 3) + 1.1 * u('cheap'),
       pearlR: CFG.pearl.r + 1.8 * u('pearl'), pearlD: CFG.pearl.dmg + u('pearl'), pearlN: 1 + u('pearl'), soulT: CFG.trail * (CFG.soul.trail + 0.3 * u('soul')), soulD: CFG.soul.dmg + u('soul'), soulB: u('soul'), fieldR: CFG.field.r + 2 * u('field'), fieldT: CFG.field.t + 1.6 * u('field'), fieldY: 0.25 * u('field'),
       riftR: CFG.rift.r + 2.6 * u('rift'), riftD: CFG.rift.dmg + u('rift'), titanR: CFG.titan.r + 2 * u('titan'), titanN: has(S, 'giant') ? 1 : Math.max(1, CFG.titan.every - u('titan')),
-      armour: 1 - by('body', 0.12, 0.5), xp: 1 + by('insight', 0.1, 0.45), age: 1 - by('long', 0.15, 0.55), swords: Math.round(by('swords', 1, 6)), swordT: 2.6 - 1.3 * Math.max(0, bk('swords')), swordD: 1 + Math.round(by('swords', 0, 2)), after5: Math.round(by('thunder', 1, 6)),
-      frost: by('frost', 5, 9.5), cold: 1 - by('frost', 0.35, 0.65), quakeR: by('quake', 4, 7.5), quakeT: 5 - 2 * Math.max(0, bk('quake'))
+      armour: 1 - by('body', 0.12, 0.5), xp: 1 + by('insight', 0.1, 0.45), age: 1 - by('long', 0.15, 0.55), swords: Math.round(by('swords', 1, 6)), swordT: 2.6 - 1.3 * Math.max(0, bk('swords')), swordD: 1 + Math.round(by('swords', 0, 1)), after5: Math.round(by('thunder', 2, 6)),
+      frost: by('frost', 5, 9.5), cold: 1 - by('frost', 0.35, 0.65), quakeR: by('quake', 4, 8)
     };
   }
   function bpm(S) { return CFG.bpm[S.realm] + S.hot * 6; }
@@ -317,7 +326,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     meta = meta || {};
     const S = {
       meta, hero: HERO[meta.hero] ? meta.hero : 'sword', ev: [], phase: 'play', t: 0, real: 0, beat: 0, bps: CFG.bpm[0] / 60, fk: 0, slow: 0, mag: 0, hold: 0, ease: 0, dis: null, tut: null,
-      realm: 0, rt: 0, arts: {}, gems: null, book: null, bookT: CFG.book.first, folds: null, verse: null, rifts: [], titan: null, titanN: 0, dragon: null, reborn: -1, zapB: 0, swordT: 1, quakeT: 2, shaken: 0, years: Math.max(CFG.start - CFG.debtFloor, CFG.start + HERO[HERO[meta.hero] ? meta.hero : 'sword'].years - CFG.debtYears * (meta.debt || 0)), cap: CFG.cap[0], bank: 0, bankT: 0, bankV: 0,
+      realm: 0, rt: 0, arts: {}, gems: null, book: null, bookT: CFG.book.first, folds: null, verse: null, rifts: [], titan: null, titanN: 0, dragon: null, reborn: -1, zapB: 0, swordT: 1, quakes: [], charge: 0, shaken: 0, years: Math.max(CFG.start - CFG.debtFloor, CFG.start + HERO[HERO[meta.hero] ? meta.hero : 'sword'].years - CFG.debtYears * (meta.debt || 0)), cap: CFG.cap[0], bank: 0, bankT: 0, bankV: 0,
       loans: 0, hot: Math.min(2, meta.debt || 0), up: Object.assign({}, meta.up), stat: null, lv: 0, notch: 0, pending: 0, chooseT: 0, offer: null,
       kills: 0, best: 0, flow: 0, bestFlow: 0, n: 0, bar: 0, barNeed: CFG.bar[0], full: false, riseT: 0,
       p: { x: 0, z: 0, vx: 0, vz: 0, ax: 0, az: -1, hx: 0, hz: -1, turn: 0, buf: 0, dt: 0, dx: 0, dz: -1, ch: 1, cdT: 0, kbuf: 0, kT: 0, parry: 0, dome: 0, mist: 0, thread: 0, inv: 0, live: 0, stun: 0, wardT: 0, last: { b: -99, x: 0, z: 0, s: 0 } },
@@ -327,8 +336,8 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     };
     if (meta.ghost && meta.ghost.length > 60) S.ghost = { path: meta.ghost, ox: 0, oz: 0, t: 0, x: meta.ghost[0] / 10, z: meta.ghost[1] / 10, trail: [], ts: 0, on: true, hero: meta.ghostHero || 'sword' };
     if (meta.from) { // straight into a world you've already seen: a card for every one you'd have had on the way
-      S.realm = WORLD[meta.from] || 0; S.cap = CAP[S.realm]; S.barNeed = CFG.bar[S.realm]; S.years = S.cap * CFG.start / 100; S.known = SHAPES.slice(); S.peaks = N.peaks(meta.from + 1); S.reborn = S.realm >= 7 ? meta.from : -1;
-      for (let i = 0; i < [0, 5, 8, 13][meta.from]; i++) { const o = roll(S); if (!o.length) break; const k = o[Math.floor(rnd() * o.length)]; S.up[k] = (S.up[k] || 0) + 1; S.lv++; } const L = BOOKS.slice(), m = Math.round((S.realm / LAST) * 13); for (let i = 0; i < [0, 2, 4, 6][meta.from]; i++) S.arts[L.splice(Math.floor(rnd() * L.length), 1)[0]] = Math.max(0, m - 1 - i); if (S.realm >= 5) grow(S); S.from = S.realm; // and a few manuals
+      S.realm = WORLD[meta.from] || 0; S.cap = CAP[S.realm]; S.barNeed = CFG.bar[S.realm]; S.years = S.cap * CFG.start / 100; S.known = SHAPES.slice(); S.peaks = N.peaks(meta.from + 1);
+      for (let i = 0; i < [0, 5, 8, 13][meta.from]; i++) { const o = roll(S); if (!o.length) break; const k = o[Math.floor(rnd() * o.length)]; S.up[k] = (S.up[k] || 0) + 1; S.lv++; } const L = BOOKS.slice(), m = Math.round((S.realm / LAST) * 13); for (let i = 0; i < [0, 1, 2, 3][meta.from]; i++) S.arts[L.splice(Math.floor(rnd() * L.length), 1)[0]] = Math.max(0, m - i); if (S.realm >= 5) grow(S); S.from = S.realm; // and a few manuals
     }
     recalc(S); S.p.ch = S.stat.dashes; N.level(S, meta.level);
     S.strike = { from: 0, at: 6, led: false };
@@ -375,12 +384,12 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     if (k === 'no' || (k === 'cool' && (p.kT > 0.2 || p.dome > 0))) { ev(S, 'dud'); return; } p.kbuf = 0.2;
   }
   function second(S, dt) {
-    const p = S.p; if (S.blade) ride(S, dt); if (S.shade) { S.shade.t += dt; S.shade.lure -= dt; if (S.shade.t > 8) { gone(S); S.shade = null; } }
+    const p = S.p; if (S.blade) ride(S, dt); if (S.shade) { S.shade.t += dt; S.shade.lure -= dt; if (S.shade.t > HERO.shade.stay) { gone(S); S.shade = null; } }
     if (p.kbuf <= 0 || S.hold > 0) return; const k = N.k(S); if (k === 'go' || k === 'catch') { p.kbuf = 0; CAST[S.hero](S); } else p.kbuf -= dt;
   }
   const CAST = {
     sword(S) { const b = S.blade; if (b) { b.again = true; gain(S); ev(S, 'catch', { pass: b.pass + 1, x: S.p.x, z: S.p.z }); if (b.home > 0) send(S, b.pass + 1); } else send(S, 1); },
-    shade(S) { const p = S.p, q = S.shade, x = p.x, z = p.z; ev(S, 'swap', { x, z, x1: q.x, z1: q.z }); p.last = { b: S.beat, x, z, s: S.ts, n: S.n }; S.shade = { x, z, yaw: yawOf(p), t: 0, lure: S.stat.lure }; land(S, q.x, q.z); p.kT = S.stat.kcd; S.slow = 0.22; if (S.phase === 'trib') { p.inv = Math.max(p.inv, 0.6); hush(S, x, z, 7); hush(S, q.x, q.z, 7); } else shock(S, q.x, q.z, 4.2, 1, 'swap'); }, // where you come out, whoever was standing there is knocked flat; in a tribulation both ends go quiet
+    shade(S) { const p = S.p, q = S.shade, x = p.x, z = p.z; ev(S, 'swap', { x, z, x1: q.x, z1: q.z }); p.last = { b: S.beat, x, z, s: S.ts, n: S.n }; S.shade = { x, z, yaw: yawOf(p), t: 0, lure: S.stat.lure }; land(S, q.x, q.z); p.kT = S.stat.kcd; S.slow = 0.22; if (S.phase === 'trib') { p.inv = Math.max(p.inv, 0.6); hush(S, x, z, 7); hush(S, q.x, q.z, 7); } else shock(S, q.x, q.z, 5.4, 2, 'swap'); }, // where you come out, whoever was standing there is knocked flat; in a tribulation both ends go quiet
     bell(S) { const p = S.p; p.dome = S.stat.dome; ev(S, 'dome', { x: p.x, z: p.z }); shock(S, p.x, p.z, 4.5, 1, 'gong'); },
     bloom(S) {
       let y = 0, n = 0; S.foes.forEach((f) => { if (f.dead || !(f.mark || f.loop)) return; const k = (f.sigs ? 5 : f.k === 2 ? 3 : 1) * (f.loop ? 1.5 : 1); y += k; n++; if (!f.sigs) f.dry = 3.2; ev(S, 'sip', { f, k }); });
@@ -490,7 +499,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   function inside(P, x, z) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
   /** The ring your line makes if point j joined up with an older bit of it within reach. It has to be round: a U-turn isn't a ring. */
   function shape(S, j, reach) {
-    const T = S.trail, h = T[j]; if (!h || h.c === undefined) return null; const again = S.loops.length > 0, path = again ? CFG.loop2 : CFG.loopPath, snap = reach >= CFG.gap, min = CFG.loopMin * (again ? 0.7 : 1), round = snap ? CFG.round : CFG.round * 0.7; if (again && snap) reach = CFG.gap2;
+    const T = S.trail, h = T[j]; if (!h || h.c === undefined) return null; const again = S.loops.length > 0, path = again ? CFG.loop2 : CFG.loopPath, snap = reach >= CFG.gap, min = CFG.loopMin * (again ? 0.7 : 1), round = (snap ? CFG.round : CFG.round * 0.7) * (again ? 0.85 : 1); if (again && snap) reach = CFG.gap2;
     let hit = -1, best = 0, turn = 1;
     for (let i = S.fresh; i < j; i++) {
       const q = T[i], way = h.s - q.s; if (way < path) break; const g = hyp(h.x - q.x, h.z - q.z); if (g >= reach || q.c === undefined) continue;
@@ -740,9 +749,10 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       const e = S.trail.length - 1, A = read(S, upTo(S, s)), B = read(S, e), C = read(S, upTo(S, st.s)), L = A.loop || B.loop || C.loop; if (L) grab(S, L, true); R = { forks: B.forks, lance: A.lance || B.lance || C.lance, loop: null, eight: eight(S, S.loops) };
     }
     const hit = (f, dmg, at, how) => { if (f.dead) return; if (D[how] > 1) kinds.add(how); const h = M.get(f); if (!h) M.set(f, { f, d: dmg, at, how, sign: null }); else if (dmg > h.d) { h.d = dmg; h.how = how; h.at = Math.min(h.at, at); } };
+    const bite = R && (R.forks.length || R.lance || R.eight || S.loops.length) ? 1 : 0; // once your line spells something, all of it bites harder
     for (const f of S.foes) {
       if (f.dead) continue; const q = hyp(f.x - x, f.z - z);
-      if (f.mark) hit(f, D.line + plus, f.mark > 1 ? 4 + q * 0.4 : Math.abs(f.ms - s), 'line'); if (q < S.stat.bolt + f.r) hit(f, D.bolt + plus, q * 0.3, 'bolt'); else if (rung && q < S.stat.gongR + 1 + f.r) hit(f, S.stat.gongD + plus, q * 0.3, 'gong');
+      if (f.mark) hit(f, D.line + plus + bite, f.mark > 1 ? 4 + q * 0.4 : Math.abs(f.ms - s), 'line'); if (q < S.stat.bolt + f.r) hit(f, D.bolt + plus, q * 0.3, 'bolt'); else if (rung && q < S.stat.gongR + 1 + f.r) hit(f, S.stat.gongD + plus, q * 0.3, 'gong');
       if (!R) continue; if (f.loop) hit(f, D.ring + plus, 3 + q * 0.5, 'ring');
       if (R.lance) { const a = inBeam(R.lance, f); if (a >= 0) hit(f, D.lance + plus, a * 0.35, 'lance'); }
       if (R.eight && inEight(R.eight, f)) hit(f, D.eight + plus, 6 + hyp(f.x - R.eight.x, f.z - R.eight.z) * 0.8, 'eight');
@@ -762,7 +772,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     if (rung) clang(S, true); if (by === 'bell' || by === 'shade') gain(S); // a bolt that rings the bell, or falls for the shadow, leaves some years behind
     if (dodged) { S.flow++; S.bestFlow = Math.max(S.bestFlow, S.flow); if (perfect) { p.live = S.stat.live; ev(S, 'live'); } }
     else { S.flow = 0; harm(S, CFG.struck, 'struck'); p.stun = 0.22; }
-    if (st.called) { S.strike = st.next; return; } // one you asked for: the next one still comes when it was always going to
+    if (st.called) { if (dodged) pay(S, S.stat.cost * CFG.mul[S.realm]); S.strike = st.next; return; } // one you asked for: the next one still comes when it was always going to
     S.n++;
     const pat = S.phase === 'trib' ? PAT[TIER[S.realm]] : S.realm && S.n % S.D.twin === S.D.twin - 1 ? [2] : [CFG.beats];
     const gap = S.tut ? 6 : pat[S.n % pat.length]; S.strike = { from: st.at, at: st.at + gap, led: false };
@@ -802,11 +812,12 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       const q = S.pearl; if (q.on) { q.on = false; q.c = 0; ev(S, 'pearl', { x: D.x, z: D.z, r: S.stat.pearlR }); shock(S, D.x, D.z, S.stat.pearlR, S.stat.pearlD, 'pearl');
         if (has(S, 'three')) for (let i = 0; i < 2; i++) { const c = crowd(S, D.x, D.z, 24), a = rnd() * TAU, x = c ? c.x : D.x + Math.cos(a) * 9, z = c ? c.z : D.z + Math.sin(a) * 9; ev(S, 'pearl', { x, z, r: S.stat.pearlR * 0.75 }); shock(S, x, z, S.stat.pearlR * 0.75, S.stat.pearlD, 'pearl'); } // three flowers, three pearls: the other two find their own crowd
         for (let i = 0; i < S.stat.pearlN; i++) { const a = rnd() * TAU, d = i ? 3.4 : 0; S.cols.push({ x: D.x + Math.cos(a) * d, z: D.z + Math.sin(a) * d, r: CFG.pearl.col, from: S.beat, at: S.beat + 1 + i * 0.5, mine: true, dmg: 2 }); } }
-      else { q.c += made ? CFG.pearl.need : has(S, 'three') ? 1.5 : 1; if (q.c >= CFG.pearl.need) { q.on = true; ev(S, 'pearlOn'); } }
+      else { q.c += made ? CFG.pearl.need : 1; if (q.c >= CFG.pearl.need) { q.on = true; ev(S, 'pearlOn'); } }
     }
     if (S.soul && D.perfect) lunge(S);
-    if (has(S, 'field') && (made || has(S, 'ground'))) {
-      const L = D.L, x = L ? L.x : D.x, z = L ? L.z : D.z; S.fields.push({ x, z, r: S.stat.fieldR, t: 0, T: S.stat.fieldT, tick: 0 }); while (S.fields.filter((f) => !f.tai).length > CFG.field.max) S.fields.splice(S.fields.findIndex((f) => !f.tai), 1); ev(S, 'field', { x, z, r: S.stat.fieldR });
+    if (has(S, 'field') && made) {
+      const L = D.L, x = L ? L.x : D.x, z = L ? L.z : D.z; S.fields.push({ x, z, r: S.stat.fieldR, t: 0, T: S.stat.fieldT, tick: 0 }); while (S.fields.filter((f) => !f.tai).length > CFG.field.max + (has(S, 'ground') ? 1 : 0)) S.fields.splice(S.fields.findIndex((f) => !f.tai), 1); ev(S, 'field', { x, z, r: S.stat.fieldR });
+      if (has(S, 'ground')) { const c = T ? null : crowd(S, x, z, 26), q = c && hyp(c.x - x, c.z - z) > 4 ? c : { x: S.p.x + S.p.hx * 9, z: S.p.z + S.p.hz * 9 }; S.fields.push({ x: q.x, z: q.z, r: S.stat.fieldR, t: 0, T: S.stat.fieldT, tick: 0 }); ev(S, 'field', { x: q.x, z: q.z, r: S.stat.fieldR }); } // say it once and it holds in two places
       if (made > 1) answer(S);
     }
     if (has(S, 'rift') && made && !T) { S.rifts.push({ x: D.x, z: D.z, t: 0, T: CFG.rift.t }); ev(S, 'rift', { x: D.x, z: D.z, r: S.stat.riftR }); } // the sky doesn't quite close behind it
@@ -816,8 +827,9 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     if (has(S, 'dragon') && D.R && D.R.lance) { const b = D.R.lance.B[0]; S.dragon = { x: b.x, z: b.z, dx: b.dx, dz: b.dz, t: 0, n: 0, hit: new Set(), P: [] }; ev(S, 'dragon', S.dragon); }
     if (has(S, 'taiji') && D.R && D.R.eight) { const E = D.R.eight; S.fields.push({ x: E.x, z: E.z, r: E.r * 0.95, t: 0, T: 3.4, tick: 0, tai: true }); ev(S, 'taiji', { x: E.x, z: E.z, r: E.r }); }
     if (has(S, 'echo') && made > 1) { const F = S.foes.filter((f) => !f.dead && !f.sigs).sort((a, b) => hyp(a.x - D.x, a.z - D.z) - hyp(b.x - D.x, b.z - D.z)).filter((_, i) => i % 3 === 0).slice(0, 10); ev(S, 'echo', { x: D.x, z: D.z }); F.forEach((f, i) => col(f.x, f.z, 2.8, 1 + i * 0.08, 3)); } // the same bolt, once more
-    if (has(S, 'judge')) answer(S);
-    if (S.stat.after5) { const F = S.foes.filter((f) => !f.dead && !f.sigs); for (let i = 0; i < S.stat.after5 && F.length; i++) { const f = F.splice(Math.floor(rnd() * F.length), 1)[0]; col(f.x, f.z, 2.3, 0.4 + i * 0.16, 2); } }
+    if (has(S, 'judge') && made) answer(S); if (has(S, 'armor') && made) S.charge = S.beat + 4;
+    if (S.stat.quakeR && made && !T) { const c = crowd(S, D.x, D.z, 24); if (c) S.quakes.push({ x: c.x, z: c.z, at: S.beat + 0.5 }); }
+    if (S.stat.after5 && made) { const F = S.foes.filter((f) => !f.dead && !f.sigs); for (let i = 0; i < S.stat.after5 && F.length; i++) { const f = F.splice(Math.floor(rnd() * F.length), 1)[0]; col(f.x, f.z, 2.3, 0.4 + i * 0.16, 2); } }
   }
   /** Five bolts in a row have missed you, and everyone who saw it goes down on their knees. */
   function awe(S) {
@@ -856,7 +868,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       f.t += dt; f.tick -= dt; if (f.tai) S.foes.forEach((q) => { if (q.dead || q.sigs) return; const dx = f.x - q.x, dz = f.z - q.z, d = hyp(dx, dz); if (d < f.r + 3 && d > 1) { q.x += ((dx / d) * 4 - (dz / d) * 7) * dt; q.z += ((dz / d) * 4 + (dx / d) * 7) * dt; } }); // black and white, and whoever's in it goes round
       if (f.tick <= 0 && !S.dis) { f.tick = f.tai ? 0.16 : CFG.field.tick; const A = S.foes.filter((q) => !q.dead && !q.sigs && hyp(q.x - f.x, q.z - f.z) < f.r); if (A.length) { const q = A[Math.floor(rnd() * A.length)]; ev(S, 'sear', { x: f.x, z: f.z, f: q }); if (hurt(S, q, 1, 'field')) k++; } }
       return f.t < f.T;
-    }); reap(S, k);
+    }); reap(S, k * CFG.auto);
   }
   /** Everything that works by itself once you have it: rifts, the giant, the dragon, the armour, and whatever the manuals do. */
   function powers(S, dt) {
@@ -868,12 +880,12 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       D.x += D.dx * v * dt; D.z += D.dz * v * dt; D.P.push(D.x, D.z); if (D.P.length > 90) D.P.splice(0, 2); each(D.x, D.z, 1.5, (f) => { if (f.sigs || D.hit.has(f)) return; D.hit.add(f); if (hurt(S, f, 3, 'dragon')) k++; }); if (D.t > 1.5) S.dragon = null;
     }
     const near = (n, r) => S.foes.filter((f) => !f.dead && !f.sigs && hyp(f.x - p.x, f.z - p.z) < r).sort((a, b) => hyp(a.x - p.x, a.z - p.z) - hyp(b.x - p.x, b.z - p.z)).slice(0, n);
-    if (has(S, 'armor') && Math.floor(S.beat) !== S.zapB && S.phase === 'play') { S.zapB = Math.floor(S.beat); near(3, 8.5).forEach((f) => { ev(S, 'zap', { f }); if (hurt(S, f, 2, 'zap')) k++; }); }
+    if (S.charge > S.beat && Math.floor(S.beat) !== S.zapB && S.phase === 'play') { S.zapB = Math.floor(S.beat); near(4, 9).forEach((f) => { ev(S, 'zap', { f }); if (hurt(S, f, 2, 'zap')) k++; }); }
     if (S.phase === 'play' && !S.dis) {
       if (st.swords && (S.swordT -= dt) <= 0) { S.swordT = st.swordT; const F = near(st.swords, 19); if (F.length) ev(S, 'volley', { F: F.map((f) => [f.x, f.z]) }); F.forEach((f) => { if (hurt(S, f, st.swordD, 'swords')) k++; }); }
-      if (st.quakeR && (S.quakeT -= dt) <= 0) { const c = crowd(S, p.x, p.z, 20); S.quakeT = c ? st.quakeT : 0.5; if (c) { ev(S, 'quake', { x: c.x, z: c.z, r: st.quakeR }); each(c.x, c.z, st.quakeR, (f) => { if (hurt(S, f, 3, 'quake')) k++; }); } }
+      if (S.quakes.length) S.quakes = S.quakes.filter((c) => { if (S.beat < c.at) return true; ev(S, 'quake', { x: c.x, z: c.z, r: st.quakeR }); each(c.x, c.z, st.quakeR, (f) => { if (hurt(S, f, 3, 'quake')) k++; }); return false; });
     }
-    reap(S, k);
+    reap(S, k * CFG.auto);
   }
   /** Something with a blade went through the old part of your line. What's behind the cut is gone; a ring you've closed is not. */
   function snip(S, f) {
@@ -919,7 +931,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       if (!c.mine && S.fields.length && owned(S, c.x, c.z)) { ev(S, 'fizzle', { x: c.x, z: c.z }); return false; } // not here
       if (S.beat < c.at) return true; let k = 0; ev(S, 'col', c);
       S.foes.forEach((f) => { if (!f.dead && !f.sigs && hyp(f.x - c.x, f.z - c.z) < c.r + f.r * 0.6 && hurt(S, f, c.dmg || 2, 'col')) k++; });
-      reap(S, k); if (!c.mine && p.parry > 0 && hyp(p.x - c.x, p.z - c.z) < c.r) clang(S);
+      reap(S, k * CFG.auto); if (!c.mine && p.parry > 0 && hyp(p.x - c.x, p.z - c.z) < c.r) clang(S);
       if (!c.mine && p.inv <= 0 && p.dt <= 0 && hyp(p.x - c.x, p.z - c.z) < c.r) harm(S, CFG.column, 'col');
       return false;
     });
@@ -1013,7 +1025,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   function rise(S, dt) {
     S.p.inv = 1; S.riseT -= dt; S.years = Math.min(S.cap, S.years + (S.heal * dt) / (S.riseN * 0.8)); if (S.riseT > 0) return;
     if (S.realm === LAST) { S.phase = 'won'; ev(S, 'won'); return; }
-    S.phase = 'play'; S.folds = null; S.pending++; S.lv++; S.chooseT = 1.6; S.spawn = { acc: 8, wait: 0.8, brute: 12, ring: 30, chief: 3 }; S.seeds = []; S.shade = null; wipe(S); const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 6, led: false }; S.n = 0; S.bookT = Math.min(S.bookT, 9); up(S, false);
+    S.phase = 'play'; S.folds = null; S.pending++; S.lv++; S.chooseT = 1.6; S.spawn = { acc: 8, wait: 0.8, brute: 12, ring: 30, chief: 3 }; S.seeds = []; S.shade = null; wipe(S); const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 6, led: false }; S.n = 0; up(S, false);
   }
   /** One realm further. You keep the share of a life you had. */
   function up(S, small) {
@@ -1043,9 +1055,11 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   function library(S, dt) {
     const B = S.book, C = CFG.book, p = S.p; if (dt <= 0) return;
     if (!B) { if ((S.bookT -= dt) > 0) return; S.bookT = rr(C.wait[0], C.wait[1]); const L = BOOKS.filter((k) => S.arts[k] === undefined || S.arts[k] < 14); if (!L.length) return;
-      const id = L[Math.floor(rnd() * L.length)], q = scatter(S, 13, 24, S.gems ? S.gems.L : []); let rank = clamp(Math.round((S.realm / LAST) * 13 + rr(-1.4, 1.9)), 0, 14); if (S.arts[id] !== undefined) rank = Math.min(14, Math.max(rank, S.arts[id] + 1)); S.book = { id, rank, x: q[0], z: q[1], t: 0 }; ev(S, 'book', S.book); return; }
-    B.t += dt; if (B.t > C.stay) { ev(S, 'bookGone', B); S.book = null; return; }
-    if (B.t > 0.6 && hyp(B.x - p.x, B.z - p.z) < C.r && !S.dis && !(S.strike && S.strike.spot) && S.hold <= 0) { S.found = B; S.book = null; S.resume = S.phase; S.phase = 'book'; ev(S, 'found', B); }
+      const id = L[Math.floor(rnd() * L.length)], q = scatter(S, 13, 24, S.gems ? S.gems.L : []); let rank = clamp(Math.round((S.realm / LAST) * 13 + rr(-0.6, 3)), 0, 14); if (S.arts[id] !== undefined) rank = Math.min(14, Math.max(rank, S.arts[id] + 1)); S.book = { id, rank, x: q[0], z: q[1], t: 0 }; ev(S, 'book', S.book); return; }
+    B.t += dt; if (B.t > C.stay && !B.mine) { ev(S, 'bookGone', B); S.book = null; return; }
+    if (!B.mine && B.t > 0.4 && hyp(B.x - p.x, B.z - p.z) < C.r) { B.mine = true; ev(S, 'bookGot', B); }
+    if (B.mine) { B.x = p.x; B.z = p.z; }
+    if (B.mine && !S.dis && !(S.strike && S.strike.spot) && S.hold <= 0 && S.pend <= 0) { S.found = B; S.book = null; S.resume = S.phase; S.phase = 'book'; ev(S, 'found', B); }
   }
   /** You've read the first page. Do you go on? */
   N.study = function (S, yes) {
@@ -1067,7 +1081,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   }
   function teach(S) {
     const p = S.p;
-    if (S.tut === 'fly') { S.went += hyp(p.vx, p.vz) * S.dw; if (S.went > 26) { S.tut = 'dodge'; const a = Math.atan2(p.hz, p.hx); for (let i = 0; i < 12; i++) { const b = a + (i / 11 - 0.5) * 1.5; add(S, 0, p.x + Math.cos(b) * 17, p.z + Math.sin(b) * 17, { slow: 1.15, lead: 0.2 }); } const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 5, led: false }; ev(S, 'lesson', { k: 'dodge' }); } }
+    if (S.tut === 'fly') { S.went += hyp(p.vx, p.vz) * S.dw; if (S.went > 13) { S.tut = 'dodge'; const a = Math.atan2(p.hz, p.hx); for (let i = 0; i < 12; i++) { const b = a + (i / 11 - 0.5) * 1.5; add(S, 0, p.x + Math.cos(b) * 17, p.z + Math.sin(b) * 17, { slow: 1.15, lead: 0.2 }); } const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 4, led: false }; ev(S, 'lesson', { k: 'dodge' }); } }
     if (S.tut === 'ring' && !S.ringed) { // heaven waits while you learn to draw
       const st = S.strike; S.wait = (S.wait || 0) + S.dw; if (S.loops.length && !S.dis) S.loops = S.loops.filter((L) => L.t < 2.5 || S.foes.some((f) => f.sigs && f.loop === L));
       if (S.foes.some((f) => f.sigs && f.loop)) { S.ringed = true; const b = Math.ceil(S.beat); S.strike = { from: b, at: b + 4, led: false }; ev(S, 'lesson', { k: 'held' }); }
@@ -1149,19 +1163,20 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
 (function (root) {
   'use strict';
   const N = (root.NLP = root.NLP || {});
-  N.lang = 'zh';
+  N.lang = 'en';
   const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 
   const T = {
     title: ['天雷只劈我', 'Lightning Only Strikes Me'],
     tag: ['你飞出什么形状，天雷就变成什么招。', 'Whatever shape you fly, the lightning casts.'],
-    start: ['开始', 'Play'], startN: ['第 {n} 世', 'Begin life {n}'], startUp: ['再飞一次', 'Fly again'], wipe: ['从头来过', 'Start over'], wipeQ: ['忘掉所有前世，从第一世重来？', 'Forget every past life and start from the first?'], yes: ['忘掉', 'Forget them'], no: ['算了', 'Never mind'],
+    start: ['开始', 'Play'], startN: ['第 {n} 世', 'Begin life {n}'], startUp: ['再飞一次', 'Fly again'], wipe: ['清空存档', 'Erase progress'], wipeQ: ['忘掉所有前世，从第一世重来？', 'Forget every past life and start from the first?'], yes: ['忘掉', 'Forget them'], no: ['算了', 'Never mind'],
     credit: ['Barry Chen 作品 · 代码、模型、音乐由 AI 生成', 'A game by Barry Chen · code, models and music made with AI'],
     ctl: { keys: ['<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 飞　<kbd>J</kbd><kbd>K</kbd> 出招　<kbd>Esc</kbd> 暂停', '<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> fly　<kbd>J</kbd><kbd>K</kbd> skills　<kbd>Esc</kbd> pause'], mouse: ['<b>鼠标</b> 飞　<b>左键</b> <b>右键</b> 出招　<kbd>Esc</kbd> 暂停', '<b>Mouse</b> fly　<b>Left</b> and <b>right button</b> skills　<kbd>Esc</kbd> pause'], touch: ['<b>左手</b> 按住推着飞　<b>右手</b> 点招', '<b>Left thumb</b> fly　<b>Right thumb</b> skills'], pad: ['<b>左摇杆</b> 飞　<b>A</b> <b>X</b> 出招', '<b>Left stick</b> fly　<b>A</b> and <b>X</b> skills'] },
-    toMouse: ['改用鼠标', 'Use a mouse'], toKeys: ['改用键盘', 'Use the keyboard'],
+    settings: ['设置', 'Settings'], language: ['语言 / Language', 'Language / 语言'], me: ['中文', 'English'], music: ['音乐', 'Music'], effects: ['音效', 'Sound effects'], steer: ['操作', 'Controls'], byKeys: ['键盘', 'Keyboard'], byMouse: ['鼠标', 'Mouse'], erase: ['存档', 'Progress'], moves: ['招式一览', 'Your moves'], noMoves: ['还没学会招式', 'Nothing learned yet'],
+    setKeys: { keys: ['<kbd>W</kbd><kbd>S</kbd> 选行　<kbd>A</kbd><kbd>D</kbd> 调整　<kbd>K</kbd> 返回　<kbd>M</kbd> 静音', '<kbd>W</kbd><kbd>S</kbd> row　<kbd>A</kbd><kbd>D</kbd> change　<kbd>K</kbd> back　<kbd>M</kbd> mute'], mouse: ['<kbd>M</kbd> 静音　<kbd>Esc</kbd> 返回', '<kbd>M</kbd> mute　<kbd>Esc</kbd> back'], touch: ['点右边的格子调音量', 'Tap along the bar to set the volume'], pad: ['<b>左摇杆</b> 选和调　<b>X</b> 返回', '<b>Left stick</b> choose and change　<b>X</b> back'] },
     /* what the two buttons are called on whatever you're holding */
     jName: { keys: ['J', 'J'], mouse: ['左键', 'the left button'], pad: ['A', 'A'] }, kName: { keys: ['K', 'K'], mouse: ['右键', 'the right button'], pad: ['X', 'X'] }, quoted: ['「{n}」', '“{n}”'], jShort: { keys: 'J', mouse: ['左键', 'L'], pad: 'A' }, kShort: { keys: 'K', mouse: ['右键', 'R'], pad: 'X' },
-    other: ['EN', '中文'], sound: ['声音', 'Sound'], calmFx: ['少闪屏', 'Fewer flashes'], diff: ['难度', 'Difficulty'], levels: [['简单', '中等', '困难', '逆天', '死劫'], ['Easy', 'Normal', 'Hard', 'Defiant', 'Doom']], levelD: [['落雷前红圈闪半秒。渡完劫回血 50%', '红圈只闪 0.2 秒，鬼出手更勤。渡完劫回血 40%', '没有红圈，听拍子躲。鬼更耐打。渡完劫回血 30%', '没有红圈，雷常连劈两道，鬼更凶更耐打。渡完劫回血 20%', '雷最急，鬼最凶、最耐打，也没人借寿给你。渡完劫只回 10%'], ['Red for half a second before it lands. A tribulation gives back 50% of your life', 'Red for a fifth of a second, and ghosts attack more often. A tribulation gives back 40%', 'No warning, go by the beat. Tougher ghosts. A tribulation gives back 30%', 'No warning, bolts often come twice, ghosts are tougher still. A tribulation gives back 20%', 'Quickest bolts, toughest ghosts, nobody to borrow from. A tribulation gives back only 10%']], full: ['全屏', 'Full screen'], on: ['开', 'on'], off: ['关', 'off'],
+    other: ['English', '中文'], sound: ['声音', 'Sound'], calmFx: ['少闪屏', 'Fewer flashes'], diff: ['难度', 'Difficulty'], levels: [['简单', '中等', '困难', '逆天', '死劫'], ['Easy', 'Normal', 'Hard', 'Defiant', 'Doom']], levelD: [['落雷前红圈闪半秒。渡完劫回血 50%', '红圈只闪 0.2 秒，鬼出手更勤。渡完劫回血 40%', '没有红圈，只听声：连敲三下的第一声，雷就锁死了。鬼更耐打。渡完劫回血 30%', '没有红圈，雷常连劈两道，鬼更凶更耐打。渡完劫回血 20%', '雷最急，鬼最凶、最耐打，也没人借寿给你。渡完劫只回 10%'], ['Red for half a second before it lands. A tribulation gives back 50% of your life', 'Red for a fifth of a second, and ghosts attack more often. A tribulation gives back 40%', 'No circle, go by ear: at the first of three quick knocks it has locked. Tougher ghosts. A tribulation gives back 30%', 'No warning, bolts often come twice, ghosts are tougher still. A tribulation gives back 20%', 'Quickest bolts, toughest ghosts, nobody to borrow from. A tribulation gives back only 10%']], full: ['全屏', 'Full screen'], on: ['开', 'On'], off: ['关', 'Off'],
     paused: ['停一停', 'Paused'], resume: ['接着飞', 'Keep flying'], quit: ['回到标题', 'Quit to title'],
     who: ['第 {n} 世 · {h}<br>{w}', 'Life {n} · {h}<br>{w}'], yr: ['年', (p) => (p.n === 1 ? 'year' : 'years')],
     realms: [['炼气', '筑基', '金丹', '元婴', '化神', '炼虚', '合体', '涅槃', '大帝', '人仙', '地仙', '玄仙', '金仙', '太乙金仙', '大罗金仙', '道元', '混元', '天神', '神王', '神皇', '主宰'], ['First Breath', 'Foundation', 'Golden Core', 'Nascent Soul', 'Divinity', 'Void', 'Union', 'Nirvana', 'Great Emperor', 'Mortal Immortal', 'Earth Immortal', 'Arcane Immortal', 'Golden Immortal', 'Taiyi Immortal', 'Daluo Immortal', 'Dao Origin', 'Primal Chaos', 'Celestial', 'God King', 'God Emperor', 'Sovereign']],
@@ -1176,7 +1191,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     t_fly2: ['飞过的地方，会留下一道痕', 'You leave a trail behind you'],
     t_dodge: ['从它们身边飞过去，让身后的痕扫到它们', 'Fly past them. Let your trail touch them'], t_dodge2: ['天雷要来了，它只劈你', 'The lightning is coming, and only for you'],
     t_lock: ['雷锁住前面那个圈了。换个方向，飞出去！', 'It has picked that circle. Turn and fly out of it!'], t_lock2: ['它总挑你正要去的地方。圈一红，马上就落', 'It always picks where you’re heading. Red means it’s about to land'],
-    t_ring: ['这个鬼将怕圈。绕着它飞一圈', 'This captain fears the ring. Fly one around him'], t_ring2: ['碰到自己的痕，圈就合上了', 'Touch your own trail and the ring closes'],
+    t_ring: ['你画的形状就是招。绕着它飞一圈', 'The shape you fly is the spell. Fly a ring around him'], t_ring2: ['碰到自己的痕，圈就合上，下一道雷把圈里全劈了', 'Touch your own trail to close it. The next bolt strikes everything inside'],
     t_held: ['圈住了！等雷锁定，往外一拐', 'Got him! When the bolt picks its spot, break away'], t_held2: ['鬼将一散，他那一队跟着散', 'When the captain goes, his whole band goes with him'],
     t_lance: ['它怕直。对准它，直直冲过去', 'He fears the straight line. Fly right at him'], t_lance2: ['雷一锁定你就拐开，它会接着往前冲', 'When it picks its spot, swerve. The bolt keeps going'],
     t_fork: ['它怕折。在它身边急转两下，像个 Z', 'He fears the zigzag. Turn hard twice beside him, like a Z'], t_fork2: ['每个急弯，雷都会分叉', 'Lightning branches off at every hard turn'],
@@ -1188,12 +1203,12 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     k_shade: ['影子还在那边。按 {k}！', 'Your shadow is still over there. Press {k}!'], k_shade2: ['和它换位，圈当场合上', 'Trade places with it and the ring snaps shut'],
     k_bell: ['被围住了。按 {k}！', 'You’re surrounded. Press {k}!'], k_bell2: ['三秒里谁也伤不到你，撞谁谁散', 'For three seconds nothing can hurt you. Ram them'],
     k_bloom: ['线上有鬼了。按 {k}！', 'There are ghosts on your line. Press {k}!'], k_bloom2: ['把它们的寿元吸过来，线还留着，等雷来劈', 'Drink their years. The line stays for the bolt to follow'],
-    k_storm: ['招画好了。按 {k}，现在就叫雷！', 'It’s drawn. Press {k} and call the bolt now!'], k_storm2: ['花一点寿元。雷马上到，记得飞出圈', 'It costs a little life, and it’s quick. Get out of its circle'],
+    k_storm: ['招画好了。按 {k}，现在就叫雷！', 'It’s drawn. Press {k} and call the bolt now!'], k_storm2: ['花一点寿元，躲开就还你。雷马上到，记得飞出圈', 'It costs a little life, and dodging wins it back. It’s quick, so get out of its circle'],
     t_trib: ['天劫来了，一共 {n} 重', 'A tribulation: {n} folds of thunder'], t_last: ['最后一劫，一共 {n} 重', 'The last tribulation: {n} folds of thunder'], t_trib2: ['没有鬼，只有雷。躲开一道，破一重', 'No ghosts, only lightning. Every bolt you dodge breaks a fold'],
     t_verse: ['天在画「{n}」。你也画一个，把雷打回去', 'Heaven is drawing the {n}. Draw it back'], t_verse2: ['顺着空出来的路飞就行，一下破三重', 'Just follow the way through. That breaks three folds at once'],
     t_gem: ['这一境，还得找到天材地宝', 'This realm asks for a treasure too'], t_gem2: ['它就长在这片云海里，跟着箭头飞过去', 'It’s somewhere in these clouds. Follow the arrow'], t_full: ['修为满了，还差 {n} 件天材地宝', (p) => 'You’re ready. ' + pl(p.n, 'treasure', 'treasures') + ' still to find'], t_full2: ['跟着屏幕边的箭头去找', 'Follow the arrow at the edge of the screen'],
     t_book: ['附近掉了一本功法', 'Somebody’s manual has turned up nearby'], t_book2: ['跟着书形的箭头去捡，过一会儿就没了', 'Follow the book at the edge of the screen. It won’t wait long'],
-    t_late: ['雷落在圈里。圈一出现就换方向，飞出去', 'It lands inside the circle. The moment you see one, turn and get out'], t_blind: ['雷总劈你正要去的地方。快落时换个方向', 'It strikes where you’re heading. Turn away just before the beat'],
+    t_late: ['雷落在圈里。圈一出现就换方向，飞出去', 'It lands inside the circle. The moment you see one, turn and get out'], t_blind: ['听到“叮”的一声，雷就锁死了。马上换方向', 'When you hear it lock, turn at once. It can’t follow you any more'],
     j_sword: ['来不及拐弯？按 {j}！', 'No time to turn? Press {j}!'], j_sword2: ['一下冲出圈，雷劈在你身后', 'Dash clean out of the circle'], j_shade: ['影子能替你挨雷。按 {j}！', 'Your shadow can take this one. Press {j}!'], j_shade2: ['你闪开，影子留在原地', 'You slip away, it stays behind'], j_bell: ['不用躲。按 {j}，扣钟！', 'No need to dodge. Press {j} and raise the bell!'], j_bell2: ['雷快落到头上时按，连雷带鬼一起弹开', 'Press just before it lands. Bolt and ghosts both bounce off'], j_bloom: ['按 {j}，散成花瓣！', 'Press {j} and come apart in petals!'], j_bloom2: ['雷从花瓣里穿过去，伤不到你', 'The bolt goes straight through you'], j_storm: ['按 {j}，冲出去！', 'Press {j} and dash out!'], j_storm2: ['能连冲两次，第二下还能换方向', 'You have two. The second can go another way'],
 
     /* who you are this time */
@@ -1203,7 +1218,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
       shade: { g: '影', n: ['半影', 'Banying'], w: ['影', 'Shade'], r: ['位移', 'Mobility'], q: ['影子先到，人随后就来。', 'The shadow gets there first. The rest follows.'], j: ['脱影', 'Slip'], jd: ['人闪开，影子留下挨雷，还能换回一点寿元。鬼分不清，先去追影子', 'Slip away and leave your shadow to take the bolt. You win back a little life, and ghosts chase it too'], k: ['换影', 'Swap'], kd: ['和影子换位，圈当场合上，落脚处的鬼被震开。渡劫时还能驱散雷', 'Trade places with your shadow. The ring snaps shut and ghosts where you land are knocked away. In a tribulation it clears the thunder'] },
       bell: { g: '钟', n: ['不响', 'Buxiang'], w: ['钟', 'Bell'], r: ['保命', 'Survival'], q: ['敲了三十年钟，头一回有雷答应。', 'Thirty years of ringing bells, and at last the thunder answers.'], j: ['扣钟', 'Toll'], jd: ['不躲，雷快落下时拿钟硬接，连雷带鬼都弹回去，还能敲出几年寿元', 'Don’t dodge. Raise it just before the bolt lands. Bolt and ghosts bounce off, and you gain a few years'], k: ['金钟罩', 'Great Bell'], kd: ['三秒里谁也伤不到你，天雷也不用躲，撞谁谁散', 'For three seconds nothing can hurt you, not even the bolt. Ram anything you like'] },
       bloom: { g: '花', n: ['采采', 'Caicai'], w: ['花', 'Bloom'], r: ['回血', 'Healing'], q: ['看见花就摘，看见鬼也摘。', 'Picks flowers. Picks ghosts too.'], j: ['化花', 'Scatter'], jd: ['散成花瓣穿过去，一边躲，一边还能画', 'Come apart in petals. Nothing can touch you, and you keep drawing'], k: ['采', 'Harvest'], kd: ['吸走线上每只鬼的寿元。线还留着，天雷照样顺着它劈', 'Drink the years of every ghost on your line. The line stays, and the bolt still follows it'] },
-      storm: { g: '雷', n: ['惊蛰', 'Jingzhe'], w: ['雷', 'Storm'], r: ['爆发', 'Burst'], q: ['别人躲雷，这位嫌雷来得慢。', 'Others run from lightning. This one finds it slow.'], j: ['连闪', 'Double Step'], jd: ['能接连闪两次', 'Two short dashes, one after the other'], k: ['引雷', 'Beckon'], kd: ['花一点寿元，马上再叫一道雷，这道雷拿回的寿元多一半', 'Spend a little life to call another bolt right now. It wins back half as much again'] }
+      storm: { g: '雷', n: ['惊蛰', 'Jingzhe'], w: ['雷', 'Storm'], r: ['爆发', 'Burst'], q: ['别人躲雷，这位嫌雷来得慢。', 'Others run from lightning. This one finds it slow.'], j: ['连闪', 'Double Step'], jd: ['能接连闪两次', 'Two short dashes, one after the other'], k: ['引雷', 'Beckon'], kd: ['花一点寿元，马上再叫一道雷。躲开就还给你，拿回的寿元还多一半', 'Spend a little life to call another bolt right now. Dodge it to get that back, and half as much again from the ghosts'] }
     },
 
     /* pops */
@@ -1211,8 +1226,8 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     close: ['险！', 'Close!'], hitN: ['{n} 连', '×{n}'], caught: ['圈住 {n}', '{n} held'], lost: ['−{n} 年', (p) => '−' + pl(p.n, 'year', 'years')], gain: ['+{n} 年', (p) => '+' + pl(p.n, 'year', 'years')], ward: ['符挡住了', 'Warded'],
 /* what each realm gives you, said once when you get there and again when you pause */
     gift: [
-      { eight: ['能画 8 字了', '左一圈右一圈，交叉的地方炸开。一笔画出几样形状，拿回的寿元更多'], pearl: ['雷丹', '画成一个形状，丹就满了，光躲要躲四次。下次躲开，它会炸开'], soul: ['元婴出窍', '它跟着你飞，也留一道痕。你险闪时，它替你杀出去'], field: ['化神法域', '画成形状再躲开，那片地就归你。鬼变慢，它们的雷也落不进来'], rift: ['虚空裂隙', '画成形状再躲开，雷会把天劈出一道口子，把鬼吸进去碾碎'], titan: ['法相天地', '每画成三个形状，一尊巨大的你从云里起来，一掌拍下去'], phoenix: ['涅槃重生', '寿元烧尽时，浴火再活一次。每一界只有一回'], awe: ['帝威', '连躲五道雷，满场的鬼都跪下，鬼将身上的符也烧掉一张'], seal: ['八卦阵', '圈过的地方留下八卦，过一拍再劈一次'], tree: ['雷树', '分叉的雷再长出分叉，一路传下去'], dragon: ['雷龙', '直冲射出去的雷化成一条龙，自己追着鬼咬'], taiji: ['太极图', '8 字炸开的地方转起太极，把鬼卷进去磨'], three: ['三花聚顶', '雷丹变成三颗，满得更快，另外两颗自己找鬼多的地方'], trio: ['一气化三清', '元婴变成三个，险闪时一起杀出去'], ground: ['言出法随', '躲开一道雷，脚下就是你的法域，不用画形状'], echo: ['混元一气', '一笔画出两样形状，同一道雷会再劈一遍'], armor: ['神雷甲', '每一拍，身上的雷自己电身边的三个鬼'], giant: ['万丈法相', '每画成一个形状，法相就拍一掌'], judge: ['天罚', '每躲开一道雷，天就替你罚一个鬼将'], tame: ['天雷归你管', '天雷不劈你了，你往哪儿飞，它就劈哪儿最密的鬼'] },
-      { eight: ['Figure Eight', 'One loop left, one loop right, and it blows up where you crossed. Several shapes in one stroke win back more years'], pearl: ['Thunder Pearl', 'One shape fills it, or four dodges. Your next dodge sets it off'], soul: ['Spirit Twin', 'It flies beside you with a line of its own, and strikes when you dodge close'], field: ['Holy Ground', 'Fly a shape, dodge, and that ground is yours. Ghosts slow down and their lightning can’t land'], rift: ['Rift', 'Fly a shape, dodge, and the bolt tears the sky open. Ghosts are dragged in and crushed'], titan: ['The Giant', 'Every third shape, a giant you rises out of the clouds and brings its hand down'], phoenix: ['Rebirth', 'When your years run out, you rise again in fire. Once in every world'], awe: ['Majesty', 'Dodge five bolts in a row and every ghost kneels. Captains lose a sign'], seal: ['Eight Trigrams', 'Every ring leaves the trigrams behind, and they strike again a beat later'], tree: ['Thunder Tree', 'Every fork of lightning grows forks of its own'], dragon: ['Thunder Dragon', 'Your lance turns into a dragon and goes hunting'], taiji: ['Yin and Yang', 'Where an eight goes off, black and white begin to turn, and grind up whoever is near'], three: ['Three Flowers', 'Three pearls now, quicker to fill, and two of them find a crowd by themselves'], trio: ['Three Pure Ones', 'Your twin is three now, and they strike together'], ground: ['Word Is Law', 'Every bolt you dodge leaves holy ground, shape or no shape'], echo: ['Primal Echo', 'Two shapes in one stroke, and the same bolt falls again'], armor: ['Thunder Armour', 'On every beat your armour strikes the three ghosts nearest you'], giant: ['Ten Thousand Feet', 'Every single shape brings the giant’s hand down'], judge: ['Judgement', 'Every bolt you dodge, heaven punishes a captain for you'], tame: ['It Listens to You', 'The lightning stops coming for you. It strikes the thickest crowd near you instead'] }
+      { eight: ['能画 8 字了', '左一圈右一圈，交叉的地方炸开。一笔画出几样形状，拿回的寿元更多'], pearl: ['雷丹', '画成一个形状，丹就满了，光躲要躲六次。下次躲开，它会炸开'], soul: ['元婴出窍', '它跟着你飞，也留一道痕。你险闪时，它替你杀出去'], field: ['化神法域', '画成形状再躲开，那片地就归你。鬼变慢，它们的雷也落不进来'], rift: ['虚空裂隙', '画成形状再躲开，雷会把天劈出一道口子，把鬼吸进去碾碎'], titan: ['法相天地', '每画成三个形状，一尊巨大的你从云里起来，一掌拍下去'], phoenix: ['涅槃重生', '寿元烧尽时，浴火再活一次。每一界只有一回'], awe: ['帝威', '连躲五道雷，满场的鬼都跪下，鬼将身上的符也烧掉一张'], seal: ['八卦阵', '圈过的地方留下八卦，过一拍再劈一次'], tree: ['雷树', '分叉的雷再长出分叉，一路传下去'], dragon: ['雷龙', '直冲射出去的雷化成一条龙，自己追着鬼咬'], taiji: ['太极图', '8 字炸开的地方转起太极，把鬼卷进去磨'], three: ['三花聚顶', '雷丹变成三颗，另外两颗自己找鬼多的地方'], trio: ['一气化三清', '元婴变成三个，险闪时一起杀出去'], ground: ['言出法随', '画成形状，法域一开就是两片，另一片落在鬼最多的地方'], echo: ['混元一气', '一笔画出两样形状，同一道雷会再劈一遍'], armor: ['神雷甲', '画成形状后，身上带雷四拍，每拍电身边四个鬼'], giant: ['万丈法相', '每画成一个形状，法相就拍一掌'], judge: ['天罚', '每画成一个形状，天就替你罚一个鬼将'], tame: ['天雷归你管', '天雷不劈你了，你往哪儿飞，它就劈哪儿最密的鬼'] },
+      { eight: ['Figure Eight', 'One loop left, one loop right, and it blows up where you crossed. Several shapes in one stroke win back more years'], pearl: ['Thunder Pearl', 'One shape fills it, or six dodges. Your next dodge sets it off'], soul: ['Spirit Twin', 'It flies beside you with a line of its own, and strikes when you dodge close'], field: ['Holy Ground', 'Fly a shape, dodge, and that ground is yours. Ghosts slow down and their lightning can’t land'], rift: ['Rift', 'Fly a shape, dodge, and the bolt tears the sky open. Ghosts are dragged in and crushed'], titan: ['The Giant', 'Every third shape, a giant you rises out of the clouds and brings its hand down'], phoenix: ['Rebirth', 'When your years run out, you rise again in fire. Once in every world'], awe: ['Majesty', 'Dodge five bolts in a row and every ghost kneels. Captains lose a sign'], seal: ['Eight Trigrams', 'Every ring leaves the trigrams behind, and they strike again a beat later'], tree: ['Thunder Tree', 'Every fork of lightning grows forks of its own'], dragon: ['Thunder Dragon', 'Your lance turns into a dragon and goes hunting'], taiji: ['Yin and Yang', 'Where an eight goes off, black and white begin to turn, and grind up whoever is near'], three: ['Three Flowers', 'Three pearls now, and two of them find a crowd by themselves'], trio: ['Three Pure Ones', 'Your twin is three now, and they strike together'], ground: ['Word Is Law', 'Every shape opens two holy grounds, the second where the crowd is thickest'], echo: ['Primal Echo', 'Two shapes in one stroke, and the same bolt falls again'], armor: ['Thunder Armour', 'A shape charges your armour for four beats. Each beat it strikes the four ghosts nearest you'], giant: ['Ten Thousand Feet', 'Every single shape brings the giant’s hand down'], judge: ['Judgement', 'Every shape you fly, heaven punishes a captain for you'], tame: ['It Listens to You', 'The lightning stops coming for you. It strikes the thickest crowd near you instead'] }
     ],
     /* what grows out there */
     gem: [{ lingzhi: '千年灵芝', peach: '蟠桃', lotus: '雪莲', ginseng: '参娃', feather: '凤羽', star: '星髓' }, { lingzhi: 'Lingzhi', peach: 'Peach of Ages', lotus: 'Snow Lotus', ginseng: 'Walking Ginseng', feather: 'Phoenix Feather', star: 'Star Marrow' }],
@@ -1223,8 +1238,8 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
     learnt: ['练成「{n}」', 'You learned {n}'],
     book: {
       body: ['金', '不坏金身', '受的伤少 {a}%', 'Golden Body', 'You take {a}% less harm'], devour: ['霞', '吞霞诀', '劈鬼拿回的寿元多 {a}%', 'Drinking the Dawn', 'Ghosts give back {a}% more years'], step: ['云', '踏云步', '飞得快 {a}%，出招恢复快 {b}%', 'Cloud Steps', 'Fly {a}% faster, and your skills return {b}% sooner'],
-      swords: ['剑', '万剑诀', '每 {b} 秒，{a} 把飞剑自己去找鬼', 'Ten Thousand Swords', 'Every {b} seconds, {a} flying swords find a ghost each'], thunder: ['引', '引雷诀', '每躲开一道雷，再落 {a} 道替你劈鬼', 'Calling Thunder', 'Every bolt you dodge, {a} more fall on ghosts'], frost: ['冰', '玄冰诀', '靠近你的鬼，慢 {a}%', 'Black Ice', 'Ghosts near you are {a}% slower'],
-      long: ['寿', '长生诀', '寿元烧得慢 {a}%', 'Long Life', 'Your years burn {a}% slower'], insight: ['道', '悟道经', '修为多得 {a}%', 'Seeing the Way', 'Every ghost counts for {a}% more'], quake: ['印', '镇岳印', '每 {b} 秒，一方大印砸向最密的那群鬼', 'Mountain Seal', 'Every {b} seconds a great seal falls on the thickest crowd'],
+      swords: ['剑', '万剑诀', '每 {b} 秒，{a} 把飞剑自己去找鬼', 'Ten Thousand Swords', 'Every {b} seconds, {a} flying swords find a ghost each'], thunder: ['引', '引雷诀', '每画成一个形状，再落 {a} 道雷替你劈鬼', 'Calling Thunder', 'Every shape you fly calls {a} more bolts down on ghosts'], frost: ['冰', '玄冰诀', '靠近你的鬼，慢 {a}%', 'Black Ice', 'Ghosts near you are {a}% slower'],
+      long: ['寿', '长生诀', '寿元烧得慢 {a}%', 'Long Life', 'Your years burn {a}% slower'], insight: ['道', '悟道经', '修为多得 {a}%', 'Seeing the Way', 'Every ghost counts for {a}% more'], quake: ['印', '镇岳印', '每画成一个形状，一方 {a} 步宽的大印砸向最密的鬼群', 'Mountain Seal', 'Every shape you fly drops a great seal, {a} paces wide, on the thickest crowd'],
     },
     t_tough: ['这里的鬼皮厚，光躲开劈不死', 'Thick skins: a bare line only wounds them'], t_tough2: ['画出形状再躲，一下就碎。脚下的环是它还能挨几下', 'Fly a shape, dodge, and they shatter. The ring at their feet shows the hits they have left'],
     t_snip: ['痕被剪断了', 'Your line was cut'], t_snip2: ['带剪刀的鬼冲过旧痕，前面那段就没了。圈合上了就剪不断', 'Ghosts with shears cut the old part of your line. A closed ring can’t be cut'],
@@ -1283,7 +1298,7 @@ body.touch .jk { pointer-events: auto; } body.touch #jk { right: max(20px, env(s
   N.sBy = (k, dev) => pick(T[k][dev] || T[k].keys);
   /** A manual, at the rank you found it. */
   N.rankText = (r) => { const i = N.lang === 'zh' ? 0 : 1, a = T.ranks[i][Math.floor(r / 3)], b = T.grades[i][r % 3]; return i ? a + ' rank, ' + b + ' grade' : a + b; };
-  N.bookText = (id, rank) => { const u = T.book[id], q = rank / 14, m = (a, b) => a + (b - a) * q, pc = (a, b) => Math.round(m(a, b) * 100), F = { body: [pc(0.12, 0.5)], devour: [pc(0.15, 0.7)], step: [pc(0.04, 0.14), pc(0.08, 0.3)], swords: [Math.round(m(1, 6)), Math.round((2.6 - 1.3 * q) * 10) / 10], thunder: [Math.round(m(1, 6))], frost: [pc(0.35, 0.65)], long: [pc(0.15, 0.55)], insight: [pc(0.1, 0.45)], quake: [0, Math.round((5 - 2 * q) * 10) / 10] }[id] || [0], zh = N.lang === 'zh'; return { g: u[0], n: zh ? u[1] : u[3], d: pick(zh ? u[2] : u[4], 0).replace('{a}', F[0]).replace('{b}', F[1]), r: N.rankText(rank), t: Math.floor(rank / 3) }; };
+  N.bookText = (id, rank) => { const u = T.book[id], q = rank / 14, m = (a, b) => a + (b - a) * q, pc = (a, b) => Math.round(m(a, b) * 100), F = { body: [pc(0.12, 0.5)], devour: [pc(0.15, 0.7)], step: [pc(0.04, 0.14), pc(0.08, 0.3)], swords: [Math.round(m(1, 6)), Math.round((2.6 - 1.3 * q) * 10) / 10], thunder: [Math.round(m(2, 6))], frost: [pc(0.35, 0.65)], long: [pc(0.15, 0.55)], insight: [pc(0.1, 0.45)], quake: [Math.round(m(8, 16))] }[id] || [0], zh = N.lang === 'zh'; return { g: u[0], n: zh ? u[1] : u[3], d: pick(zh ? u[2] : u[4], 0).replace('{a}', F[0]).replace('{b}', F[1]), r: N.rankText(rank), t: Math.floor(rank / 3) }; };
   N.shapeText = (k) => { const u = T.shape[k]; return N.lang === 'zh' ? { n: u[0], f: u[1], d: u[2] } : { n: u[3], f: u[4], d: u[5] }; };
   /** The shapes as line drawings, for buttons, cards and signs at the edge of the screen. */
   const LINE = { ring: '<circle cx="12" cy="12" r="7.6"/>', fork: '<path d="M5.4 5H18.6L5.4 19H18.6"/>', lance: '<path d="M12 21.2V3.4M6.6 8.8L12 3.2l5.4 5.6"/>', eight: '<circle cx="12" cy="7.5" r="4.2"/><circle cx="12" cy="16.5" r="4.8"/>' };
@@ -2856,7 +2871,7 @@ void main(){
       if (f.dead) return; f.mk = (f.mk || 0) + ((f.mark ? 1 : 0) - (f.mk || 0)) * damp(16, fdt); const y = f.k === 4 ? 2.75 + Math.sin(time * 1.4 + f.ph) * 0.3 : 0.22 + Math.sin(time * 3.1 + f.ph) * 0.11, sc = f.k === 2 ? 1.05 : f.k === 4 ? 1.12 : f.k === 5 ? 1.18 : 1.16;
       const lunge = f.k === 1 && f.st === 2, back = f.k === 1 && f.st === 1, held = f.loop ? 1 : 0, jx = held ? Math.sin(time * 61 + f.ph * 7) * 0.05 : 0;
       const Q = f.m || (f.m = SETS[N.world(S.realm)][f.k]), kneel = f.awe > 0 ? 1 : 0, gilt = S.realm >= N.WORLD[3] && f.k ? 1.16 : 0; Q.put(f.x + jx, y + held * 0.35 - kneel * 0.3, f.z, sc * (1 + f.fl * 0.10), f.k === 4 ? Math.sin(time * 0.9 + f.ph) * 0.55 : f.yaw, f.k === 4 ? -0.55 * look.lean * 3 : held ? -0.18 : lunge ? 0.75 : back ? -0.28 : LEAN[f.k] + f.v * 0.012 + kneel * 0.6, f.k === 4 ? time * 0.5 + f.ph : Math.sin(time * 2.2 + f.ph) * 0.07, f.ph, f.mk, Math.max(f.fl * 0.85, f.hp < f.hp0 && !f.sigs ? 0.14 : 0), gilt, clamp(f.t * 3.2, 0.02, 1)); dq(f.x, f.z, f.r * 2.3, 10, [0.004, 0.005, 0.01], 0, 0.42 * clamp(f.t * 3, 0, 1));
-      if (f.hp0 > 1 && !f.sigs) { const last = f.hp <= 1; if (last || f.hp < f.hp0 || !f.chief || f.loose || f.chief.dead) dq(f.x, f.z, f.r * 1.3 + 0.4, 15, last ? [1.3, 0.34, 0.08] : [0.36, 0.50, 0.66], 0, f.hp, 0.25, f.hp0); if (f.hp < f.hp0 && R() < fdt * 5) puff(f.x + rr(-0.4, 0.4), rr(0.8, 2), f.z + rr(-0.4, 0.4), rr(0.05, 0.09), 0, rr(1, 3), 0, 1, [1, 0.45, 0.12], 0.4, { k: 3 }); } // a thick skin: a ring at its feet with a piece for every hit it still takes, and red once there's only one left
+      if (f.hp0 > 1 && !f.sigs) { const last = f.hp <= 1; if (last || f.hp < f.hp0 || !f.chief || f.loose || f.chief.dead) dq(f.x, f.z, f.r * 1.3 + 0.4, 15, last ? [1.5, 0.40, 0.09] : [0.56, 0.78, 1.0], 0, f.hp, 0.25, f.hp0); if (f.hp < f.hp0 && R() < fdt * 5) puff(f.x + rr(-0.4, 0.4), rr(0.8, 2), f.z + rr(-0.4, 0.4), rr(0.05, 0.09), 0, rr(1, 3), 0, 1, [1, 0.45, 0.12], 0.4, { k: 3 }); } // a thick skin: a ring at its feet with a piece for every hit it still takes, and red once there's only one left
       if (R() < fdt * 4) stamp(f.x, f.z, f.r * 1.7, 0.12, 0, 0);
       if (f.mk > 0.5 && R() < fdt * (2 + fx.charge * 9)) puff(f.x + rr(-0.4, 0.4), rr(0.5, 2), f.z + rr(-0.4, 0.4), rr(0.03, 0.05), rr(-3, 3), rr(1, 5), rr(-3, 3), 1, pal.glow, rr(0.1, 0.24), { k: 4 });
       if (f.keen && !f.loop) { const o = back || lunge ? 0.18 + 0.5 * Math.abs(Math.sin(time * 22)) : 0.42, h = f.yaw, b = back || lunge ? 2.6 : 1.2; [-1, 1].forEach((s) => { const a = h + s * o; P[0] = f.x - Math.sin(a) * 0.5; P[1] = 1.5; P[2] = f.z - Math.cos(a) * 0.5; P[3] = f.x + Math.sin(a) * 1.75; P[4] = 1.5; P[5] = f.z + Math.cos(a) * 1.75; ribbon(topS, 2, (i) => 0.11 * (1 - i * 0.6), () => set(1.0 * b, 0.16 * b, 0.22 * b, 0.3), 0, true); }); } // shears
@@ -3008,7 +3023,7 @@ void main(){
     // treasures: a light you can see from a long way off
     if (S.gems) S.gems.L.forEach((g) => { const m = MS['gem_' + g.k], c = GEMC[g.k], u = ease(g.t / 0.6), hop = g.run ? Math.abs(Math.sin(g.t * 11)) * 0.7 : 0, near = clamp(1 - Math.hypot(g.x - p.x, g.z - p.z) / 12, 0, 1); m.put(g.x, 1.55 + Math.sin(time * 2 + g.x) * 0.2 + hop + (1 - u) * 14, g.z, 1.5, g.k === 'ginseng' ? g.yaw : time * 0.9, g.run ? 0.35 : 0, g.run ? Math.sin(g.t * 22) * 0.25 : 0, g.a, 0.3 + near * 0.5, 0, 0, 1); dq(g.x, g.z, 3.4, 10, c, 0, 0.36 + near * 0.3); beamUp(glowS, g.x, g.z, 0, 24, 1.5, c, 0.16 * u); beamUp(glowS, g.x, g.z, 0, 24, 0.32, c, 0.5 * u); for (let i = 0; i < 2; i++) { const a = time * (i ? -1.1 : 1.5); arc(g.x, 0.5, g.z, 1.9 + i * 0.5, a, a + 4.2, 0.06, c, 1.5 + near * 2, topS, 0.1); } if (R() < fdt * 14) { const a = R() * TAU; puff(g.x + Math.cos(a) * 1.4, rr(0.3, 2.6), g.z + Math.sin(a) * 1.4, rr(0.03, 0.08), 0, rr(1, 3), 0, 1, c, 0.8, { k: 4 }); } });
     // a manual, open, with its grade for a colour
-    if (S.book) { const b = S.book, c = TIER[Math.floor(b.rank / 3)], u = ease(b.t / 0.7), left = 24 - b.t, bl = left < 5 && Math.sin(time * 12) > 0.2 ? 0.35 : 1; MS.tome.put(b.x, 2.0 + Math.sin(time * 1.8) * 0.25 + (1 - u) * 16, b.z, 1.9, time * 0.7, 0.55, 0, 0, 0.5, 0, 0, bl); dq(b.x, b.z, 3.6, 10, c, 0, 0.42 * bl); beamUp(glowS, b.x, b.z, 0, 26, 1.7, c, 0.2 * u * bl); beamUp(glowS, b.x, b.z, 0, 26, 0.3, WHITE, 0.55 * u * bl); for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + time * 0.8; arc(b.x, 0.5, b.z, 2.3, a, a + 0.62, 0.10, c, 2.2 * bl, topS, 0.1); } if (R() < fdt * 16) puff(b.x + rr(-1, 1), 2.2, b.z + rr(-1, 1), rr(0.10, 0.2), rr(-1, 1), rr(1.5, 4), rr(-1, 1), 5, [0.95, 0.88, 0.7], 0.9, { spin: rr(-6, 6), a: 0.9 }); }
+    if (S.book) { const b = S.book, c = TIER[Math.floor(b.rank / 3)], u = ease(b.t / 0.7), left = b.mine ? 9 : N.CFG.book.stay - b.t, bl = left < 5 && Math.sin(time * 12) > 0.2 ? 0.35 : 1; MS.tome.put(b.x, 2.0 + Math.sin(time * 1.8) * 0.25 + (1 - u) * 16, b.z, 1.9, time * 0.7, 0.55, 0, 0, 0.5, 0, 0, bl); dq(b.x, b.z, 3.6, 10, c, 0, 0.42 * bl); beamUp(glowS, b.x, b.z, 0, 26, 1.7, c, 0.2 * u * bl); beamUp(glowS, b.x, b.z, 0, 26, 0.3, WHITE, 0.55 * u * bl); for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + time * 0.8; arc(b.x, 0.5, b.z, 2.3, a, a + 0.62, 0.10, c, 2.2 * bl, topS, 0.1); } if (R() < fdt * 16) puff(b.x + rr(-1, 1), 2.2, b.z + rr(-1, 1), rr(0.10, 0.2), rr(-1, 1), rr(1.5, 4), rr(-1, 1), 5, [0.95, 0.88, 0.7], 0.9, { spin: rr(-6, 6), a: 0.9 }); }
     // the giant: gold, see-through, and only its hand is real
     if (S.titan) { const q = S.titan, u = clamp(q.t / q.T, 0, 1), o = clamp((q.t - q.T) / 0.7, 0, 1), k = Math.min(1, q.t * 5) * (1 - o); me.put(q.x, 0.2, q.z - 7.5, 6.2, 0, 0.30 * u + 0.12 * o, 0, 0, 0.5, u >= 1 ? 0.5 * (1 - o) : 0, 1.9, 0.40 * k); MS.zhang.put(q.x, 0.2 + (1 - u * u) * 7, q.z, q.r * 0.5, 0.3, 0, 0, 0, 0.4, u >= 1 ? 0.2 * (1 - o) : 0.1, 1.9, (0.12 + 0.6 * u * u * u) * k); dq(q.x, q.z, q.r, 12, [1.5, 1.0, 0.3], 0, u, 0.5); }
     palms = palms.filter((q) => (q.t += fdt) < 0.6); palms.forEach((q) => { const u = clamp(q.t / 0.2, 0, 1), o = clamp((q.t - 0.28) / 0.3, 0, 1); MS.zhang.put(q.x, 0.2 + (1 - u * u) * 6.5, q.z, q.r * 0.42, q.a, 0, 0, 0, 0.3, 0, 0, Math.min(1 - o, 0.25 + u * 0.75)); });
@@ -3024,7 +3039,7 @@ void main(){
     const st = S.stat; if (st.frost && S.phase !== 'rise') { dq(p.x, p.z, st.frost, 10, [0.05, 0.22, 0.34], 0, 0.30); arc(p.x, 0.42, p.z, st.frost, time * 0.3, time * 0.3 + TAU, 0.05, [0.5, 0.9, 1], 0.8, glowS, 0.1); if (R() < fdt * 26) { const a = R() * TAU, d = st.frost * Math.sqrt(R()); puff(p.x + Math.cos(a) * d, rr(1, 3), p.z + Math.sin(a) * d, rr(0.05, 0.11), rr(-1, 1), -1.5, rr(-1, 1), 5, [0.75, 0.95, 1], 0.9, { spin: rr(-5, 5) }); } }
     if (st.swords && S.phase !== 'rise') for (let i = 0; i < Math.min(6, st.swords); i++) { const a = (i / Math.min(6, st.swords)) * TAU + time * 1.2; MS.sword.put(p.x + Math.cos(a) * 1.9, 2.9 + Math.sin(time * 2 + i) * 0.15, p.z + Math.sin(a) * 1.9, 0.72, -a, 0, 0, i, 0.5, 0, 0, 1); }
     drops = drops.filter((q) => (q.t += fdt) < 0.6); drops.forEach((q) => { if (q.t < 0) return; const u = clamp(q.t / 0.13, 0, 1), o = clamp((q.t - 0.3) / 0.3, 0, 1); if (u >= 1 && !q.hit) { q.hit = 1; spark(q.x, 0.6, q.z, 6, 10, WHITE, 4); stamp(q.x, q.z, 1.5, 0.8, 0, 0.7); } MS.sword.put(q.x, 1.4 + (1 - u) * 14, q.z, 1.7, q.x, 0, 0, 0, 0.7, u < 1 ? 0.6 : 0, 0, 1 - o); });
-    if (N.has(S, 'armor') && S.phase === 'play' && R() < fdt * 9) { const a = R() * TAU, b = a + rr(0.6, 1.6); bolt([p.x + Math.cos(a) * 1.2, rr(0.8, 2.4), p.z + Math.sin(a) * 1.2], [p.x + Math.cos(b) * 1.2, rr(0.8, 2.4), p.z + Math.sin(b) * 1.2], 0.06, 0.1, pal.glow, { k: 3, amp: 0.4, n: 6 }); }
+    if (S.charge > S.beat && S.phase === 'play' && R() < fdt * 14) { const a = R() * TAU, b = a + rr(0.6, 1.6); bolt([p.x + Math.cos(a) * 1.2, rr(0.8, 2.4), p.z + Math.sin(a) * 1.2], [p.x + Math.cos(b) * 1.2, rr(0.8, 2.4), p.z + Math.sin(b) * 1.2], 0.06, 0.1, pal.glow, { k: 3, amp: 0.4, n: 6 }); }
     if (S.book === null && N.has(S, 'phoenix') && S.reborn < N.world(S.realm) && S.phase === 'play' && R() < fdt * 7) puff(p.x + rr(-0.6, 0.6), 0.8, p.z + rr(-0.6, 0.6), rr(0.05, 0.1), rr(-1, 1), rr(1, 3), rr(-1, 1), 1, [1, 0.42, 0.10], 0.7, { k: 4 });
     // wings of fire, once
     wings = wings.filter((q) => (q.t += dt) < 1.5); wings.forEach((q) => { const u = q.t / 1.5, k = Math.min(1, q.t * 6) * (1 - u); [-1, 1].forEach((s) => { for (let i = 0; i < 9; i++) { const a = 0.15 + i * 0.15 + Math.sin(q.t * 9) * 0.12, L = (3 + i * 0.75) * ease(q.t / 0.35); for (let j = 0; j < 8; j++) { const v = j / 7; P[j * 3] = q.x + s * Math.cos(a) * L * v; P[j * 3 + 1] = 1.6 + Math.sin(a) * L * v * 0.9 + u * 3; P[j * 3 + 2] = q.z - 0.6 + Math.sin(v * 3 + i) * 0.4 + v * v * 1.6; } ribbon(topS, 8, (n, v) => 0.42 * Math.sin(Math.min(1, v + 0.12) * Math.PI) + 0.03, (n, v) => set(3.2 * k, (1.3 - v * 0.9) * k, 0.25 * k, 0), 0); } }); });
@@ -3069,7 +3084,7 @@ void main(){
 
   /** Rings on the ground: when it lands, where it lands, where to go. */
   function marks(S, dq) {
-    const p = S.p, st = S.strike; S.cols.forEach((c) => { const k = clamp((S.beat - c.from) / (c.at - c.from), 0, 1); dq(c.x, c.z, c.r, 12, c.mine ? [1.5, 1.0, 0.3] : [1.35, 0.16, 0.42], 0, k, 0.5); });
+    const p = S.p, st = S.strike; S.cols.forEach((c) => { const k = clamp((S.beat - c.from) / (c.at - c.from), 0, 1); if (!c.mine) { dq(c.x, c.z, c.r, 12, [1.35, 0.16, 0.42], 0, k, 0.5); return; } const r = c.r * (1.3 - 0.3 * k); for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + time * 1.6; arc(c.x, 0.4, c.z, r, a, a + 1.25, 0.09, GOLD, 0.7 + k, topS, 0.05); } }); // a filled circle always means get out. Yours are only three thin strokes, closing in
     if (st && !S.dis && S.phase !== 'rise') {
       const left = Math.max(0, st.at - S.beat), sec = left / S.bps, D = S.D, q = D.show ? st.spot : null, y = 0.6, near = clamp(1 - left / 4, 0, 1);
       if (left < 4.2) { // a ring counts it down: round you while it's still looking, round the spot once it has picked one
@@ -3108,8 +3123,8 @@ void main(){
  */
 (function (root) {
   'use strict';
-  var N = root.NLP, A = (N.audio = { on: true });
-  var ac = null, out, sfx, mus, tone0, verb, noise, brown, strings = {}, calm = null, timer = null, nextT = 0, phrase = null, drone = null;
+  var N = root.NLP, A = (N.audio = { on: true, vm: 1, ve: 1 });
+  var ac = null, out, sfx, mus, tone0, verb, verbM, noise, brown, strings = {}, calm = null, timer = null, nextT = 0, phrase = null, drone = null;
 
   /* ------------------------------ setup ----------------------------- */
   function boot() {
@@ -3124,7 +3139,7 @@ void main(){
     tone0 = ac.createBiquadFilter(); tone0.type = 'lowpass'; tone0.frequency.value = 16000; tone0.Q.value = 0.3; tone0.connect(out); mus = ac.createGain(); mus.gain.value = 0.7; mus.connect(tone0);
     var sr = ac.sampleRate, c, len = Math.floor(sr * 3.2), ir = ac.createBuffer(2, len, sr);
     for (c = 0; c < 2; c++) { var d = ir.getChannelData(c), lp = 0; for (i = 0; i < len; i++) { var t = i / len, k = 0.55 - 0.45 * t; lp += k * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - t, 2.6); } }
-    var cv = ac.createConvolver(); cv.buffer = ir; verb = ac.createGain(); verb.gain.value = 0.5; verb.connect(cv); cv.connect(out);
+    var cv = ac.createConvolver(); cv.buffer = ir; verb = ac.createGain(); verb.connect(cv); verbM = ac.createGain(); verbM.connect(cv); mixed(0); cv.connect(out);
     noise = ac.createBuffer(1, sr * 2, sr); d = noise.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     brown = ac.createBuffer(1, sr * 4, sr); d = brown.getChannelData(0); var l = 0; for (i = 0; i < d.length; i++) { l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.4; }
     return true;
@@ -3136,13 +3151,18 @@ void main(){
     if (calm && !timer) startCalm();
   };
   A.set = function (on) { A.on = on; if (ac) { out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(on ? 0.9 : 0, ac.currentTime, 0.05); } };
+  function mixed(t) { [[mus, 0.7 * A.vm], [verbM, 0.5 * A.vm], [sfx, A.ve], [verb, 0.5 * A.ve]].forEach(function (q) { if (t) { q[0].gain.cancelScheduledValues(ac.currentTime); q[0].gain.setTargetAtTime(q[1], ac.currentTime, t); } else q[0].gain.value = q[1]; }); }
+  /** How loud the music and everything else are, 0 to 1.25. */
+  A.mix = function (music, effects) { A.vm = music; A.ve = effects; if (ac) mixed(0.04); };
+  /** A note of music, so you can hear what you've just set. */
+  A.taste = function () { if (ac && A.on && ac.state === 'running') { pluck(ac.currentTime + 0.08, deg(5), 0.5, { bus: mus, wet: 0.6 }); pluck(ac.currentTime + 0.2, deg(7), 0.45, { bus: mus, wet: 0.6 }); } };
   A.sleep = function (yes) { if (ac) { if (yes) ac.suspend(); else ac.resume(); } };
 
   /* ----------------------------- building blocks -------------------- */
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function node(t, a, peak, d, wet, bus) {
     var g = ac.createGain(); env(g, t, a, peak, d); g.connect(bus || sfx);
-    if (wet) { var w = ac.createGain(); w.gain.value = wet; g.connect(w); w.connect(verb); }
+    if (wet) { var w = ac.createGain(); w.gain.value = wet; g.connect(w); w.connect(bus === mus ? verbM : verb); }
     return g;
   }
   function tone(t, type, f0, f1, dur, vol, o) {
@@ -3178,7 +3198,7 @@ void main(){
     if (o.slide) { s.playbackRate.setValueAtTime(o.slide, t); s.playbackRate.setTargetAtTime(1, t + 0.05, 0.07); } // the left hand sliding into the note
     if (o.vib) { var L = ac.createOscillator(), G = ac.createGain(); L.frequency.value = 4.6; G.gain.setValueAtTime(0, t); G.gain.linearRampToValueAtTime(0.011, t + 0.5); G.gain.linearRampToValueAtTime(0, t + 1.7); L.connect(G); G.connect(s.playbackRate); L.start(t); L.stop(t + 1.8); }
     var f1 = ac.createBiquadFilter(); f1.type = 'lowpass'; f1.frequency.value = o.lp || 2600; var g = ac.createGain(); g.gain.value = vol; s.connect(f1); f1.connect(g); g.connect(o.bus || sfx);
-    var w = ac.createGain(); w.gain.value = o.wet === undefined ? 0.45 : o.wet; g.connect(w); w.connect(verb); s.start(t);
+    var w = ac.createGain(); w.gain.value = o.wet === undefined ? 0.45 : o.wet; g.connect(w); w.connect(o.bus === mus ? verbM : verb); s.start(t);
   }
   // five notes for every world: home, somewhere stranger, somewhere brighter, somewhere far too big.
   var MODES = [[0, 2, 5, 7, 9], [0, 3, 5, 7, 10], [0, 2, 4, 7, 9], [0, 2, 3, 7, 8]], P = MODES[0];
@@ -3263,7 +3283,7 @@ void main(){
     snip: function (t) { metal(t, 2100, 0.2, 0.2, [1, 1.37, 1.9], 0.2); metal(t + 0.07, 2500, 0.16, 0.2, [1, 1.37, 1.9], 0.2); pluck(t + 0.08, 98, 0.5, { slide: 0.8 }); },
     gift: function (t, r) { [0, 5, 7, 9, 12].forEach(function (d, i) { pluck(t + 0.1 + i * 0.09, deg(d + (r || 0)), 0.42, { vib: i === 4 }); }); metal(t + 0.1, 440, 3, 0.14, null, 0.9); },
     ascend: function (t) { [146.8, 220, 293.7, 370, 440, 587.3].forEach(function (f, i) { tone(t + 0.4 + i * 0.25, 'sawtooth', f * (1 + (i % 2 ? 0.003 : -0.003)), f * 1.002, 4.4 - i * 0.2, 0.07, { a: 1.6, lp: 2400, wet: 0.9 }); }); [0, 3, 5, 7, 10, 12, 15, 17].forEach(function (d, i) { pluck(t + 1.1 + i * 0.22, deg(d), 0.44, { wet: 0.8, vib: i === 7 }); }); metal(t + 2.9, 293.7, 6, 0.3, [1, 1.5, 2, 2.67, 3, 4], 0.9); },
-    lock: function (t) { metal(t, 1480, 0.22, 0.13, [1, 1.5, 2.7], 0.4); tone(t, 'sine', 240, 120, 0.12, 0.22); },
+    lock: function (t, blind) { metal(t, 1480, blind ? 0.34 : 0.22, blind ? 0.46 : 0.13, [1, 1.5, 2.7], 0.4); tone(t, 'sine', 240, 120, 0.12, 0.22); },
     warn: function (t, a) { var n = Math.max(1, Math.round(a.sec * 6)), v = a.safe ? 0.07 : 0.17, i; for (i = 0; i < n; i++) { tone(t + i / 6, 'square', 1245, 1245, 0.07, v, { lp: 3400 }); tone(t + i / 6, 'sawtooth', 622, 610, 0.07, v * 0.8, { lp: 2400 }); } },
     lead: function (t) { hiss(t, 0.09, 0.5, 'highpass', 5200, 2600, { a: 0.001, drive: 3 }); tone(t, 'sawtooth', 1900, 2600, 0.09, 0.07, { lp: 5200 }); },
     miss: function (t) { thunder(t + 0.12, 0.3); pluck(t + 0.2, deg(5), 0.22, { wet: 0.8 }); },
@@ -3296,7 +3316,7 @@ void main(){
     ward: function (t) { metal(t, 440, 1.6, 0.22); taiko(t, 0.7); },
     aim: function (t) { tone(t, 'sawtooth', 240, 420, 0.4, 0.05, { a: 0.3, lp: 1600 }); }, lunge: function (t) { hiss(t, 0.24, 0.34, 'bandpass', 700, 3000, { a: 0.05 }); },
     spit: function (t) { hiss(t, 0.16, 0.2, 'bandpass', 500, 1600, { a: 0.03 }); tone(t, 'sine', 300, 180, 0.1, 0.12); }, fizzle: function (t) { hiss(t, 0.14, 0.24, 'highpass', 2400, 6000); },
-    col: function (t) { thunder(t, 0.38); taiko(t, 0.6); }, cast: function (t) { taiko(t, 1.1, null, 0.8); metal(t, 98, 1.5, 0.3, [1, 1.5, 2.1, 2.9]); },
+    col: function (t, mine) { if (mine) { hiss(t, 0.16, 0.30, 'bandpass', 3600, 900, { q: 0.7, drive: 2, wet: 0.3 }); tone(t, 'triangle', 880, 330, 0.12, 0.10, { wet: 0.4 }); } else { thunder(t, 0.38); taiko(t, 0.6); } }, cast: function (t) { taiko(t, 1.1, null, 0.8); metal(t, 98, 1.5, 0.3, [1, 1.5, 2.1, 2.9]); },
     level: function (t) { [5, 7, 9, 12].forEach(function (d, i) { pluck(t + i * 0.05, deg(d), 0.4); }); metal(t + 0.1, 880, 1.2, 0.07); },
     pick: function (t) { tone(t, 'sine', 118, 44, 0.24, 0.9); hiss(t, 0.09, 0.4, 'lowpass', 700, 200); [5, 9, 12].forEach(function (d, i) { pluck(t + 0.05 + i * 0.05, deg(d), 0.4); }); },
     gate: function (t) { metal(t, 130.8, 5, 0.42, [1, 1.5, 2, 2.67, 3, 4], 0.8); [0, 3, 5, 8].forEach(function (d, i) { pluck(t + 0.1 + i * 0.1, deg(d), 0.45); }); },
@@ -3326,8 +3346,8 @@ void main(){
   function play16(n, t, o) {
     var left = o.at === null ? 99 : Math.round(o.at * 4) - n, L = o.level, i8 = ((n % 32) + 32) % 32, st = o.storm;
     if (i8 % 16 === 0) bar++; var root = ROOTS[bar % 8];
-    if (left > 0 && left <= 12 && left % 4 === 0) tock(t, left === 4 ? 940 : left === 8 ? 740 : 620, left === 4 ? 0.42 : 0.26, mus); // the count
-    if (left > 0 && left < 4) { tock(t, 980 + (4 - left) * 90, 0.10 + (4 - left) * 0.07, mus); if (st) taiko(t, 0.3 + (4 - left) * 0.12, mus); }
+    if (left > 0 && left <= 12 && left % 4 === 0) tock(t, left === 4 ? 940 : left === 8 ? 740 : 620, left === 4 ? 0.52 : 0.34); // the count. It goes with the effects: you can turn the music off and still hear a bolt coming
+    if (left > 0 && left < 4) { tock(t, 980 + (4 - left) * 90, 0.15 + (4 - left) * 0.09); if (st) taiko(t, 0.3 + (4 - left) * 0.12, mus); }
     if (left === 6) hiss(t, 0.62, 0.16 + (st ? 0.1 : 0), 'bandpass', 500, 6400, { a: 0.55, q: 1.1, bus: mus });
     var p = ((left % 16) + 16) % 16; // place in the bar, counting down
     if (p === 10 || (p === 6 && L > 0) || (p === 3 && L > 2)) taiko(t, p === 10 ? 0.62 : 0.4, mus); if (st && (p === 13 || p === 8 || p === 5)) taiko(t, 0.5, mus, 0.75);
@@ -3353,7 +3373,7 @@ void main(){
   A.calm = function (on) { on = on || null; if (calm === on) return; calm = on; phrase = null; if (ac) { stopDrone(); nextT = ac.currentTime + 0.5; if (on) startCalm(); } };
   function startCalm() { if (!timer) { nextT = Math.max(nextT, ac.currentTime + 0.3); timer = setInterval(sched, 120); } if (!drone) startDrone(); }
   function stopDrone() { if (!drone) return; var d = drone; drone = null; d.g.gain.cancelScheduledValues(ac.currentTime); d.g.gain.setTargetAtTime(0.0001, ac.currentTime, 0.5); d.s.forEach(function (s) { s.stop(ac.currentTime + 3); }); }
-  function startDrone() { if (!calm) return; var g = ac.createGain(), f = ac.createBiquadFilter(); g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.setTargetAtTime(0.05, ac.currentTime, 1.8); f.type = 'lowpass'; f.frequency.value = 420; f.connect(g); g.connect(mus); var w = ac.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(verb); drone = { g: g, s: [1, 1.003, 1.5, 2].map(function (k) { var s = ac.createOscillator(); s.type = 'triangle'; s.frequency.value = 73.42 * k; s.connect(f); s.start(); return s; }) }; }
+  function startDrone() { if (!calm) return; var g = ac.createGain(), f = ac.createBiquadFilter(); g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.setTargetAtTime(0.05, ac.currentTime, 1.8); f.type = 'lowpass'; f.frequency.value = 420; f.connect(g); g.connect(mus); var w = ac.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(verbM); drone = { g: g, s: [1, 1.003, 1.5, 2].map(function (k) { var s = ac.createOscillator(); s.type = 'triangle'; s.frequency.value = 73.42 * k; s.connect(f); s.start(); return s; }) }; }
   function sched() {
     if (!ac || !calm || ac.state !== 'running') return; var spb = 60 / 52; if (nextT < ac.currentTime - 0.5) nextT = ac.currentTime + 0.1; // tab was asleep
     while (nextT < ac.currentTime + 0.4) {
@@ -3375,9 +3395,10 @@ void main(){
 
   /* ------------------------------- memory --------------------------- */
   const fresh = () => ({ life: 1, debt: 0, up: {}, ghost: null, ghostHero: 'sword', hero: 'sword', k: {}, years: 0, from: 0, taught: false, known: [], kills: 0, best: 0, realm: 0, ends: [] });
-  let meta = fresh(), opt = { mouse: false, lang: /^zh/i.test(navigator.language || '') ? 'zh' : 'en', sound: true, level: 0, calm: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  let meta = fresh(), opt = { mouse: false, lang: 'en', picked: false, sound: true, vm: 8, ve: 8, level: 0, calm: matchMedia('(prefers-reduced-motion: reduce)').matches };
   try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(meta, d.meta); Object.assign(opt, d.opt); } else { const o = JSON.parse(localStorage.getItem(OLD) || 'null'); if (o) { ['hero', 'k', 'taught', 'known', 'kills', 'best'].forEach((q) => { if (o.meta[q] !== undefined) meta[q] = o.meta[q]; }); Object.assign(opt, o.opt); } } } catch (e) { /* private window: play without memory */ }
   if (!N.HEROES.includes(meta.hero)) meta.hero = 'sword'; if (!N.HEROES.includes(meta.ghostHero)) { meta.ghostHero = 'sword'; meta.ghost = null; } Object.keys(meta.up).forEach((k) => { if (!N.UP[k]) delete meta.up[k]; }); if (meta.ends.length) meta.ends = ['up']; // a save from a version that had more in it
+  if (!opt.picked) opt.lang = 'en'; // English until somebody picks Chinese themselves
   if (Q.get('lang')) opt.lang = Q.get('lang') === 'en' ? 'en' : 'zh';
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ meta, opt })); } catch (e) { /* fine */ } }
   function lang() { N.lang = opt.lang; document.documentElement.lang = opt.lang === 'zh' ? 'zh-CN' : 'en'; document.title = s('title'); hud(true); }
@@ -3395,7 +3416,7 @@ void main(){
   addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') { if (e.pointerId === stick.id) drag(e); return; } if (!opt.mouse) return; if (Math.abs(e.movementX) + Math.abs(e.movementY) > 0) use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; });
   cv.addEventListener('pointerdown', (e) => {
     A.unlock(); e.preventDefault(); if (e.pointerType !== 'touch') { if (!opt.mouse) return; use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; if (e.button === 2) pressK = true; else press = true; return; }
-    use('touch'); if (e.clientX < innerWidth * 0.55 && stick.id === null) { stick.id = e.pointerId; stick.x = e.clientX; stick.y = e.clientY; stick.dx = stick.dz = 0; const k = $('stick'); k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px'; k.classList.remove('off'); k.firstElementChild.style.transform = ''; } else press = true;
+    use('touch'); if (e.clientX < innerWidth * 0.55 && stick.id === null) { stick.id = e.pointerId; stick.x = e.clientX; stick.y = e.clientY; stick.dx = stick.dz = 0; const k = $('stick'); k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px'; k.classList.remove('off'); k.firstElementChild.style.transform = ''; } else if (e.clientX > innerWidth * 0.5 && e.clientY > innerHeight * 0.45) press = true; // the upper half of a phone is for looking at, not for spending J
   });
   function drag(e) { let dx = e.clientX - stick.x, dy = e.clientY - stick.y; const L = Math.hypot(dx, dy) || 1, m = 46; if (L > m * 1.5) { stick.x += (dx / L) * (L - m * 1.5); stick.y += (dy / L) * (L - m * 1.5); const k = $('stick'); k.style.left = stick.x + 'px'; k.style.top = stick.y + 'px'; } const q = Math.min(1, L / m); stick.dx = (dx / L) * (q < 0.14 ? 0 : q); stick.dz = (dy / L) * (q < 0.14 ? 0 : q); $('stick').firstElementChild.style.transform = 'translate(' + (dx / L) * q * m + 'px,' + (dy / L) * q * m + 'px)'; }
   function lift(e) { if (e.pointerId === stick.id) { stick.id = null; stick.dx = stick.dz = 0; $('stick').classList.add('off'); } }
@@ -3403,8 +3424,8 @@ void main(){
   [['bJ', () => { press = true; }], ['bK', () => { pressK = true; }]].forEach(([id, f]) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); A.unlock(); if (e.pointerType === 'touch') use('touch'); f(); b.classList.add('down'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => b.addEventListener(t, () => b.classList.remove('down'))); });
   const MOVE = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
   addEventListener('keydown', (e) => {
-    A.unlock(); if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.code; if (panel.open) { if (MOVE[k]) { keys.delete(k); keys.add(k); } panelKey(e); return; }
-    if (k === 'Escape' || k === 'KeyP') { if (scene === 'play') pause(); return; } if (k === 'KeyM') { opt.sound = !opt.sound; A.set(opt.sound); save(); return; }
+    A.unlock(); if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.code; if (panel.open) { if (k === 'KeyM') { if (!e.repeat) { mute(); if (panel.again) panel.again(); } return; } if (MOVE[k]) { keys.delete(k); keys.add(k); } panelKey(e); return; }
+    if (k === 'Escape' || k === 'KeyP') { if (scene === 'play') pause(); return; } if (k === 'KeyM') { if (!e.repeat) mute(); return; }
     if (MOVE[k]) { use('keys'); if (!e.repeat) { keys.delete(k); keys.add(k); } e.preventDefault(); } else if (k === 'KeyJ' || k === 'Space') { if (!e.repeat) press = true; if (dev !== 'mouse') use('keys'); e.preventDefault(); } else if (k === 'KeyK') { if (!e.repeat) pressK = true; if (dev !== 'mouse') use('keys'); e.preventDefault(); }
   });
   addEventListener('keyup', (e) => { if (e.key === 'Meta') keys.clear(); keys.delete(e.code); }); // a Mac never tells you about keys you let go of while Command is down
@@ -3412,6 +3433,7 @@ void main(){
   const hear = () => document.body.classList.toggle('deaf', window.top !== window && !document.hasFocus());
   addEventListener('focus', hear); addEventListener('blur', () => setTimeout(hear, 0)); addEventListener('pointerdown', () => { window.focus(); setTimeout(hear, 0); }, true); window.focus(); hear(); setInterval(hear, 400); // not every browser reports the first loss
   addEventListener('blur', () => { keys.clear(); if (scene === 'play' && !panel.open && !auto) pause(); }); document.addEventListener('visibilitychange', () => { A.sleep(document.hidden); if (document.hidden && scene === 'play' && !panel.open && !auto) pause(); });
+  function mute() { opt.sound = !opt.sound; A.set(opt.sound); save(); }
   const was = {}; const gamepad = () => (navigator.getGamepads ? [...navigator.getGamepads()].find((g) => g && g.connected) : null);
   function pad() {
     const gp = gamepad(); if (!gp) return null; const b = (L) => L.some((i) => gp.buttons[i] && gp.buttons[i].pressed), edge = (n, v) => { const q = v && !was[n]; was[n] = v; return q; }, gx = gp.axes[0] || 0, gz = gp.axes[1] || 0;
@@ -3463,7 +3485,7 @@ void main(){
     const p = S.p, st = S.stat, sweep = (id, v) => { v = Math.round(clamp(v, 0, 1) * 60) / 60; if (seen[id + 'c'] !== v) { seen[id + 'c'] = v; $(id).style.setProperty('--c', v); } };
     const k = N.k(S), able = k === 'go' || k === 'catch', dome = p.dome > 0;
     sweep('bJ', p.ch > 0 ? 0 : p.cdT / st.jcd); cls('bJ', 'now', !dome && p.ch > 0 && (S.pend > 0 || held[0] === 'j' || (S.D.show && N.jay(S)))); cls('bJ', 'out', p.ch < 1);
-    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0); cls('bK', 'out', !able && !dome); cls('bK', 'hot', held[0] === 'k' || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut);
+    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0); cls('bK', 'out', !able && !dome); cls('bK', 'hot', held[0] === 'k' || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut); cls('bJ', 'off', !!S.tut); // while you learn to fly there's only flying
     if (st.dashes > 1 && seen.pips !== p.ch) { seen.pips = p.ch; [...$('bJ').querySelectorAll('s')].forEach((q, i) => { q.className = i < p.ch ? 'f' : ''; }); }
   }
   /** The four shapes along the bottom: dark until you've met them, lit while your line spells them. */
@@ -3481,34 +3503,57 @@ void main(){
   }
 
   /* -------------------------------- panels -------------------------- */
-  const panel = { open: false, at: 0, back: null, sel: -1, nav: null, wait: 320 };
+  const panel = { open: false, at: 0, back: null, sel: -1, nav: null, wait: 320, menu: false, again: null };
   /** Everything here works from the keyboard: move with WASD, J takes it, K goes back. `o.at` is what's picked to begin with, `o.wait` how long a hammered J is ignored. */
   function show(html, dim, on, back, o) {
-    o = o || {}; const el = $('panel'); el.innerHTML = html; el.className = 'on' + (dim ? ' dim' : ''); panel.open = true; document.body.classList.add('panel'); panel.at = performance.now(); panel.back = back || null; panel.nav = o.nav || null; panel.wait = o.wait || 320; panel.sel = -1;
-    buttons().forEach((b, i) => { b.addEventListener('click', () => { if (performance.now() - panel.at < panel.wait) return; A.unlock(); on(b.dataset.a, b); }); b.addEventListener('pointermove', (e) => { if (opt.mouse && e.pointerType !== 'touch' && i !== panel.sel && (e.movementX || e.movementY)) choose(i); } /* with the keyboard, a brushed trackpad must not change what J takes */); b.addEventListener('focus', () => { if (panel.sel !== i) choose(i, true); }); });
+    o = o || {}; const el = $('panel'); el.innerHTML = html; el.className = 'on' + (dim ? ' dim' : ''); panel.open = true; document.body.classList.add('panel'); panel.at = performance.now(); panel.back = back || null; panel.nav = o.nav || null; panel.menu = !!o.menu; panel.again = o.again || null; panel.wait = o.wait || 320; panel.sel = -1;
+    buttons().forEach((b, i) => { b.addEventListener('click', (e) => { if (performance.now() - panel.at < panel.wait) return; A.unlock(); on(b.dataset.a, b, e); }); b.addEventListener('pointermove', (e) => { if (opt.mouse && e.pointerType !== 'touch' && i !== panel.sel && (e.movementX || e.movementY)) choose(i); } /* with the keyboard, a brushed trackpad must not change what J takes */); b.addEventListener('focus', () => { if (panel.sel !== i) choose(i, true); }); });
     el.scrollTop = 0; choose(o.at || 0, true);
   }
   const buttons = () => [...$('panel').querySelectorAll('[data-a]')];
   function choose(i, quiet) { const B = buttons(); if (!B.length) return; i = (i + B.length) % B.length; panel.sel = i; B.forEach((b, j) => b.classList.toggle('sel', j === i)); if (document.activeElement !== B[i]) B[i].focus({ preventScroll: quiet }); if (!quiet) A.play('hover'); }
-  function hide() { const el = $('panel'); el.className = ''; el.innerHTML = ''; panel.open = false; press = pressK = false; document.body.classList.remove('panel'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  function hide() { const el = $('panel'); el.className = ''; el.innerHTML = ''; panel.open = false; panel.again = null; press = pressK = false; document.body.classList.remove('panel'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
   function panelKey(e) {
     const k = e.code, B = buttons(), big = B.filter((b) => !b.classList.contains('txt')); if (k === 'Tab') return; if (/^(Key[WASDJK]|Arrow\w+|Space|Enter|Digit\d)$/.test(k)) e.preventDefault(); if (!coarse && dev === 'touch') use('keys');
-    if (/^Digit[1-9]$/.test(k)) { if (big[+k[5] - 1]) big[+k[5] - 1].click(); } else if (MOVE[k]) { const m = MOVE[k], d = m[0] + m[1], el = $('panel'), was = el.scrollTop; if (m[1] && el.scrollHeight > el.clientHeight + 8) { el.scrollTop += m[1] * 120; if (el.scrollTop !== was) return; } if (e.repeat) return; if (!(panel.nav && panel.nav(m))) choose(panel.sel + d); }
+    if (/^Digit[1-9]$/.test(k)) { if (big[+k[5] - 1]) big[+k[5] - 1].click(); } else if (MOVE[k]) { const m = MOVE[k], d = m[0] + m[1], el = $('panel'), was = el.scrollTop; if (m[1] && !panel.menu && el.scrollHeight > el.clientHeight + 8) { el.scrollTop += m[1] * 120; if (el.scrollTop !== was) return; } if (e.repeat) return; if (!(panel.nav && panel.nav(m))) choose(panel.sel + d); }
     else if ((k === 'KeyJ' || k === 'Space' || k === 'Enter') && !e.repeat) { if (B[panel.sel]) B[panel.sel].click(); } else if ((k === 'KeyK' || k === 'Escape') && !e.repeat && panel.back && performance.now() - panel.at > panel.wait) panel.back();
   }
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const btn = (a, t, c) => '<button class="' + (c || 'btn') + '" data-a="' + a + '">' + t + '</button>';
-  const tools = () => btn('lang', s('other'), 'txt') + btn('sound', s('sound') + ' ' + s(opt.sound ? 'on' : 'off'), 'txt') + btn('calm', s('calmFx') + ' ' + s(opt.calm ? 'on' : 'off'), 'txt') + (document.fullscreenEnabled ? btn('full', s('full'), 'txt') : '');
-  /** Settings shared by the title and the pause screen. Returns true if it handled the click. */
-  function setting(a, again) { if (a === 'hands') { opt.mouse = !opt.mouse; use(opt.mouse ? 'mouse' : 'keys'); } else if (a === 'lang') { opt.lang = opt.lang === 'zh' ? 'en' : 'zh'; lang(); } else if (a === 'level') { opt.level = (opt.level + 1) % 5; if (S && scene === 'play') N.level(S, opt.level); } else if (a === 'sound') { opt.sound = !opt.sound; A.set(opt.sound); } else if (a === 'calm') { opt.calm = !opt.calm; V.fx.calm = opt.calm; } else if (a === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return true; } else return false; save(); A.play('click'); again(a); panel.at = 0; return true; }
-  const hands = () => (dev === 'touch' ? '' : btn('hands', s(opt.mouse ? 'toKeys' : 'toMouse'), 'txt'));
-  const at = (a) => Math.max(0, buttons().findIndex((b) => b.dataset.a === a)); // stay on the button you just used
+  const at = (a) => Math.max(0, buttons().findIndex((b) => b.dataset.a === a)); // back to the button you came from
+  /* One list, top to bottom, the same from the title and from a pause. Each row: its name on the left, what it's set to on the right. */
+  const SET = {
+    lang: { n: 'language', v: () => s('me'), go: () => { opt.lang = opt.lang === 'zh' ? 'en' : 'zh'; opt.picked = true; lang(); } },
+    sound: { n: 'sound', v: () => s(opt.sound ? 'on' : 'off'), go: () => mute() },
+    vm: { n: 'music', bar: true }, ve: { n: 'effects', bar: true },
+    level: { n: 'diff', v: () => s('levels')[opt.level], go: (d) => { opt.level = (opt.level + d + 5) % 5; if (S && scene === 'play') N.level(S, opt.level); } },
+    hands: { n: 'steer', v: () => s(opt.mouse ? 'byMouse' : 'byKeys'), go: () => { opt.mouse = !opt.mouse; use(opt.mouse ? 'mouse' : 'keys'); } },
+    calm: { n: 'calmFx', v: () => s(opt.calm ? 'on' : 'off'), go: () => { opt.calm = !opt.calm; V.fx.calm = opt.calm; } },
+    full: { n: 'full', v: () => s(document.fullscreenElement ? 'on' : 'off'), go: () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } }
+  };
+  function settings(back) {
+    const play = scene === 'play', rows = ['lang', '', 'sound', 'vm', 've', ''].concat(play ? ['level'] : [], dev === 'touch' ? [] : ['hands'], ['calm'], document.fullscreenEnabled ? ['full'] : [], !play && (meta.life > 1 || meta.taught) ? ['', 'wipe'] : []), L = rows.filter((k) => k); let sel = 0;
+    const volume = (k, v) => { v = clamp(v, 0, 10); if (v === opt[k] && opt.sound) return; opt[k] = v; if (!opt.sound) mute(); A.mix(opt.vm / 8, opt.ve / 8); if (k === 'vm') A.taste(); else A.play('form', 'ring'); };
+    const row = (k) => { if (!k) return '<hr>'; if (k === 'wipe') return '<button class="opt" data-a="wipe"><span>' + s('erase') + '</span><b class="bad">' + s('wipe') + '</b></button>'; const q = SET[k]; return '<button class="opt' + (q.bar && !opt.sound ? ' mute' : '') + '" data-a="' + k + '"><span>' + s(q.n) + '</span>' + (q.bar ? '<b class="vol">' + Array.from({ length: 10 }, (_, i) => '<i' + (i < opt[k] ? ' class="f"' : '') + '></i>').join('') + '</b>' : '<b><i class="ar">‹</i><em>' + esc(q.v()) + '</em><i class="ar">›</i></b>') + '</button>'; };
+    const turn = (k, d, x) => { if (k === 'wipe') { if (!d || x !== undefined) ask(() => settings(back)); return; } const q = SET[k]; sel = L.indexOf(k); if (q.bar) volume(k, x !== undefined ? Math.ceil(x * 10) : d ? opt[k] + d : opt[k] >= 10 ? 0 : opt[k] + 1); else { q.go(d || 1); A.play('click'); } save(); draw(true); };
+    const draw = (again) => {
+      show('<div class="mid sheet"><h2>' + s('settings') + '</h2><div class="opts">' + rows.map(row).join('') + '</div>' + btn('back', s('back') + cap('k')) + '<p class="sub ctl">' + N.sBy('setKeys', dev) + '</p></div>', true, (a, b, e) => {
+        if (a === 'back') { back(); return; } if (!e || !e.detail) { turn(a, 0); return; } // from the keyboard
+        const w = b.querySelector('b').getBoundingClientRect(), x = (e.clientX - w.left) / w.width; turn(a, x < 0.4 && x >= 0 ? -1 : 1, SET[a] && SET[a].bar ? (x < -0.02 ? undefined : clamp(x, 0, 1)) : a === 'wipe' ? 1 : undefined);
+      }, back, { at: sel, wait: again ? 1 : 260, menu: true, again: () => { sel = Math.max(0, panel.sel); draw(true); }, nav: (m) => { if (m[1]) return false; const k = L[panel.sel]; if (k && k !== 'wipe') turn(k, m[0]); return true; } });
+    };
+    draw();
+  }
+  document.addEventListener('fullscreenchange', () => { if (panel.open && panel.again) panel.again(); });
 
   function stage(hero) { S = N.newGame({ hero }); S.t = 2.2; S.strike = null; S.foes = []; drift(0); drift(0.016); V.reset(); V.wipe(); V.setPeaks(S.peaks, 1); V.snapPal('title'); V.look.mode = 'title'; V.look.from = null; }
   function title(first) {
     scene = 'title'; document.body.className = ''; dress(); $('hud').classList.add('off'); say(''); held = ''; A.unfollow(); A.calm(true);
     V.look.who = false; if (first !== 'again') stage(meta.hero); const pick = () => { A.play('birth'); rebirth(); };
-    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div>' + btn('go', (meta.life > 1 ? s('startN', { n: meta.life }) : meta.ends.length ? s('startUp') : meta.taught ? s('startN', { n: 1 }) : s('start')) + cap('j')) + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="deaf">' + s('deaf') + '</p><div class="row">' + hands() + tools() + (meta.life > 1 ? btn('wipe', s('wipe'), 'txt') : '') + '</div>' + '<p class="credit">' + s('credit') + '</p></div>', false, (a) => { if (setting(a, () => { title('again'); choose(at(a), true); })) return; if (a === 'go') pick(); if (a === 'wipe') ask(); });
+    const go = meta.life > 1 ? s('startN', { n: meta.life }) : meta.ends.length ? s('startUp') : meta.taught ? s('startN', { n: 1 }) : s('start');
+    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div class="menu">' + btn('go', go + cap('j')) + btn('set', s('settings'), 'btn dark') + btn('lang', s('other'), 'btn dark') + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="deaf">' + s('deaf') + '</p><p class="credit">' + s('credit') + '</p></div>', false, (a) => {
+      if (a === 'go') pick(); else if (a === 'set') { A.play('click'); settings(() => { title('again'); choose(at('set'), true); }); } else if (a === 'lang') { SET.lang.go(); save(); A.play('click'); title('again'); choose(at('lang'), true); panel.at = 0; }
+    }, null, { menu: true });
   }
   /** The key that presses this, drawn as a key. */
   const cap = (k) => (dev === 'keys' ? '<kbd>' + k.toUpperCase() + '</kbd>' : dev === 'pad' ? '<kbd>' + (k === 'j' ? 'A' : 'B') + '</kbd>' : '');
@@ -3524,14 +3569,17 @@ void main(){
       if (again) $('panel').firstElementChild.classList.add('still');
     }; draw();
   }
-  function ask() { show('<div class="mid"><h2>' + s('wipe') + '</h2><p class="sub">' + s('wipeQ') + '</p><div class="duo">' + '<button data-a="n"><b>' + s('no') + '</b></button><button class="red" data-a="y"><b>' + s('yes') + '</b></button></div></div>', true, (a) => { if (a === 'y') { meta = fresh(); save(); } title(); }, () => title()); }
+  function ask(back) { show('<div class="mid"><h2>' + s('wipe') + '</h2><p class="sub">' + s('wipeQ') + '</p><div class="duo">' + '<button data-a="n"><b>' + s('no') + '</b></button><button class="red" data-a="y"><b>' + s('yes') + '</b></button></div></div>', true, (a) => { if (a === 'y') { meta = fresh(); save(); title(); } else back(); }, back); }
   /** What you can cast, and what you've done to it. */
   function book() { const open = N.open(S); return '<div class="book">' + N.SHAPES.filter((k) => S.known.includes(k) || (open.includes(k) && meta.taught)).map((k) => { const u = N.shapeText(k), own = Object.keys(S.up).filter((q) => N.UPOF[q] === k && S.up[q]).map((q) => N.upText(q).n + (S.up[q] > 1 ? ' ' + S.up[q] : '')); return '<div>' + N.icon(k) + '<span><b>' + esc(u.n) + '</b> ' + esc(u.f) + '<small>' + esc(u.d) + (own.length ? ' · <em>' + esc(own.join(opt.lang === 'zh' ? '、' : ', ')) + '</em>' : '') + '</small></span></div>'; }).join('') + Object.keys(N.GIFT).filter((k) => S.realm >= N.GIFT[k]).map((k) => '<div class="gift"><i>' + N.upText(k).g + '</i><span><b>' + esc(s('gift')[k][0]) + '</b><small>' + esc(s('gift')[k][1]) + (S.up[k] ? ' · <em>' + esc(N.upText(k).n + (S.up[k] > 1 ? ' ' + S.up[k] : '')) + '</em>' : '') + '</small></span></div>').join('') + '</div>' + (Object.keys(S.arts).length ? '<div class="book mans">' + Object.keys(S.arts).map((k) => { const b = N.bookText(k, S.arts[k]); return '<div><i class="t' + b.t + '">' + b.g + '</i><span><b>' + esc(b.n) + '</b> ' + esc(b.r) + '<small>' + esc(b.d) + '</small></span></div>'; }).join('') + '</div>' : ''); }
   /** Your own two keys, for when you've forgotten. */
   function mine() { const t = N.heroText(S.hero), own = (i) => { const u = N.HEROUP[S.hero][i]; return S.up[u] ? ' · <em>' + esc(N.upText(u).n + (S.up[u] > 1 ? ' ' + S.up[u] : '')) + '</em>' : ''; }, key = (k) => { const v = N.T[k + 'Short'][dev]; return v ? '<kbd>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</kbd>' : ''; }; return '<div class="book two">' + ['j', 'k'].map((k, i) => '<div>' + N.keyArt(S.hero, k) + '<span><b>' + key(k) + esc(t[k]) + '</b><small>' + esc(t[k + 'd']) + own(i) + '</small></span></div>').join('') + '</div>'; }
   function pause() {
     if (panel.open || !S || !['play', 'trib'].includes(S.phase)) return; const back = () => { hide(); keys.clear(); S.ease = 0.5; };
-    const draw = () => show('<div class="mid rest"><h2>' + s('paused') + '</h2><p class="sub ctl">' + N.sBy('ctl', dev) + '</p><p class="go">' + btn('go', s('resume') + cap('j')) + '</p>' + mine() + (S.tut ? '' : book()) + '<div class="set">' + btn('level', s('diff') + ' ' + s('levels')[opt.level], 'txt') + hands() + tools() + btn('quit', s('quit'), 'txt') + '</div></div>', true, (a) => { if (setting(a, () => { draw(); choose(at(a), true); })) return; if (a === 'go') back(); if (a === 'quit') title(); }, back); A.unfollow(); draw();
+    const draw = (a) => { show('<div class="mid rest"><h2>' + s('paused') + '</h2><div class="menu">' + btn('go', s('resume') + cap('j')) + btn('set', s('settings'), 'btn dark') + (S.tut ? '' : btn('moves', s('moves'), 'btn dark')) + btn('quit', s('quit'), 'btn dark') + '</div><p class="sub ctl">' + N.sBy('ctl', dev) + '</p>' + mine() + '</div>', true, (b) => {
+      if (b === 'go') back(); else if (b === 'quit') title(); else { A.play('click'); const again = () => { draw(); choose(at(b), true); }; if (b === 'set') settings(again); else show('<div class="mid list"><h2>' + s('moves') + '</h2>' + mine() + book() + '<p class="go">' + btn('back', s('back') + cap('k')) + '</p></div>', true, again, again); }
+    }, back, { menu: true }); };
+    A.unfollow(); draw();
   }
   $('pauseB').addEventListener('click', () => { A.unlock(); if (scene === 'play') pause(); });
 
@@ -3556,7 +3604,7 @@ void main(){
     S.blade = S.shade = null; const owned = Object.keys(S.up).filter((k) => !N.ownerOf(k) && !N.GIFT[k]).sort((a, b) => S.up[b] - S.up[a]), art = owned[0], u = art && N.upText(art), take = (a, g, n, d) => '<button class="take" data-a="' + a + '"><span class="g">' + g + '</span><span><b>' + esc(n) + '</b><small>' + esc(d) + '</small></span></button>';
     const st = (k, v, c) => '<div' + (c ? ' class="' + c + '"' : '') + '><span>' + s(k) + '</span><b>' + v + '</b></div>';
     const draw = () => show('<div class="over"><h2>' + s('overT') + '</h2><div class="stats">' + st('sKills', S.kills) + st('sBest', S.best) + st('sMost', s('mostN', { n: S.most || 0 })) + st('sFlow', S.bestFlow) + st('sRealm', s('realms')[reached]) + (Object.keys(S.arts).length ? st('sWorld', Object.keys(S.arts).length) : '') + (S.loans ? st('sDebt', s('debtN', { n: N.big(S.owed) }), 'owe') : '') + '</div><h3>' + s('takeT') + '</h3>' + take('past', '影', s('k_past'), s('k_pastS')) + (u ? take('art', N.UPOF[art] ? N.icon(N.UPOF[art]) : u.g, u.n + (N.lang === 'zh' ? '（' + s('k_art') + '）' : ''), u.d) : '') + take('years', '寿', s('k_years'), s('k_yearsS')) + '</div>', false, (a) => { A.play('pick'); meta.life++; meta.debt = S.loans; meta.ghost = a === 'past' ? rec : null; meta.ghostHero = S.hero; meta.up = a === 'art' ? { [art]: S.up[art] } : {}; meta.years = a === 'years' ? 20 : 0; save(); between(); }, null, { wait: 700 });
-    setTimeout(won ? finale : draw, won ? 2900 : 2300);
+    const mineS = S; setTimeout(() => { if (scene === 'over' && S === mineS) (won ? finale : draw)(); }, won ? 2900 : 2300);
   }
   /** You got there, and that's the end of it: why it was always you, what you did, who made this. No next life. */
   function finale() {
@@ -3567,7 +3615,7 @@ void main(){
 
   /* -------------------------------- a life -------------------------- */
   function begin() {
-    hide(); scene = 'play'; document.body.className = 'play'; dress(); const from = S; S = N.newGame({ hero: meta.hero, debt: meta.debt, up: meta.up, ghost: meta.ghost, ghostHero: meta.ghostHero, known: meta.known, level: opt.level, from: meta.from }); held = ''; S.years += meta.years || 0; S.cap += meta.years || 0; if (from && V.look.mode === 'title') { Object.assign(S.p, { x: from.p.x, z: from.p.z, vx: from.p.vx, vz: from.p.vz, ax: from.p.ax, az: from.p.az, hx: from.p.hx, hz: from.p.hz }); S.trail = from.trail; S.ts = from.ts; }
+    hide(); scene = 'play'; document.body.className = 'play'; dress(); const from = S; S = N.newGame({ hero: meta.hero, debt: meta.debt, up: meta.up, ghost: meta.ghost, ghostHero: meta.ghostHero, known: meta.known, level: opt.level, from: meta.from }); held = ''; { const more = (meta.years || 0) * C.mul[S.realm]; S.years += more; S.cap += more; } /* twenty years are worth as much in any world */ if (from && V.look.mode === 'title') { Object.assign(S.p, { x: from.p.x, z: from.p.z, vx: from.p.vx, vz: from.p.vz, ax: from.p.ax, az: from.p.az, hx: from.p.hx, hz: from.p.hz }); S.trail = from.trail; S.ts = from.ts; }
     const t = V.look.mode === 'title'; if (!t) { V.reset(); V.wipe(); } V.setPeaks(S.peaks, N.world(S.realm) + 1); V.look.x = S.p.x; V.look.z = S.p.z; V.mode('play', t ? 1.5 : 1.1); $('hud').classList.remove('off'); A.calm(false); hud(true);
     if (!meta.taught && !meta.from) { N.tutorial(S); lessonText('fly'); } else if (S.ghost) say(s('k_past'), s('k_pastS'), 4);
   }
@@ -3595,7 +3643,7 @@ void main(){
       case 'fumble': case 'sheathe': case 'flourish': case 'swap': case 'dome': case 'domeEnd': case 'beckon': case 'dud': case 'kready': A.play(e.t); if (e.t === 'dud') kick('bK', 'no'); if (e.t === 'beckon') pop(s('lost', { n: yrs(S.stat.cost * C.mul[S.realm]) }), p.x, 3.2, p.z, 24 * unit(), 'r'); break;
       case 'gone': A.play('gone', e.boom); break; case 'clang': A.play('clang', e.bolt); break; case 'sip': A.play('sip'); break; case 'drink': A.play('drink', e.n); pop(s('gain', { n: yrs(Math.max(1, e.y)) }), p.x, 3.4, p.z, (30 + Math.min(26, e.n * 2)) * unit(), 'g'); break;
       case 'shock': if (e.n > 2) pop(s('hitN', { n: e.n }), e.x, 3.2, e.z, (28 + Math.min(40, e.n * 3)) * unit(), 'n'); break; case 'mark': A.play('mark', e.n); break; case 'scrape': A.play('hit'); break; case 'lead': A.play('lead'); break;
-      case 'lock': if (e.show) A.play('lock'); if (S.tut === 'dodge') lessonText('lock'); break; case 'warn': A.play('warn', e); break;
+      case 'lock': A.play('lock', !e.show); if (S.tut === 'dodge') lessonText('lock'); break; case 'warn': A.play('warn', e); break;
       case 'corner': A.play('corner', e.n); break; case 'form': A.play('form', e.k); break; case 'met': A.play('met', e.k); break; case 'block': A.play('block'); break; case 'call': A.play('call'); break;
       case 'chief': A.play('chief', e.k); if (S.tut) break; if (e.first) say(tip('t_' + e.k), tip('t_' + e.k + '2'), 7); else if (e.f.sigs.length > 1 && !twoTold) { twoTold = true; say(s('t_two'), s('t_two2'), 5); } break;
       case 'learn': if (!meta.known.includes(e.k)) { meta.known.push(e.k); save(); } A.play('learn'); if (!S.tut) say(s('learn', { n: N.shapeText(e.k).n }), N.shapeText(e.k).f + ' · ' + N.shapeText(e.k).d, 4.2); break;
@@ -3607,13 +3655,13 @@ void main(){
       case 'tally': { A.play('tally', e.n); const K = e.dodged && !S.tut ? e.kinds : [], u = unit(), top = K.length > 1 ? [s('many')[K.length] + '  ×' + Math.round(e.mult * 10) / 10, 'g', (30 + K.length * 6) * u] : K.length && !e.seals ? [N.shapeText(K[0]).n, K[0], 31 * u] : null; // the spell's name sits on top of its count
         if (K.length > 1) A.play('many', K.length); if (e.n >= 2) pop(s('hitN', { n: e.n }), e.x, 3.2, e.z, (30 + Math.min(62, e.n * 3.1)) * u, e.n >= 10 ? 'g big' : 'n big', top); else if (top) pop(top[0], e.x, 3.6, e.z, top[2], 'big ' + top[1]); } break;
       case 'hurt': A.play('hurt'); pop(s('lost', { n: yrs(e.v) }), p.x, 2.8, p.z, 27 * unit(), 'r'); kick('life', 'ouch'); break; case 'ward': A.play('ward'); pop(s('ward'), p.x, 2.8, p.z, 26 * unit(), 'g'); break;
-      case 'aim': case 'lunge': case 'spit': case 'fizzle': case 'col': case 'cast': case 'level': case 'borrow': A.play(e.t); break;
-      case 'trib': A.play('trib'); say(s(S.realm === N.LAST ? 't_last' : 't_trib', { n: e.n }), s('t_trib2'), 3.6, false, true); break;
+      case 'aim': case 'lunge': case 'spit': case 'fizzle': case 'cast': case 'level': case 'borrow': A.play(e.t); break;
+      case 'col': A.play('col', e.mine); break; case 'trib': A.play('trib'); say(s(S.realm === N.LAST ? 't_last' : 't_trib', { n: e.n }), s('t_trib2'), 3.6, false, true); break;
       case 'verse': A.play('verse', e.k); if (e.first && (meta.k.verse || 0) < 6) { const w = N.shapeText(e.k); say(s('t_verse', { n: opt.lang === 'zh' ? w.n : w.n.toLowerCase() }), meta.k.verse > 2 ? '' : s('t_verse2'), 2.8, false, true); meta.k.verse = (meta.k.verse || 0) + 1; } break;
       case 'fold': A.play('fold', e.n); if (e.k) { pop('−' + e.n, p.x, 4, p.z, 46 * unit(), 'g big', [N.shapeText(e.k).n, e.k, 32 * unit()]); save(); } break;
       case 'rise': { const next = s('worlds')[N.world(Math.min(N.LAST, e.realm))]; meta.realm = Math.max(meta.realm, e.realm); save(); A.play(e.world ? 'fly' : 'rise'); say(e.last ? s('done') : e.world ? s('flyUp', { w: next }) : s('realms')[e.realm], e.last ? '' : s('healed', { n: Math.round(S.D.heal * 100) }), e.last ? 5 : 3.4, false, true); if (e.last) { A.play('ascend'); document.body.classList.add('up'); } } break;
       case 'realm': if (e.small) { pop(s('realms')[e.realm], p.x, 5.4, p.z, 58 * unit(), 'g big'); A.play('breakout', e.realm); } else A.play('gift', e.realm); say(s('realms')[e.realm] + ' · ' + s('gift')[e.gift][0], s('gift')[e.gift][1], 5, false, false); break;
-      case 'grown': if (!meta.k.gem) { meta.k.gem = 1; save(); setTimeout(() => { if (scene === 'play' && S.gems && !panel.open) say(s('t_gem'), s('t_gem2'), 5); }, 5200); } break;
+      case 'grown': if (!meta.k.gem) { meta.k.gem = 1; save(); const G = S; setTimeout(() => { if (scene === 'play' && S === G && S.gems && !panel.open) say(s('t_gem'), s('t_gem2'), 5); }, 5200); } break;
       case 'gem': A.play('gem', e.got); pop(s('gotGem', { n: s('gem')[e.k] }), e.x, 3.6, e.z, 38 * unit(), 'g big'); break;
       case 'full': A.play('full'); say(s('t_full', { n: e.lacks }), s('t_full2'), 5); break;
       case 'book': A.play('book', e); if ((meta.k.book || 0) < 3) { meta.k.book = (meta.k.book || 0) + 1; save(); say(s('t_book'), s('t_book2'), 4.4); } break;
@@ -3655,7 +3703,7 @@ void main(){
   /* -------------------------------- go ------------------------------ */
   function boot() {
     let ok = false; try { ok = V.init(cv); } catch (e) { console.error(e); } if (!ok) { $('panel').className = 'on dim'; N.lang = opt.lang; $('panel').innerHTML = '<div class="line">' + s('noGL') + '</div>'; return; }
-    V.fx.calm = opt.calm; A.set(opt.sound); dress(); lang(); title(); addEventListener('resize', () => V.resize()); requestAnimationFrame((t) => { last = t; frame(t + 16); });
+    V.fx.calm = opt.calm; A.set(opt.sound); A.mix(opt.vm / 8, opt.ve / 8); dress(); lang(); title(); addEventListener('resize', () => V.resize()); requestAnimationFrame((t) => { last = t; frame(t + 16); });
   }
   N.game = { get S() { return S; }, get meta() { return meta; }, get scene() { return scene; }, set auto(f) { auto = f; }, tick, begin, over, title, opt, on, inp, press: () => { press = true; }, pressK: () => { pressK = true; }, get dev() { return dev; }, get held() { return held; }, use, rebirth, hide, wipeSave() { meta = fresh(); save(); } };
   let up = 0; const start = () => { if (!up++) boot(); }; requestAnimationFrame(() => setTimeout(start, 30)); setTimeout(start, 600); // let the page say it's loading before the carving starts

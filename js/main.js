@@ -7,9 +7,10 @@
 
   /* ------------------------------- memory --------------------------- */
   const fresh = () => ({ life: 1, debt: 0, up: {}, ghost: null, ghostHero: 'sword', hero: 'sword', k: {}, years: 0, from: 0, taught: false, known: [], kills: 0, best: 0, realm: 0, ends: [] });
-  let meta = fresh(), opt = { mouse: false, lang: /^zh/i.test(navigator.language || '') ? 'zh' : 'en', sound: true, level: 0, calm: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  let meta = fresh(), opt = { mouse: false, lang: 'en', picked: false, sound: true, vm: 8, ve: 8, level: 0, calm: matchMedia('(prefers-reduced-motion: reduce)').matches };
   try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(meta, d.meta); Object.assign(opt, d.opt); } else { const o = JSON.parse(localStorage.getItem(OLD) || 'null'); if (o) { ['hero', 'k', 'taught', 'known', 'kills', 'best'].forEach((q) => { if (o.meta[q] !== undefined) meta[q] = o.meta[q]; }); Object.assign(opt, o.opt); } } } catch (e) { /* private window: play without memory */ }
   if (!N.HEROES.includes(meta.hero)) meta.hero = 'sword'; if (!N.HEROES.includes(meta.ghostHero)) { meta.ghostHero = 'sword'; meta.ghost = null; } Object.keys(meta.up).forEach((k) => { if (!N.UP[k]) delete meta.up[k]; }); if (meta.ends.length) meta.ends = ['up']; // a save from a version that had more in it
+  if (!opt.picked) opt.lang = 'en'; // English until somebody picks Chinese themselves
   if (Q.get('lang')) opt.lang = Q.get('lang') === 'en' ? 'en' : 'zh';
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ meta, opt })); } catch (e) { /* fine */ } }
   function lang() { N.lang = opt.lang; document.documentElement.lang = opt.lang === 'zh' ? 'zh-CN' : 'en'; document.title = s('title'); hud(true); }
@@ -27,7 +28,7 @@
   addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') { if (e.pointerId === stick.id) drag(e); return; } if (!opt.mouse) return; if (Math.abs(e.movementX) + Math.abs(e.movementY) > 0) use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; });
   cv.addEventListener('pointerdown', (e) => {
     A.unlock(); e.preventDefault(); if (e.pointerType !== 'touch') { if (!opt.mouse) return; use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; if (e.button === 2) pressK = true; else press = true; return; }
-    use('touch'); if (e.clientX < innerWidth * 0.55 && stick.id === null) { stick.id = e.pointerId; stick.x = e.clientX; stick.y = e.clientY; stick.dx = stick.dz = 0; const k = $('stick'); k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px'; k.classList.remove('off'); k.firstElementChild.style.transform = ''; } else press = true;
+    use('touch'); if (e.clientX < innerWidth * 0.55 && stick.id === null) { stick.id = e.pointerId; stick.x = e.clientX; stick.y = e.clientY; stick.dx = stick.dz = 0; const k = $('stick'); k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px'; k.classList.remove('off'); k.firstElementChild.style.transform = ''; } else if (e.clientX > innerWidth * 0.5 && e.clientY > innerHeight * 0.45) press = true; // the upper half of a phone is for looking at, not for spending J
   });
   function drag(e) { let dx = e.clientX - stick.x, dy = e.clientY - stick.y; const L = Math.hypot(dx, dy) || 1, m = 46; if (L > m * 1.5) { stick.x += (dx / L) * (L - m * 1.5); stick.y += (dy / L) * (L - m * 1.5); const k = $('stick'); k.style.left = stick.x + 'px'; k.style.top = stick.y + 'px'; } const q = Math.min(1, L / m); stick.dx = (dx / L) * (q < 0.14 ? 0 : q); stick.dz = (dy / L) * (q < 0.14 ? 0 : q); $('stick').firstElementChild.style.transform = 'translate(' + (dx / L) * q * m + 'px,' + (dy / L) * q * m + 'px)'; }
   function lift(e) { if (e.pointerId === stick.id) { stick.id = null; stick.dx = stick.dz = 0; $('stick').classList.add('off'); } }
@@ -35,8 +36,8 @@
   [['bJ', () => { press = true; }], ['bK', () => { pressK = true; }]].forEach(([id, f]) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); A.unlock(); if (e.pointerType === 'touch') use('touch'); f(); b.classList.add('down'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => b.addEventListener(t, () => b.classList.remove('down'))); });
   const MOVE = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
   addEventListener('keydown', (e) => {
-    A.unlock(); if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.code; if (panel.open) { if (MOVE[k]) { keys.delete(k); keys.add(k); } panelKey(e); return; }
-    if (k === 'Escape' || k === 'KeyP') { if (scene === 'play') pause(); return; } if (k === 'KeyM') { opt.sound = !opt.sound; A.set(opt.sound); save(); return; }
+    A.unlock(); if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.code; if (panel.open) { if (k === 'KeyM') { if (!e.repeat) { mute(); if (panel.again) panel.again(); } return; } if (MOVE[k]) { keys.delete(k); keys.add(k); } panelKey(e); return; }
+    if (k === 'Escape' || k === 'KeyP') { if (scene === 'play') pause(); return; } if (k === 'KeyM') { if (!e.repeat) mute(); return; }
     if (MOVE[k]) { use('keys'); if (!e.repeat) { keys.delete(k); keys.add(k); } e.preventDefault(); } else if (k === 'KeyJ' || k === 'Space') { if (!e.repeat) press = true; if (dev !== 'mouse') use('keys'); e.preventDefault(); } else if (k === 'KeyK') { if (!e.repeat) pressK = true; if (dev !== 'mouse') use('keys'); e.preventDefault(); }
   });
   addEventListener('keyup', (e) => { if (e.key === 'Meta') keys.clear(); keys.delete(e.code); }); // a Mac never tells you about keys you let go of while Command is down
@@ -44,6 +45,7 @@
   const hear = () => document.body.classList.toggle('deaf', window.top !== window && !document.hasFocus());
   addEventListener('focus', hear); addEventListener('blur', () => setTimeout(hear, 0)); addEventListener('pointerdown', () => { window.focus(); setTimeout(hear, 0); }, true); window.focus(); hear(); setInterval(hear, 400); // not every browser reports the first loss
   addEventListener('blur', () => { keys.clear(); if (scene === 'play' && !panel.open && !auto) pause(); }); document.addEventListener('visibilitychange', () => { A.sleep(document.hidden); if (document.hidden && scene === 'play' && !panel.open && !auto) pause(); });
+  function mute() { opt.sound = !opt.sound; A.set(opt.sound); save(); }
   const was = {}; const gamepad = () => (navigator.getGamepads ? [...navigator.getGamepads()].find((g) => g && g.connected) : null);
   function pad() {
     const gp = gamepad(); if (!gp) return null; const b = (L) => L.some((i) => gp.buttons[i] && gp.buttons[i].pressed), edge = (n, v) => { const q = v && !was[n]; was[n] = v; return q; }, gx = gp.axes[0] || 0, gz = gp.axes[1] || 0;
@@ -95,7 +97,7 @@
     const p = S.p, st = S.stat, sweep = (id, v) => { v = Math.round(clamp(v, 0, 1) * 60) / 60; if (seen[id + 'c'] !== v) { seen[id + 'c'] = v; $(id).style.setProperty('--c', v); } };
     const k = N.k(S), able = k === 'go' || k === 'catch', dome = p.dome > 0;
     sweep('bJ', p.ch > 0 ? 0 : p.cdT / st.jcd); cls('bJ', 'now', !dome && p.ch > 0 && (S.pend > 0 || held[0] === 'j' || (S.D.show && N.jay(S)))); cls('bJ', 'out', p.ch < 1);
-    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0); cls('bK', 'out', !able && !dome); cls('bK', 'hot', held[0] === 'k' || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut);
+    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0); cls('bK', 'out', !able && !dome); cls('bK', 'hot', held[0] === 'k' || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut); cls('bJ', 'off', !!S.tut); // while you learn to fly there's only flying
     if (st.dashes > 1 && seen.pips !== p.ch) { seen.pips = p.ch; [...$('bJ').querySelectorAll('s')].forEach((q, i) => { q.className = i < p.ch ? 'f' : ''; }); }
   }
   /** The four shapes along the bottom: dark until you've met them, lit while your line spells them. */
@@ -113,34 +115,57 @@
   }
 
   /* -------------------------------- panels -------------------------- */
-  const panel = { open: false, at: 0, back: null, sel: -1, nav: null, wait: 320 };
+  const panel = { open: false, at: 0, back: null, sel: -1, nav: null, wait: 320, menu: false, again: null };
   /** Everything here works from the keyboard: move with WASD, J takes it, K goes back. `o.at` is what's picked to begin with, `o.wait` how long a hammered J is ignored. */
   function show(html, dim, on, back, o) {
-    o = o || {}; const el = $('panel'); el.innerHTML = html; el.className = 'on' + (dim ? ' dim' : ''); panel.open = true; document.body.classList.add('panel'); panel.at = performance.now(); panel.back = back || null; panel.nav = o.nav || null; panel.wait = o.wait || 320; panel.sel = -1;
-    buttons().forEach((b, i) => { b.addEventListener('click', () => { if (performance.now() - panel.at < panel.wait) return; A.unlock(); on(b.dataset.a, b); }); b.addEventListener('pointermove', (e) => { if (opt.mouse && e.pointerType !== 'touch' && i !== panel.sel && (e.movementX || e.movementY)) choose(i); } /* with the keyboard, a brushed trackpad must not change what J takes */); b.addEventListener('focus', () => { if (panel.sel !== i) choose(i, true); }); });
+    o = o || {}; const el = $('panel'); el.innerHTML = html; el.className = 'on' + (dim ? ' dim' : ''); panel.open = true; document.body.classList.add('panel'); panel.at = performance.now(); panel.back = back || null; panel.nav = o.nav || null; panel.menu = !!o.menu; panel.again = o.again || null; panel.wait = o.wait || 320; panel.sel = -1;
+    buttons().forEach((b, i) => { b.addEventListener('click', (e) => { if (performance.now() - panel.at < panel.wait) return; A.unlock(); on(b.dataset.a, b, e); }); b.addEventListener('pointermove', (e) => { if (opt.mouse && e.pointerType !== 'touch' && i !== panel.sel && (e.movementX || e.movementY)) choose(i); } /* with the keyboard, a brushed trackpad must not change what J takes */); b.addEventListener('focus', () => { if (panel.sel !== i) choose(i, true); }); });
     el.scrollTop = 0; choose(o.at || 0, true);
   }
   const buttons = () => [...$('panel').querySelectorAll('[data-a]')];
   function choose(i, quiet) { const B = buttons(); if (!B.length) return; i = (i + B.length) % B.length; panel.sel = i; B.forEach((b, j) => b.classList.toggle('sel', j === i)); if (document.activeElement !== B[i]) B[i].focus({ preventScroll: quiet }); if (!quiet) A.play('hover'); }
-  function hide() { const el = $('panel'); el.className = ''; el.innerHTML = ''; panel.open = false; press = pressK = false; document.body.classList.remove('panel'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  function hide() { const el = $('panel'); el.className = ''; el.innerHTML = ''; panel.open = false; panel.again = null; press = pressK = false; document.body.classList.remove('panel'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
   function panelKey(e) {
     const k = e.code, B = buttons(), big = B.filter((b) => !b.classList.contains('txt')); if (k === 'Tab') return; if (/^(Key[WASDJK]|Arrow\w+|Space|Enter|Digit\d)$/.test(k)) e.preventDefault(); if (!coarse && dev === 'touch') use('keys');
-    if (/^Digit[1-9]$/.test(k)) { if (big[+k[5] - 1]) big[+k[5] - 1].click(); } else if (MOVE[k]) { const m = MOVE[k], d = m[0] + m[1], el = $('panel'), was = el.scrollTop; if (m[1] && el.scrollHeight > el.clientHeight + 8) { el.scrollTop += m[1] * 120; if (el.scrollTop !== was) return; } if (e.repeat) return; if (!(panel.nav && panel.nav(m))) choose(panel.sel + d); }
+    if (/^Digit[1-9]$/.test(k)) { if (big[+k[5] - 1]) big[+k[5] - 1].click(); } else if (MOVE[k]) { const m = MOVE[k], d = m[0] + m[1], el = $('panel'), was = el.scrollTop; if (m[1] && !panel.menu && el.scrollHeight > el.clientHeight + 8) { el.scrollTop += m[1] * 120; if (el.scrollTop !== was) return; } if (e.repeat) return; if (!(panel.nav && panel.nav(m))) choose(panel.sel + d); }
     else if ((k === 'KeyJ' || k === 'Space' || k === 'Enter') && !e.repeat) { if (B[panel.sel]) B[panel.sel].click(); } else if ((k === 'KeyK' || k === 'Escape') && !e.repeat && panel.back && performance.now() - panel.at > panel.wait) panel.back();
   }
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const btn = (a, t, c) => '<button class="' + (c || 'btn') + '" data-a="' + a + '">' + t + '</button>';
-  const tools = () => btn('lang', s('other'), 'txt') + btn('sound', s('sound') + ' ' + s(opt.sound ? 'on' : 'off'), 'txt') + btn('calm', s('calmFx') + ' ' + s(opt.calm ? 'on' : 'off'), 'txt') + (document.fullscreenEnabled ? btn('full', s('full'), 'txt') : '');
-  /** Settings shared by the title and the pause screen. Returns true if it handled the click. */
-  function setting(a, again) { if (a === 'hands') { opt.mouse = !opt.mouse; use(opt.mouse ? 'mouse' : 'keys'); } else if (a === 'lang') { opt.lang = opt.lang === 'zh' ? 'en' : 'zh'; lang(); } else if (a === 'level') { opt.level = (opt.level + 1) % 5; if (S && scene === 'play') N.level(S, opt.level); } else if (a === 'sound') { opt.sound = !opt.sound; A.set(opt.sound); } else if (a === 'calm') { opt.calm = !opt.calm; V.fx.calm = opt.calm; } else if (a === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return true; } else return false; save(); A.play('click'); again(a); panel.at = 0; return true; }
-  const hands = () => (dev === 'touch' ? '' : btn('hands', s(opt.mouse ? 'toKeys' : 'toMouse'), 'txt'));
-  const at = (a) => Math.max(0, buttons().findIndex((b) => b.dataset.a === a)); // stay on the button you just used
+  const at = (a) => Math.max(0, buttons().findIndex((b) => b.dataset.a === a)); // back to the button you came from
+  /* One list, top to bottom, the same from the title and from a pause. Each row: its name on the left, what it's set to on the right. */
+  const SET = {
+    lang: { n: 'language', v: () => s('me'), go: () => { opt.lang = opt.lang === 'zh' ? 'en' : 'zh'; opt.picked = true; lang(); } },
+    sound: { n: 'sound', v: () => s(opt.sound ? 'on' : 'off'), go: () => mute() },
+    vm: { n: 'music', bar: true }, ve: { n: 'effects', bar: true },
+    level: { n: 'diff', v: () => s('levels')[opt.level], go: (d) => { opt.level = (opt.level + d + 5) % 5; if (S && scene === 'play') N.level(S, opt.level); } },
+    hands: { n: 'steer', v: () => s(opt.mouse ? 'byMouse' : 'byKeys'), go: () => { opt.mouse = !opt.mouse; use(opt.mouse ? 'mouse' : 'keys'); } },
+    calm: { n: 'calmFx', v: () => s(opt.calm ? 'on' : 'off'), go: () => { opt.calm = !opt.calm; V.fx.calm = opt.calm; } },
+    full: { n: 'full', v: () => s(document.fullscreenElement ? 'on' : 'off'), go: () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } }
+  };
+  function settings(back) {
+    const play = scene === 'play', rows = ['lang', '', 'sound', 'vm', 've', ''].concat(play ? ['level'] : [], dev === 'touch' ? [] : ['hands'], ['calm'], document.fullscreenEnabled ? ['full'] : [], !play && (meta.life > 1 || meta.taught) ? ['', 'wipe'] : []), L = rows.filter((k) => k); let sel = 0;
+    const volume = (k, v) => { v = clamp(v, 0, 10); if (v === opt[k] && opt.sound) return; opt[k] = v; if (!opt.sound) mute(); A.mix(opt.vm / 8, opt.ve / 8); if (k === 'vm') A.taste(); else A.play('form', 'ring'); };
+    const row = (k) => { if (!k) return '<hr>'; if (k === 'wipe') return '<button class="opt" data-a="wipe"><span>' + s('erase') + '</span><b class="bad">' + s('wipe') + '</b></button>'; const q = SET[k]; return '<button class="opt' + (q.bar && !opt.sound ? ' mute' : '') + '" data-a="' + k + '"><span>' + s(q.n) + '</span>' + (q.bar ? '<b class="vol">' + Array.from({ length: 10 }, (_, i) => '<i' + (i < opt[k] ? ' class="f"' : '') + '></i>').join('') + '</b>' : '<b><i class="ar">‹</i><em>' + esc(q.v()) + '</em><i class="ar">›</i></b>') + '</button>'; };
+    const turn = (k, d, x) => { if (k === 'wipe') { if (!d || x !== undefined) ask(() => settings(back)); return; } const q = SET[k]; sel = L.indexOf(k); if (q.bar) volume(k, x !== undefined ? Math.ceil(x * 10) : d ? opt[k] + d : opt[k] >= 10 ? 0 : opt[k] + 1); else { q.go(d || 1); A.play('click'); } save(); draw(true); };
+    const draw = (again) => {
+      show('<div class="mid sheet"><h2>' + s('settings') + '</h2><div class="opts">' + rows.map(row).join('') + '</div>' + btn('back', s('back') + cap('k')) + '<p class="sub ctl">' + N.sBy('setKeys', dev) + '</p></div>', true, (a, b, e) => {
+        if (a === 'back') { back(); return; } if (!e || !e.detail) { turn(a, 0); return; } // from the keyboard
+        const w = b.querySelector('b').getBoundingClientRect(), x = (e.clientX - w.left) / w.width; turn(a, x < 0.4 && x >= 0 ? -1 : 1, SET[a] && SET[a].bar ? (x < -0.02 ? undefined : clamp(x, 0, 1)) : a === 'wipe' ? 1 : undefined);
+      }, back, { at: sel, wait: again ? 1 : 260, menu: true, again: () => { sel = Math.max(0, panel.sel); draw(true); }, nav: (m) => { if (m[1]) return false; const k = L[panel.sel]; if (k && k !== 'wipe') turn(k, m[0]); return true; } });
+    };
+    draw();
+  }
+  document.addEventListener('fullscreenchange', () => { if (panel.open && panel.again) panel.again(); });
 
   function stage(hero) { S = N.newGame({ hero }); S.t = 2.2; S.strike = null; S.foes = []; drift(0); drift(0.016); V.reset(); V.wipe(); V.setPeaks(S.peaks, 1); V.snapPal('title'); V.look.mode = 'title'; V.look.from = null; }
   function title(first) {
     scene = 'title'; document.body.className = ''; dress(); $('hud').classList.add('off'); say(''); held = ''; A.unfollow(); A.calm(true);
     V.look.who = false; if (first !== 'again') stage(meta.hero); const pick = () => { A.play('birth'); rebirth(); };
-    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div>' + btn('go', (meta.life > 1 ? s('startN', { n: meta.life }) : meta.ends.length ? s('startUp') : meta.taught ? s('startN', { n: 1 }) : s('start')) + cap('j')) + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="deaf">' + s('deaf') + '</p><div class="row">' + hands() + tools() + (meta.life > 1 ? btn('wipe', s('wipe'), 'txt') : '') + '</div>' + '<p class="credit">' + s('credit') + '</p></div>', false, (a) => { if (setting(a, () => { title('again'); choose(at(a), true); })) return; if (a === 'go') pick(); if (a === 'wipe') ask(); });
+    const go = meta.life > 1 ? s('startN', { n: meta.life }) : meta.ends.length ? s('startUp') : meta.taught ? s('startN', { n: 1 }) : s('start');
+    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div class="menu">' + btn('go', go + cap('j')) + btn('set', s('settings'), 'btn dark') + btn('lang', s('other'), 'btn dark') + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="deaf">' + s('deaf') + '</p><p class="credit">' + s('credit') + '</p></div>', false, (a) => {
+      if (a === 'go') pick(); else if (a === 'set') { A.play('click'); settings(() => { title('again'); choose(at('set'), true); }); } else if (a === 'lang') { SET.lang.go(); save(); A.play('click'); title('again'); choose(at('lang'), true); panel.at = 0; }
+    }, null, { menu: true });
   }
   /** The key that presses this, drawn as a key. */
   const cap = (k) => (dev === 'keys' ? '<kbd>' + k.toUpperCase() + '</kbd>' : dev === 'pad' ? '<kbd>' + (k === 'j' ? 'A' : 'B') + '</kbd>' : '');
@@ -156,14 +181,17 @@
       if (again) $('panel').firstElementChild.classList.add('still');
     }; draw();
   }
-  function ask() { show('<div class="mid"><h2>' + s('wipe') + '</h2><p class="sub">' + s('wipeQ') + '</p><div class="duo">' + '<button data-a="n"><b>' + s('no') + '</b></button><button class="red" data-a="y"><b>' + s('yes') + '</b></button></div></div>', true, (a) => { if (a === 'y') { meta = fresh(); save(); } title(); }, () => title()); }
+  function ask(back) { show('<div class="mid"><h2>' + s('wipe') + '</h2><p class="sub">' + s('wipeQ') + '</p><div class="duo">' + '<button data-a="n"><b>' + s('no') + '</b></button><button class="red" data-a="y"><b>' + s('yes') + '</b></button></div></div>', true, (a) => { if (a === 'y') { meta = fresh(); save(); title(); } else back(); }, back); }
   /** What you can cast, and what you've done to it. */
   function book() { const open = N.open(S); return '<div class="book">' + N.SHAPES.filter((k) => S.known.includes(k) || (open.includes(k) && meta.taught)).map((k) => { const u = N.shapeText(k), own = Object.keys(S.up).filter((q) => N.UPOF[q] === k && S.up[q]).map((q) => N.upText(q).n + (S.up[q] > 1 ? ' ' + S.up[q] : '')); return '<div>' + N.icon(k) + '<span><b>' + esc(u.n) + '</b> ' + esc(u.f) + '<small>' + esc(u.d) + (own.length ? ' · <em>' + esc(own.join(opt.lang === 'zh' ? '、' : ', ')) + '</em>' : '') + '</small></span></div>'; }).join('') + Object.keys(N.GIFT).filter((k) => S.realm >= N.GIFT[k]).map((k) => '<div class="gift"><i>' + N.upText(k).g + '</i><span><b>' + esc(s('gift')[k][0]) + '</b><small>' + esc(s('gift')[k][1]) + (S.up[k] ? ' · <em>' + esc(N.upText(k).n + (S.up[k] > 1 ? ' ' + S.up[k] : '')) + '</em>' : '') + '</small></span></div>').join('') + '</div>' + (Object.keys(S.arts).length ? '<div class="book mans">' + Object.keys(S.arts).map((k) => { const b = N.bookText(k, S.arts[k]); return '<div><i class="t' + b.t + '">' + b.g + '</i><span><b>' + esc(b.n) + '</b> ' + esc(b.r) + '<small>' + esc(b.d) + '</small></span></div>'; }).join('') + '</div>' : ''); }
   /** Your own two keys, for when you've forgotten. */
   function mine() { const t = N.heroText(S.hero), own = (i) => { const u = N.HEROUP[S.hero][i]; return S.up[u] ? ' · <em>' + esc(N.upText(u).n + (S.up[u] > 1 ? ' ' + S.up[u] : '')) + '</em>' : ''; }, key = (k) => { const v = N.T[k + 'Short'][dev]; return v ? '<kbd>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</kbd>' : ''; }; return '<div class="book two">' + ['j', 'k'].map((k, i) => '<div>' + N.keyArt(S.hero, k) + '<span><b>' + key(k) + esc(t[k]) + '</b><small>' + esc(t[k + 'd']) + own(i) + '</small></span></div>').join('') + '</div>'; }
   function pause() {
     if (panel.open || !S || !['play', 'trib'].includes(S.phase)) return; const back = () => { hide(); keys.clear(); S.ease = 0.5; };
-    const draw = () => show('<div class="mid rest"><h2>' + s('paused') + '</h2><p class="sub ctl">' + N.sBy('ctl', dev) + '</p><p class="go">' + btn('go', s('resume') + cap('j')) + '</p>' + mine() + (S.tut ? '' : book()) + '<div class="set">' + btn('level', s('diff') + ' ' + s('levels')[opt.level], 'txt') + hands() + tools() + btn('quit', s('quit'), 'txt') + '</div></div>', true, (a) => { if (setting(a, () => { draw(); choose(at(a), true); })) return; if (a === 'go') back(); if (a === 'quit') title(); }, back); A.unfollow(); draw();
+    const draw = (a) => { show('<div class="mid rest"><h2>' + s('paused') + '</h2><div class="menu">' + btn('go', s('resume') + cap('j')) + btn('set', s('settings'), 'btn dark') + (S.tut ? '' : btn('moves', s('moves'), 'btn dark')) + btn('quit', s('quit'), 'btn dark') + '</div><p class="sub ctl">' + N.sBy('ctl', dev) + '</p>' + mine() + '</div>', true, (b) => {
+      if (b === 'go') back(); else if (b === 'quit') title(); else { A.play('click'); const again = () => { draw(); choose(at(b), true); }; if (b === 'set') settings(again); else show('<div class="mid list"><h2>' + s('moves') + '</h2>' + mine() + book() + '<p class="go">' + btn('back', s('back') + cap('k')) + '</p></div>', true, again, again); }
+    }, back, { menu: true }); };
+    A.unfollow(); draw();
   }
   $('pauseB').addEventListener('click', () => { A.unlock(); if (scene === 'play') pause(); });
 
@@ -188,7 +216,7 @@
     S.blade = S.shade = null; const owned = Object.keys(S.up).filter((k) => !N.ownerOf(k) && !N.GIFT[k]).sort((a, b) => S.up[b] - S.up[a]), art = owned[0], u = art && N.upText(art), take = (a, g, n, d) => '<button class="take" data-a="' + a + '"><span class="g">' + g + '</span><span><b>' + esc(n) + '</b><small>' + esc(d) + '</small></span></button>';
     const st = (k, v, c) => '<div' + (c ? ' class="' + c + '"' : '') + '><span>' + s(k) + '</span><b>' + v + '</b></div>';
     const draw = () => show('<div class="over"><h2>' + s('overT') + '</h2><div class="stats">' + st('sKills', S.kills) + st('sBest', S.best) + st('sMost', s('mostN', { n: S.most || 0 })) + st('sFlow', S.bestFlow) + st('sRealm', s('realms')[reached]) + (Object.keys(S.arts).length ? st('sWorld', Object.keys(S.arts).length) : '') + (S.loans ? st('sDebt', s('debtN', { n: N.big(S.owed) }), 'owe') : '') + '</div><h3>' + s('takeT') + '</h3>' + take('past', '影', s('k_past'), s('k_pastS')) + (u ? take('art', N.UPOF[art] ? N.icon(N.UPOF[art]) : u.g, u.n + (N.lang === 'zh' ? '（' + s('k_art') + '）' : ''), u.d) : '') + take('years', '寿', s('k_years'), s('k_yearsS')) + '</div>', false, (a) => { A.play('pick'); meta.life++; meta.debt = S.loans; meta.ghost = a === 'past' ? rec : null; meta.ghostHero = S.hero; meta.up = a === 'art' ? { [art]: S.up[art] } : {}; meta.years = a === 'years' ? 20 : 0; save(); between(); }, null, { wait: 700 });
-    setTimeout(won ? finale : draw, won ? 2900 : 2300);
+    const mineS = S; setTimeout(() => { if (scene === 'over' && S === mineS) (won ? finale : draw)(); }, won ? 2900 : 2300);
   }
   /** You got there, and that's the end of it: why it was always you, what you did, who made this. No next life. */
   function finale() {
@@ -199,7 +227,7 @@
 
   /* -------------------------------- a life -------------------------- */
   function begin() {
-    hide(); scene = 'play'; document.body.className = 'play'; dress(); const from = S; S = N.newGame({ hero: meta.hero, debt: meta.debt, up: meta.up, ghost: meta.ghost, ghostHero: meta.ghostHero, known: meta.known, level: opt.level, from: meta.from }); held = ''; S.years += meta.years || 0; S.cap += meta.years || 0; if (from && V.look.mode === 'title') { Object.assign(S.p, { x: from.p.x, z: from.p.z, vx: from.p.vx, vz: from.p.vz, ax: from.p.ax, az: from.p.az, hx: from.p.hx, hz: from.p.hz }); S.trail = from.trail; S.ts = from.ts; }
+    hide(); scene = 'play'; document.body.className = 'play'; dress(); const from = S; S = N.newGame({ hero: meta.hero, debt: meta.debt, up: meta.up, ghost: meta.ghost, ghostHero: meta.ghostHero, known: meta.known, level: opt.level, from: meta.from }); held = ''; { const more = (meta.years || 0) * C.mul[S.realm]; S.years += more; S.cap += more; } /* twenty years are worth as much in any world */ if (from && V.look.mode === 'title') { Object.assign(S.p, { x: from.p.x, z: from.p.z, vx: from.p.vx, vz: from.p.vz, ax: from.p.ax, az: from.p.az, hx: from.p.hx, hz: from.p.hz }); S.trail = from.trail; S.ts = from.ts; }
     const t = V.look.mode === 'title'; if (!t) { V.reset(); V.wipe(); } V.setPeaks(S.peaks, N.world(S.realm) + 1); V.look.x = S.p.x; V.look.z = S.p.z; V.mode('play', t ? 1.5 : 1.1); $('hud').classList.remove('off'); A.calm(false); hud(true);
     if (!meta.taught && !meta.from) { N.tutorial(S); lessonText('fly'); } else if (S.ghost) say(s('k_past'), s('k_pastS'), 4);
   }
@@ -227,7 +255,7 @@
       case 'fumble': case 'sheathe': case 'flourish': case 'swap': case 'dome': case 'domeEnd': case 'beckon': case 'dud': case 'kready': A.play(e.t); if (e.t === 'dud') kick('bK', 'no'); if (e.t === 'beckon') pop(s('lost', { n: yrs(S.stat.cost * C.mul[S.realm]) }), p.x, 3.2, p.z, 24 * unit(), 'r'); break;
       case 'gone': A.play('gone', e.boom); break; case 'clang': A.play('clang', e.bolt); break; case 'sip': A.play('sip'); break; case 'drink': A.play('drink', e.n); pop(s('gain', { n: yrs(Math.max(1, e.y)) }), p.x, 3.4, p.z, (30 + Math.min(26, e.n * 2)) * unit(), 'g'); break;
       case 'shock': if (e.n > 2) pop(s('hitN', { n: e.n }), e.x, 3.2, e.z, (28 + Math.min(40, e.n * 3)) * unit(), 'n'); break; case 'mark': A.play('mark', e.n); break; case 'scrape': A.play('hit'); break; case 'lead': A.play('lead'); break;
-      case 'lock': if (e.show) A.play('lock'); if (S.tut === 'dodge') lessonText('lock'); break; case 'warn': A.play('warn', e); break;
+      case 'lock': A.play('lock', !e.show); if (S.tut === 'dodge') lessonText('lock'); break; case 'warn': A.play('warn', e); break;
       case 'corner': A.play('corner', e.n); break; case 'form': A.play('form', e.k); break; case 'met': A.play('met', e.k); break; case 'block': A.play('block'); break; case 'call': A.play('call'); break;
       case 'chief': A.play('chief', e.k); if (S.tut) break; if (e.first) say(tip('t_' + e.k), tip('t_' + e.k + '2'), 7); else if (e.f.sigs.length > 1 && !twoTold) { twoTold = true; say(s('t_two'), s('t_two2'), 5); } break;
       case 'learn': if (!meta.known.includes(e.k)) { meta.known.push(e.k); save(); } A.play('learn'); if (!S.tut) say(s('learn', { n: N.shapeText(e.k).n }), N.shapeText(e.k).f + ' · ' + N.shapeText(e.k).d, 4.2); break;
@@ -239,13 +267,13 @@
       case 'tally': { A.play('tally', e.n); const K = e.dodged && !S.tut ? e.kinds : [], u = unit(), top = K.length > 1 ? [s('many')[K.length] + '  ×' + Math.round(e.mult * 10) / 10, 'g', (30 + K.length * 6) * u] : K.length && !e.seals ? [N.shapeText(K[0]).n, K[0], 31 * u] : null; // the spell's name sits on top of its count
         if (K.length > 1) A.play('many', K.length); if (e.n >= 2) pop(s('hitN', { n: e.n }), e.x, 3.2, e.z, (30 + Math.min(62, e.n * 3.1)) * u, e.n >= 10 ? 'g big' : 'n big', top); else if (top) pop(top[0], e.x, 3.6, e.z, top[2], 'big ' + top[1]); } break;
       case 'hurt': A.play('hurt'); pop(s('lost', { n: yrs(e.v) }), p.x, 2.8, p.z, 27 * unit(), 'r'); kick('life', 'ouch'); break; case 'ward': A.play('ward'); pop(s('ward'), p.x, 2.8, p.z, 26 * unit(), 'g'); break;
-      case 'aim': case 'lunge': case 'spit': case 'fizzle': case 'col': case 'cast': case 'level': case 'borrow': A.play(e.t); break;
-      case 'trib': A.play('trib'); say(s(S.realm === N.LAST ? 't_last' : 't_trib', { n: e.n }), s('t_trib2'), 3.6, false, true); break;
+      case 'aim': case 'lunge': case 'spit': case 'fizzle': case 'cast': case 'level': case 'borrow': A.play(e.t); break;
+      case 'col': A.play('col', e.mine); break; case 'trib': A.play('trib'); say(s(S.realm === N.LAST ? 't_last' : 't_trib', { n: e.n }), s('t_trib2'), 3.6, false, true); break;
       case 'verse': A.play('verse', e.k); if (e.first && (meta.k.verse || 0) < 6) { const w = N.shapeText(e.k); say(s('t_verse', { n: opt.lang === 'zh' ? w.n : w.n.toLowerCase() }), meta.k.verse > 2 ? '' : s('t_verse2'), 2.8, false, true); meta.k.verse = (meta.k.verse || 0) + 1; } break;
       case 'fold': A.play('fold', e.n); if (e.k) { pop('−' + e.n, p.x, 4, p.z, 46 * unit(), 'g big', [N.shapeText(e.k).n, e.k, 32 * unit()]); save(); } break;
       case 'rise': { const next = s('worlds')[N.world(Math.min(N.LAST, e.realm))]; meta.realm = Math.max(meta.realm, e.realm); save(); A.play(e.world ? 'fly' : 'rise'); say(e.last ? s('done') : e.world ? s('flyUp', { w: next }) : s('realms')[e.realm], e.last ? '' : s('healed', { n: Math.round(S.D.heal * 100) }), e.last ? 5 : 3.4, false, true); if (e.last) { A.play('ascend'); document.body.classList.add('up'); } } break;
       case 'realm': if (e.small) { pop(s('realms')[e.realm], p.x, 5.4, p.z, 58 * unit(), 'g big'); A.play('breakout', e.realm); } else A.play('gift', e.realm); say(s('realms')[e.realm] + ' · ' + s('gift')[e.gift][0], s('gift')[e.gift][1], 5, false, false); break;
-      case 'grown': if (!meta.k.gem) { meta.k.gem = 1; save(); setTimeout(() => { if (scene === 'play' && S.gems && !panel.open) say(s('t_gem'), s('t_gem2'), 5); }, 5200); } break;
+      case 'grown': if (!meta.k.gem) { meta.k.gem = 1; save(); const G = S; setTimeout(() => { if (scene === 'play' && S === G && S.gems && !panel.open) say(s('t_gem'), s('t_gem2'), 5); }, 5200); } break;
       case 'gem': A.play('gem', e.got); pop(s('gotGem', { n: s('gem')[e.k] }), e.x, 3.6, e.z, 38 * unit(), 'g big'); break;
       case 'full': A.play('full'); say(s('t_full', { n: e.lacks }), s('t_full2'), 5); break;
       case 'book': A.play('book', e); if ((meta.k.book || 0) < 3) { meta.k.book = (meta.k.book || 0) + 1; save(); say(s('t_book'), s('t_book2'), 4.4); } break;
@@ -287,7 +315,7 @@
   /* -------------------------------- go ------------------------------ */
   function boot() {
     let ok = false; try { ok = V.init(cv); } catch (e) { console.error(e); } if (!ok) { $('panel').className = 'on dim'; N.lang = opt.lang; $('panel').innerHTML = '<div class="line">' + s('noGL') + '</div>'; return; }
-    V.fx.calm = opt.calm; A.set(opt.sound); dress(); lang(); title(); addEventListener('resize', () => V.resize()); requestAnimationFrame((t) => { last = t; frame(t + 16); });
+    V.fx.calm = opt.calm; A.set(opt.sound); A.mix(opt.vm / 8, opt.ve / 8); dress(); lang(); title(); addEventListener('resize', () => V.resize()); requestAnimationFrame((t) => { last = t; frame(t + 16); });
   }
   N.game = { get S() { return S; }, get meta() { return meta; }, get scene() { return scene; }, set auto(f) { auto = f; }, tick, begin, over, title, opt, on, inp, press: () => { press = true; }, pressK: () => { pressK = true; }, get dev() { return dev; }, get held() { return held; }, use, rebirth, hide, wipeSave() { meta = fresh(); save(); } };
   let up = 0; const start = () => { if (!up++) boot(); }; requestAnimationFrame(() => setTimeout(start, 30)); setTimeout(start, 600); // let the page say it's loading before the carving starts

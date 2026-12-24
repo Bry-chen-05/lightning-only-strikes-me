@@ -4,8 +4,8 @@
  */
 (function (root) {
   'use strict';
-  var N = root.NLP, A = (N.audio = { on: true });
-  var ac = null, out, sfx, mus, tone0, verb, noise, brown, strings = {}, calm = null, timer = null, nextT = 0, phrase = null, drone = null;
+  var N = root.NLP, A = (N.audio = { on: true, vm: 1, ve: 1 });
+  var ac = null, out, sfx, mus, tone0, verb, verbM, noise, brown, strings = {}, calm = null, timer = null, nextT = 0, phrase = null, drone = null;
 
   /* ------------------------------ setup ----------------------------- */
   function boot() {
@@ -20,7 +20,7 @@
     tone0 = ac.createBiquadFilter(); tone0.type = 'lowpass'; tone0.frequency.value = 16000; tone0.Q.value = 0.3; tone0.connect(out); mus = ac.createGain(); mus.gain.value = 0.7; mus.connect(tone0);
     var sr = ac.sampleRate, c, len = Math.floor(sr * 3.2), ir = ac.createBuffer(2, len, sr);
     for (c = 0; c < 2; c++) { var d = ir.getChannelData(c), lp = 0; for (i = 0; i < len; i++) { var t = i / len, k = 0.55 - 0.45 * t; lp += k * ((Math.random() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - t, 2.6); } }
-    var cv = ac.createConvolver(); cv.buffer = ir; verb = ac.createGain(); verb.gain.value = 0.5; verb.connect(cv); cv.connect(out);
+    var cv = ac.createConvolver(); cv.buffer = ir; verb = ac.createGain(); verb.connect(cv); verbM = ac.createGain(); verbM.connect(cv); mixed(0); cv.connect(out);
     noise = ac.createBuffer(1, sr * 2, sr); d = noise.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     brown = ac.createBuffer(1, sr * 4, sr); d = brown.getChannelData(0); var l = 0; for (i = 0; i < d.length; i++) { l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.4; }
     return true;
@@ -32,13 +32,18 @@
     if (calm && !timer) startCalm();
   };
   A.set = function (on) { A.on = on; if (ac) { out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(on ? 0.9 : 0, ac.currentTime, 0.05); } };
+  function mixed(t) { [[mus, 0.7 * A.vm], [verbM, 0.5 * A.vm], [sfx, A.ve], [verb, 0.5 * A.ve]].forEach(function (q) { if (t) { q[0].gain.cancelScheduledValues(ac.currentTime); q[0].gain.setTargetAtTime(q[1], ac.currentTime, t); } else q[0].gain.value = q[1]; }); }
+  /** How loud the music and everything else are, 0 to 1.25. */
+  A.mix = function (music, effects) { A.vm = music; A.ve = effects; if (ac) mixed(0.04); };
+  /** A note of music, so you can hear what you've just set. */
+  A.taste = function () { if (ac && A.on && ac.state === 'running') { pluck(ac.currentTime + 0.08, deg(5), 0.5, { bus: mus, wet: 0.6 }); pluck(ac.currentTime + 0.2, deg(7), 0.45, { bus: mus, wet: 0.6 }); } };
   A.sleep = function (yes) { if (ac) { if (yes) ac.suspend(); else ac.resume(); } };
 
   /* ----------------------------- building blocks -------------------- */
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function node(t, a, peak, d, wet, bus) {
     var g = ac.createGain(); env(g, t, a, peak, d); g.connect(bus || sfx);
-    if (wet) { var w = ac.createGain(); w.gain.value = wet; g.connect(w); w.connect(verb); }
+    if (wet) { var w = ac.createGain(); w.gain.value = wet; g.connect(w); w.connect(bus === mus ? verbM : verb); }
     return g;
   }
   function tone(t, type, f0, f1, dur, vol, o) {
@@ -74,7 +79,7 @@
     if (o.slide) { s.playbackRate.setValueAtTime(o.slide, t); s.playbackRate.setTargetAtTime(1, t + 0.05, 0.07); } // the left hand sliding into the note
     if (o.vib) { var L = ac.createOscillator(), G = ac.createGain(); L.frequency.value = 4.6; G.gain.setValueAtTime(0, t); G.gain.linearRampToValueAtTime(0.011, t + 0.5); G.gain.linearRampToValueAtTime(0, t + 1.7); L.connect(G); G.connect(s.playbackRate); L.start(t); L.stop(t + 1.8); }
     var f1 = ac.createBiquadFilter(); f1.type = 'lowpass'; f1.frequency.value = o.lp || 2600; var g = ac.createGain(); g.gain.value = vol; s.connect(f1); f1.connect(g); g.connect(o.bus || sfx);
-    var w = ac.createGain(); w.gain.value = o.wet === undefined ? 0.45 : o.wet; g.connect(w); w.connect(verb); s.start(t);
+    var w = ac.createGain(); w.gain.value = o.wet === undefined ? 0.45 : o.wet; g.connect(w); w.connect(o.bus === mus ? verbM : verb); s.start(t);
   }
   // five notes for every world: home, somewhere stranger, somewhere brighter, somewhere far too big.
   var MODES = [[0, 2, 5, 7, 9], [0, 3, 5, 7, 10], [0, 2, 4, 7, 9], [0, 2, 3, 7, 8]], P = MODES[0];
@@ -159,7 +164,7 @@
     snip: function (t) { metal(t, 2100, 0.2, 0.2, [1, 1.37, 1.9], 0.2); metal(t + 0.07, 2500, 0.16, 0.2, [1, 1.37, 1.9], 0.2); pluck(t + 0.08, 98, 0.5, { slide: 0.8 }); },
     gift: function (t, r) { [0, 5, 7, 9, 12].forEach(function (d, i) { pluck(t + 0.1 + i * 0.09, deg(d + (r || 0)), 0.42, { vib: i === 4 }); }); metal(t + 0.1, 440, 3, 0.14, null, 0.9); },
     ascend: function (t) { [146.8, 220, 293.7, 370, 440, 587.3].forEach(function (f, i) { tone(t + 0.4 + i * 0.25, 'sawtooth', f * (1 + (i % 2 ? 0.003 : -0.003)), f * 1.002, 4.4 - i * 0.2, 0.07, { a: 1.6, lp: 2400, wet: 0.9 }); }); [0, 3, 5, 7, 10, 12, 15, 17].forEach(function (d, i) { pluck(t + 1.1 + i * 0.22, deg(d), 0.44, { wet: 0.8, vib: i === 7 }); }); metal(t + 2.9, 293.7, 6, 0.3, [1, 1.5, 2, 2.67, 3, 4], 0.9); },
-    lock: function (t) { metal(t, 1480, 0.22, 0.13, [1, 1.5, 2.7], 0.4); tone(t, 'sine', 240, 120, 0.12, 0.22); },
+    lock: function (t, blind) { metal(t, 1480, blind ? 0.34 : 0.22, blind ? 0.46 : 0.13, [1, 1.5, 2.7], 0.4); tone(t, 'sine', 240, 120, 0.12, 0.22); },
     warn: function (t, a) { var n = Math.max(1, Math.round(a.sec * 6)), v = a.safe ? 0.07 : 0.17, i; for (i = 0; i < n; i++) { tone(t + i / 6, 'square', 1245, 1245, 0.07, v, { lp: 3400 }); tone(t + i / 6, 'sawtooth', 622, 610, 0.07, v * 0.8, { lp: 2400 }); } },
     lead: function (t) { hiss(t, 0.09, 0.5, 'highpass', 5200, 2600, { a: 0.001, drive: 3 }); tone(t, 'sawtooth', 1900, 2600, 0.09, 0.07, { lp: 5200 }); },
     miss: function (t) { thunder(t + 0.12, 0.3); pluck(t + 0.2, deg(5), 0.22, { wet: 0.8 }); },
@@ -192,7 +197,7 @@
     ward: function (t) { metal(t, 440, 1.6, 0.22); taiko(t, 0.7); },
     aim: function (t) { tone(t, 'sawtooth', 240, 420, 0.4, 0.05, { a: 0.3, lp: 1600 }); }, lunge: function (t) { hiss(t, 0.24, 0.34, 'bandpass', 700, 3000, { a: 0.05 }); },
     spit: function (t) { hiss(t, 0.16, 0.2, 'bandpass', 500, 1600, { a: 0.03 }); tone(t, 'sine', 300, 180, 0.1, 0.12); }, fizzle: function (t) { hiss(t, 0.14, 0.24, 'highpass', 2400, 6000); },
-    col: function (t) { thunder(t, 0.38); taiko(t, 0.6); }, cast: function (t) { taiko(t, 1.1, null, 0.8); metal(t, 98, 1.5, 0.3, [1, 1.5, 2.1, 2.9]); },
+    col: function (t, mine) { if (mine) { hiss(t, 0.16, 0.30, 'bandpass', 3600, 900, { q: 0.7, drive: 2, wet: 0.3 }); tone(t, 'triangle', 880, 330, 0.12, 0.10, { wet: 0.4 }); } else { thunder(t, 0.38); taiko(t, 0.6); } }, cast: function (t) { taiko(t, 1.1, null, 0.8); metal(t, 98, 1.5, 0.3, [1, 1.5, 2.1, 2.9]); },
     level: function (t) { [5, 7, 9, 12].forEach(function (d, i) { pluck(t + i * 0.05, deg(d), 0.4); }); metal(t + 0.1, 880, 1.2, 0.07); },
     pick: function (t) { tone(t, 'sine', 118, 44, 0.24, 0.9); hiss(t, 0.09, 0.4, 'lowpass', 700, 200); [5, 9, 12].forEach(function (d, i) { pluck(t + 0.05 + i * 0.05, deg(d), 0.4); }); },
     gate: function (t) { metal(t, 130.8, 5, 0.42, [1, 1.5, 2, 2.67, 3, 4], 0.8); [0, 3, 5, 8].forEach(function (d, i) { pluck(t + 0.1 + i * 0.1, deg(d), 0.45); }); },
@@ -222,8 +227,8 @@
   function play16(n, t, o) {
     var left = o.at === null ? 99 : Math.round(o.at * 4) - n, L = o.level, i8 = ((n % 32) + 32) % 32, st = o.storm;
     if (i8 % 16 === 0) bar++; var root = ROOTS[bar % 8];
-    if (left > 0 && left <= 12 && left % 4 === 0) tock(t, left === 4 ? 940 : left === 8 ? 740 : 620, left === 4 ? 0.42 : 0.26, mus); // the count
-    if (left > 0 && left < 4) { tock(t, 980 + (4 - left) * 90, 0.10 + (4 - left) * 0.07, mus); if (st) taiko(t, 0.3 + (4 - left) * 0.12, mus); }
+    if (left > 0 && left <= 12 && left % 4 === 0) tock(t, left === 4 ? 940 : left === 8 ? 740 : 620, left === 4 ? 0.52 : 0.34); // the count. It goes with the effects: you can turn the music off and still hear a bolt coming
+    if (left > 0 && left < 4) { tock(t, 980 + (4 - left) * 90, 0.15 + (4 - left) * 0.09); if (st) taiko(t, 0.3 + (4 - left) * 0.12, mus); }
     if (left === 6) hiss(t, 0.62, 0.16 + (st ? 0.1 : 0), 'bandpass', 500, 6400, { a: 0.55, q: 1.1, bus: mus });
     var p = ((left % 16) + 16) % 16; // place in the bar, counting down
     if (p === 10 || (p === 6 && L > 0) || (p === 3 && L > 2)) taiko(t, p === 10 ? 0.62 : 0.4, mus); if (st && (p === 13 || p === 8 || p === 5)) taiko(t, 0.5, mus, 0.75);
@@ -249,7 +254,7 @@
   A.calm = function (on) { on = on || null; if (calm === on) return; calm = on; phrase = null; if (ac) { stopDrone(); nextT = ac.currentTime + 0.5; if (on) startCalm(); } };
   function startCalm() { if (!timer) { nextT = Math.max(nextT, ac.currentTime + 0.3); timer = setInterval(sched, 120); } if (!drone) startDrone(); }
   function stopDrone() { if (!drone) return; var d = drone; drone = null; d.g.gain.cancelScheduledValues(ac.currentTime); d.g.gain.setTargetAtTime(0.0001, ac.currentTime, 0.5); d.s.forEach(function (s) { s.stop(ac.currentTime + 3); }); }
-  function startDrone() { if (!calm) return; var g = ac.createGain(), f = ac.createBiquadFilter(); g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.setTargetAtTime(0.05, ac.currentTime, 1.8); f.type = 'lowpass'; f.frequency.value = 420; f.connect(g); g.connect(mus); var w = ac.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(verb); drone = { g: g, s: [1, 1.003, 1.5, 2].map(function (k) { var s = ac.createOscillator(); s.type = 'triangle'; s.frequency.value = 73.42 * k; s.connect(f); s.start(); return s; }) }; }
+  function startDrone() { if (!calm) return; var g = ac.createGain(), f = ac.createBiquadFilter(); g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.setTargetAtTime(0.05, ac.currentTime, 1.8); f.type = 'lowpass'; f.frequency.value = 420; f.connect(g); g.connect(mus); var w = ac.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(verbM); drone = { g: g, s: [1, 1.003, 1.5, 2].map(function (k) { var s = ac.createOscillator(); s.type = 'triangle'; s.frequency.value = 73.42 * k; s.connect(f); s.start(); return s; }) }; }
   function sched() {
     if (!ac || !calm || ac.state !== 'running') return; var spb = 60 / 52; if (nextT < ac.currentTime - 0.5) nextT = ac.currentTime + 0.1; // tab was asleep
     while (nextT < ac.currentTime + 0.4) {
