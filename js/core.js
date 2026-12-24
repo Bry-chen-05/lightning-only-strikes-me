@@ -203,9 +203,9 @@
   }
   /** J. Two of them dash, one leaves a shadow, one holds up a bell, one comes apart. */
   function launch(S) {
-    const p = S.p, h = HERO[S.hero], st = S.stat; p.buf = 0; p.ch--; if (p.ch === st.dashes - 1) p.cdT = st.jcd; p.dx = p.ax; p.dz = p.az;
+    const p = S.p, h = HERO[S.hero], st = S.stat; p.buf = 0; p.ch--; if (p.ch === st.dashes - 1) p.cdT = st.jcd; const ax = p.aim ? p.aim.x : p.ax, az = p.aim ? p.aim.z : p.az; p.aim = null; p.dx = ax; p.dz = az; // where you're steering, unless a thumb picked its own way
     p.last = { b: S.beat, x: p.x, z: p.z, s: S.ts, n: S.n }; ev(S, 'dash', { who: S.hero, x: p.x, z: p.z, dx: p.dx, dz: p.dz });
-    if (S.hero === 'shade') { gone(S); S.shade = { x: p.x, z: p.z, yaw: yawOf(p), t: 0, lure: st.lure }; land(S, p.x + p.ax * h.len, p.z + p.az * h.len); p.hx = p.ax; p.hz = p.az; p.vx = p.ax * st.speed; p.vz = p.az * st.speed; }
+    if (S.hero === 'shade') { gone(S); S.shade = { x: p.x, z: p.z, yaw: yawOf(p), t: 0, lure: st.lure }; land(S, p.x + ax * h.len, p.z + az * h.len); p.hx = ax; p.hz = az; p.vx = ax * st.speed; p.vz = az * st.speed; }
     else if (S.hero === 'bell') { p.parry = h.parry; p.inv = Math.max(p.inv, h.parry); }
     else if (S.hero === 'bloom') { p.mist = st.mist; p.inv = Math.max(p.inv, st.mist); }
     else { p.dt = h.time; p.inv = Math.max(p.inv, CFG.dashInv); }
@@ -947,7 +947,7 @@
   /* -------------------------------- step ---------------------------- */
   N.step = function (S, dt, inp) {
     const p = S.p; S.real += dt; S.dw = 0;
-    if (inp.dash) p.buf = CFG.buffer;
+    if (inp.dash) { p.buf = CFG.buffer; p.aim = inp.aim || null; }
     if (S.phase === 'choose' || S.phase === 'book' || S.phase === 'last' || S.phase === 'dead' || S.phase === 'won') { p.buf = 0; return; }
     if (inp.k) ask(S);
     if (S.pend > 0) { blink(S, dt); return; }

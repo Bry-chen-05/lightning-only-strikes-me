@@ -7,7 +7,7 @@
 
   /* ------------------------------- memory --------------------------- */
   const fresh = () => ({ life: 1, debt: 0, up: {}, ghost: null, ghostHero: 'sword', hero: 'sword', k: {}, years: 0, from: 0, taught: false, known: [], kills: 0, best: 0, realm: 0, ends: [] });
-  let meta = fresh(), opt = { mouse: false, lang: 'en', picked: false, sound: true, vm: 8, ve: 8, level: 0, calm: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  let meta = fresh(), opt = { mouse: false, lang: 'en', picked: false, sound: true, vm: 8, ve: 8, level: 0, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, fixed: false, size: 1 };
   try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(meta, d.meta); Object.assign(opt, d.opt); } else { const o = JSON.parse(localStorage.getItem(OLD) || 'null'); if (o) { ['hero', 'k', 'taught', 'known', 'kills', 'best'].forEach((q) => { if (o.meta[q] !== undefined) meta[q] = o.meta[q]; }); Object.assign(opt, o.opt); } } } catch (e) { /* private window: play without memory */ }
   if (!N.HEROES.includes(meta.hero)) meta.hero = 'sword'; if (!N.HEROES.includes(meta.ghostHero)) { meta.ghostHero = 'sword'; meta.ghost = null; } Object.keys(meta.up).forEach((k) => { if (!N.UP[k]) delete meta.up[k]; }); if (meta.ends.length) meta.ends = ['up']; // a save from a version that had more in it
   if (!opt.picked) opt.lang = 'en'; // English until somebody picks Chinese themselves
@@ -20,20 +20,22 @@
    * WASD and two keys. The pointer never steers unless you ask it to: on a
    * laptop your palm is always on the trackpad.
    */
-  const keys = new Set(), mouse = { x: innerWidth * 0.6, y: innerHeight * 0.4 }, stick = { id: null, x: 0, y: 0, dx: 0, dz: 0 }, inp = { x: 0, z: 0, dash: false, k: false }, ease = { x: 0, z: 0 }; let press = false, pressK = false;
+  const keys = new Set(), mouse = { x: innerWidth * 0.6, y: innerHeight * 0.4 }, inp = { x: 0, z: 0, dash: false, k: false, aim: null }, ease = { x: 0, z: 0 }, finger = (e) => e.pointerType === 'touch' || e.pointerType === 'pen'; let press = false, pressK = false, aim = null;
   function use(d) { if (dev === d) return; dev = d; dress(); hud(true); if (S && S.tut) lessonText(); if (held) heldText(); }
   /** What the page looks like depends on what's in your hands. */
-  function dress() { const c = document.body.classList; ['keys', 'mouse', 'touch', 'pad'].forEach((k) => c.toggle(k, k === dev)); }
+  function dress() { const c = document.body.classList; ['keys', 'mouse', 'touch', 'pad'].forEach((k) => c.toggle(k, k === dev)); ['small', 'big'].forEach((k, i) => c.toggle(k, opt.size === i * 2)); tags.n = 0; }
   const cv = $('c');
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') { if (e.pointerId === stick.id) drag(e); return; } if (!opt.mouse) return; if (Math.abs(e.movementX) + Math.abs(e.movementY) > 0) use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('pointermove', (e) => { if (finger(e) || !opt.mouse) return; if (Math.abs(e.movementX) + Math.abs(e.movementY) > 0) use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; });
   cv.addEventListener('pointerdown', (e) => {
-    A.unlock(); e.preventDefault(); if (e.pointerType !== 'touch') { if (!opt.mouse) return; use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; if (e.button === 2) pressK = true; else press = true; return; }
-    use('touch'); if (e.clientX < innerWidth * 0.55 && stick.id === null) { stick.id = e.pointerId; stick.x = e.clientX; stick.y = e.clientY; stick.dx = stick.dz = 0; const k = $('stick'); k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px'; k.classList.remove('off'); k.firstElementChild.style.transform = ''; } else if (e.clientX > innerWidth * 0.5 && e.clientY > innerHeight * 0.45) press = true; // the upper half of a phone is for looking at, not for spending J
+    A.unlock(); e.preventDefault(); if (!finger(e)) { if (!opt.mouse) return; use('mouse'); mouse.x = e.clientX; mouse.y = e.clientY; if (e.button === 2) pressK = true; else press = true; return; }
+    use('touch'); if (scene === 'play' && !panel.open) T.down(e);
   });
-  function drag(e) { let dx = e.clientX - stick.x, dy = e.clientY - stick.y; const L = Math.hypot(dx, dy) || 1, m = 46; if (L > m * 1.5) { stick.x += (dx / L) * (L - m * 1.5); stick.y += (dy / L) * (L - m * 1.5); const k = $('stick'); k.style.left = stick.x + 'px'; k.style.top = stick.y + 'px'; } const q = Math.min(1, L / m); stick.dx = (dx / L) * (q < 0.14 ? 0 : q); stick.dz = (dy / L) * (q < 0.14 ? 0 : q); $('stick').firstElementChild.style.transform = 'translate(' + (dx / L) * q * m + 'px,' + (dy / L) * q * m + 'px)'; }
-  function lift(e) { if (e.pointerId === stick.id) { stick.id = null; stick.dx = stick.dz = 0; $('stick').classList.add('off'); } }
-  addEventListener('pointerup', lift); addEventListener('pointercancel', lift); addEventListener('contextmenu', (e) => e.preventDefault()); addEventListener('dblclick', (e) => e.preventDefault());
-  [['bJ', () => { press = true; }], ['bK', () => { pressK = true; }]].forEach(([id, f]) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); A.unlock(); if (e.pointerType === 'touch') use('touch'); f(); b.classList.add('down'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => b.addEventListener(t, () => b.classList.remove('down'))); });
+  addEventListener('contextmenu', (e) => e.preventDefault()); addEventListener('dblclick', (e) => e.preventDefault());
+  /* Phones and tablets: see thumbs.js. Three of the five go somewhere with J, and those three can be aimed. */
+  const DASH = { sword: 1, shade: 1, storm: 1 }, soon = () => S.pend > 0 || held[0] === 'j' || (S.strike && S.strike.spot && (S.strike.at - S.beat) / S.bps < 0.2 && !N.clear(S));
+  const T = N.thumbs({ fire(k, a) { if (scene !== 'play' || panel.open) return; if (k === 'k') { pressK = true; return; } press = true; aim = a; if (a) meta.k.aimed = 1; }, aims: () => scene === 'play' && !!DASH[S.hero] && S.p.ch > 0 && !(S.p.dome > 0), now: () => !!soon(), fixed: () => opt.fixed });
+  ['bJ', 'bK'].forEach((id) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); A.unlock(); if (finger(e)) { use('touch'); T.grab(id, e); return; } if (id === 'bJ') { press = true; aim = null; } else pressK = true; b.classList.add('down'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => b.addEventListener(t, (e) => { if (!finger(e)) b.classList.remove('down'); })); });
+  document.addEventListener('gesturestart', (e) => e.preventDefault()); // two thumbs on an iPhone are not a pinch
   const MOVE = { KeyW: [0, -1], ArrowUp: [0, -1], KeyS: [0, 1], ArrowDown: [0, 1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
   addEventListener('keydown', (e) => {
     A.unlock(); if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.code; if (panel.open) { if (k === 'KeyM') { if (!e.repeat) { mute(); if (panel.again) panel.again(); } return; } if (MOVE[k]) { keys.delete(k); keys.add(k); } panelKey(e); return; }
@@ -44,7 +46,7 @@
   /* Inside someone else's page (itch.io) the keys go to that page until the game is touched once. Ask for them, and say so if we don't have them. */
   const hear = () => document.body.classList.toggle('deaf', window.top !== window && !document.hasFocus());
   addEventListener('focus', hear); addEventListener('blur', () => setTimeout(hear, 0)); addEventListener('pointerdown', () => { window.focus(); setTimeout(hear, 0); }, true); window.focus(); hear(); setInterval(hear, 400); // not every browser reports the first loss
-  addEventListener('blur', () => { keys.clear(); if (scene === 'play' && !panel.open && !auto) pause(); }); document.addEventListener('visibilitychange', () => { A.sleep(document.hidden); if (document.hidden && scene === 'play' && !panel.open && !auto) pause(); });
+  addEventListener('blur', () => { keys.clear(); T.reset(); if (scene === 'play' && !panel.open && !auto) pause(); }); document.addEventListener('visibilitychange', () => { A.sleep(document.hidden); if (document.hidden && scene === 'play' && !panel.open && !auto) pause(); });
   function mute() { opt.sound = !opt.sound; A.set(opt.sound); save(); }
   const was = {}; const gamepad = () => (navigator.getGamepads ? [...navigator.getGamepads()].find((g) => g && g.connected) : null);
   function pad() {
@@ -54,11 +56,11 @@
   function read(dt) {
     let x = 0, z = 0; const g = pad(); if (g) { if (g.j) press = true; if (g.k) pressK = true; if (g.menu) { pause(); return; } }
     if (dev === 'keys') { keys.forEach((k) => { const m = MOVE[k]; if (m) { if (m[0]) x = m[0]; else z = m[1]; } }); const o = N.wasd(ease, x, z, dt, {}); x = o.x; z = o.z; } // of two opposite keys, the later one counts
-    else if (dev === 'pad') { if (g && g.far) { x = g.x; z = g.z; } } else if (dev === 'touch') { x = stick.dx; z = stick.dz; } else if (S) { const q = V.pick(mouse.x, mouse.y), dx = q[0] - S.p.x, dz = q[1] - S.p.z, L = Math.hypot(dx, dz) || 1, m = clamp((L - 0.7) / 2.6, 0, 1); x = (dx / L) * m; z = (dz / L) * m; }
-    inp.x = x; inp.z = z; inp.dash = press; inp.k = pressK; press = pressK = false;
+    else if (dev === 'pad') { if (g && g.far) { x = g.x; z = g.z; } } else if (dev === 'touch') { T.beat(); x = T.st.dx; z = T.st.dz; } else if (S) { const q = V.pick(mouse.x, mouse.y), dx = q[0] - S.p.x, dz = q[1] - S.p.z, L = Math.hypot(dx, dz) || 1, m = clamp((L - 0.7) / 2.6, 0, 1); x = (dx / L) * m; z = (dz / L) * m; }
+    inp.x = x; inp.z = z; inp.dash = press; inp.aim = press ? aim : null; inp.k = pressK; press = pressK = false; aim = null;
   }
   /** What to call the two buttons in a sentence. */
-  const names = () => { const h = N.heroText((S && S.hero) || meta.hero); return dev === 'touch' ? { j: s('quoted', { n: h.j }), k: s('quoted', { n: h.k }) } : { j: N.sBy('jName', dev), k: N.sBy('kName', dev) }; };
+  const names = () => ({ j: N.sBy('jName', dev), k: N.sBy('kName', dev) });
   const tip = (k, p) => s(k, Object.assign(names(), p)).replace(/ (?=「)/g, '');
 
   /* -------------------------------- words --------------------------- */
@@ -92,12 +94,12 @@
   function duo(force) {
     const h = S.hero, key = [h, dev, opt.lang, S.stat.dashes].join(); if (force || seen.duo !== key) {
       seen.duo = key; seen.pips = -1; const t = N.heroText(h), short = (k) => { const v = N.T[k][dev]; return v ? '<b>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</b>' : ''; };
-      [['bJ', 'j', 'jShort'], ['bK', 'k', 'kShort']].forEach(([id, k, sh]) => { $(id).innerHTML = '<i></i>' + N.keyArt(h, k) + short(sh) + '<em>' + esc(t[k]) + '</em>' + (k === 'j' && S.stat.dashes > 1 ? '<u>' + '<s></s>'.repeat(S.stat.dashes) + '</u>' : ''); seen[id + 'c'] = -1; });
+      [['bJ', 'j', 'jShort'], ['bK', 'k', 'kShort']].forEach(([id, k, sh]) => { $(id).innerHTML = N.skillArt(h, k) + '<i></i><q></q><span class="grip"></span>' + short(sh) + '<em>' + esc(t[k]) + '</em>' + (k === 'j' && S.stat.dashes > 1 ? '<u>' + '<s></s>'.repeat(S.stat.dashes) + '</u>' : ''); seen[id + 'c'] = -1; });
     }
-    const p = S.p, st = S.stat, sweep = (id, v) => { v = Math.round(clamp(v, 0, 1) * 60) / 60; if (seen[id + 'c'] !== v) { seen[id + 'c'] = v; $(id).style.setProperty('--c', v); } };
+    const p = S.p, st = S.stat, sweep = (id, v, sec) => { v = Math.round(clamp(v, 0, 1) * 60) / 60; const t = v > 0 && sec > 0.05 ? (sec < 1 ? sec.toFixed(1) : String(Math.ceil(sec))) : ''; if (seen[id + 't'] !== t) { seen[id + 't'] = t; $(id).querySelector('q').textContent = t; } if (seen[id + 'c'] !== v) { if (!v && seen[id + 'c'] > 0) kick(id, 'back'); seen[id + 'c'] = v; $(id).style.setProperty('--c', v); } };
     const k = N.k(S), able = k === 'go' || k === 'catch', dome = p.dome > 0;
-    sweep('bJ', p.ch > 0 ? 0 : p.cdT / st.jcd); cls('bJ', 'now', !dome && p.ch > 0 && (S.pend > 0 || held[0] === 'j' || (S.D.show && N.jay(S)))); cls('bJ', 'out', p.ch < 1);
-    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0); cls('bK', 'out', !able && !dome); cls('bK', 'hot', held[0] === 'k' || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut); cls('bJ', 'off', !!S.tut); // while you learn to fly there's only flying
+    sweep('bJ', p.ch > 0 ? 0 : p.cdT / st.jcd, p.cdT); cls('bJ', 'aims', dev === 'touch' && !!DASH[h]); cls('bJ', 'now', !dome && p.ch > 0 && (S.pend > 0 || held[0] === 'j' || (S.D.show && N.jay(S)))); cls('bJ', 'out', p.ch < 1);
+    sweep('bK', dome ? 0 : S.blade ? 1 : p.kT > 0 ? p.kT / st.kcd : 0, S.blade || dome ? 0 : p.kT); cls('bK', 'out', !able && !dome); cls('bK', 'hot', held[0] === 'k' || k === 'catch' || (able && N.worth(S) >= 1)); cls('bK', 'live', dome); cls('bK', 'off', !!S.tut); cls('bJ', 'off', !!S.tut); // while you learn to fly there's only flying
     if (st.dashes > 1 && seen.pips !== p.ch) { seen.pips = p.ch; [...$('bJ').querySelectorAll('s')].forEach((q, i) => { q.className = i < p.ch ? 'f' : ''; }); }
   }
   /** The four shapes along the bottom: dark until you've met them, lit while your line spells them. */
@@ -107,10 +109,12 @@
     { const lit = gifts.map((k) => +(k === 'pearl' ? S.pearl.on : k === 'soul' ? !!S.soul && S.soul.out > 0 : k === 'rift' ? S.rifts.length > 0 : k === 'titan' ? !!S.titan : S.fields.length > 0)), w = lit.join(); if (seen.giftOn !== w) { seen.giftOn = w; lit.forEach((v, i) => el.children[N.SHAPES.length + i].classList.toggle('on', !!v)); } }
     const on = S.read && !S.tut ? S.read.kinds : S.read && S.tut === 'ring' ? S.read.kinds.filter((k) => k === 'ring') : [], q = on.join(); if (seen.artOn !== q) { seen.artOn = q; N.SHAPES.forEach((k, i) => el.children[i].classList.toggle('on', on.includes(k))); }
   }
+  /** Where the buttons and the stick are, so that nothing gets drawn under a thumb. */
+  function keepOut() { tags.top = $('way').getBoundingClientRect().bottom + 28; const j = $('bJ').getBoundingClientRect(), k = $('bK').getBoundingClientRect(), t = dev === 'touch' ? $('stick').getBoundingClientRect() : { width: 0 }; tags.R = { w: j.width ? V.w - Math.min(j.left, k.left) + 26 : 0, h: j.width ? V.h - Math.min(j.top, k.top) + (dev === 'touch' ? 44 : 30) : 0, sw: t.width ? t.right + 22 : 0, sh: t.width ? V.h - t.top + 26 : 0 }; }
   /** Captains, treasures and manuals out of sight still show at the edge of the screen. */
   function tags() {
-    const box = $('tags'), P = S.phase === 'play'; if (!(tags.n = (tags.n || 0) % 40)) tags.top = $('way').getBoundingClientRect().bottom + 28; tags.n++; const L = !P ? [] : (S.book ? [{ x: S.book.x, z: S.book.z, h: 1.6, c: 'bk t' + Math.floor(S.book.rank / 3), g: N.bookArt }] : []).concat(S.gems ? S.gems.L.map((g) => ({ x: g.x, z: g.z, h: 1.6, c: 'gm' + (S.full ? ' now' : ''), g: N.gemArt(g.k) })) : [], S.foes.filter((f) => f.sigs && !f.dead && f.t > 0.2).map((f) => ({ x: f.x, z: f.z, h: 2.4, c: '', sigs: f.sigs }))); let n = 0; const m = 34, cx = V.w / 2, cy = V.h / 2, roof = tags.top || 130;
-    L.forEach((f) => { const at = V.project(f.x, f.h, f.z) || [0, 0]; if (n > 6 || (at[0] > 24 && at[0] < V.w - 24 && at[1] > (Math.abs(at[0] - V.w / 2) < V.w * 0.2 ? (tags.top || 130) - 30 : 54) && at[1] < V.h - 14)) return; let el = box.children[n]; if (!el) { el = document.createElement('div'); el.innerHTML = '<b></b><i></i>'; box.appendChild(el); } const key = f.sigs ? f.sigs.join() : f.g; if (el.dataset.k !== key) { el.dataset.k = key; el.firstElementChild.innerHTML = f.sigs ? f.sigs.map(N.icon).join('') : f.g; } const dx = at[0] - cx, dy = at[1] - cy, k = Math.min((cx - m) / Math.abs(dx || 1), (dy < 0 ? cy - roof : cy - m - 72) / Math.abs(dy || 1)), x = cx + dx * k; let y = cy + dy * k; if (x > V.w - 236) y = Math.min(y, V.h - (dev === 'touch' ? 238 : 178)); el.className = 'tag-e ' + f.c; el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; el.lastElementChild.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)'; n++; });
+    const box = $('tags'), P = S.phase === 'play'; if (!(tags.n = (tags.n || 0) % 40)) keepOut(); const R = tags.R; tags.n++; const L = !P ? [] : (S.book ? [{ x: S.book.x, z: S.book.z, h: 1.6, c: 'bk t' + Math.floor(S.book.rank / 3), g: N.bookArt }] : []).concat(S.gems ? S.gems.L.map((g) => ({ x: g.x, z: g.z, h: 1.6, c: 'gm' + (S.full ? ' now' : ''), g: N.gemArt(g.k) })) : [], S.foes.filter((f) => f.sigs && !f.dead && f.t > 0.2).map((f) => ({ x: f.x, z: f.z, h: 2.4, c: '', sigs: f.sigs }))); let n = 0; const m = 34, cx = V.w / 2, cy = V.h / 2, roof = tags.top || 130;
+    L.forEach((f) => { const at = V.project(f.x, f.h, f.z) || [0, 0]; if (n > 6 || (at[0] > 24 && at[0] < V.w - 24 && at[1] > (Math.abs(at[0] - V.w / 2) < V.w * 0.2 ? (tags.top || 130) - 30 : 54) && at[1] < V.h - 14)) return; let el = box.children[n]; if (!el) { el = document.createElement('div'); el.innerHTML = '<b></b><i></i>'; box.appendChild(el); } const key = f.sigs ? f.sigs.join() : f.g; if (el.dataset.k !== key) { el.dataset.k = key; el.firstElementChild.innerHTML = f.sigs ? f.sigs.map(N.icon).join('') : f.g; } const dx = at[0] - cx, dy = at[1] - cy, k = Math.min((cx - m) / Math.abs(dx || 1), (dy < 0 ? cy - roof : cy - m - 72) / Math.abs(dy || 1)), x = cx + dx * k; let y = cy + dy * k; if (x > V.w - R.w) y = Math.min(y, V.h - R.h); else if (x < R.sw) y = Math.min(y, V.h - R.sh); el.className = 'tag-e ' + f.c; el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; el.lastElementChild.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)'; n++; });
     for (let i = n; i < box.children.length; i++) if (box.children[i].className) box.children[i].className = '';
   }
 
@@ -140,11 +144,13 @@
     vm: { n: 'music', bar: true }, ve: { n: 'effects', bar: true },
     level: { n: 'diff', v: () => s('levels')[opt.level], go: (d) => { opt.level = (opt.level + d + 5) % 5; if (S && scene === 'play') N.level(S, opt.level); } },
     hands: { n: 'steer', v: () => s(opt.mouse ? 'byMouse' : 'byKeys'), go: () => { opt.mouse = !opt.mouse; use(opt.mouse ? 'mouse' : 'keys'); } },
+    stick: { n: 'stick', v: () => s(opt.fixed ? 'fixed' : 'follow'), go: () => { opt.fixed = !opt.fixed; } },
+    size: { n: 'size', v: () => s('sizes')[opt.size], go: (d) => { opt.size = (opt.size + d + 3) % 3; dress(); } },
     calm: { n: 'calmFx', v: () => s(opt.calm ? 'on' : 'off'), go: () => { opt.calm = !opt.calm; V.fx.calm = opt.calm; } },
     full: { n: 'full', v: () => s(document.fullscreenElement ? 'on' : 'off'), go: () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } }
   };
   function settings(back) {
-    const play = scene === 'play', rows = ['lang', '', 'sound', 'vm', 've', ''].concat(play ? ['level'] : [], dev === 'touch' ? [] : ['hands'], ['calm'], document.fullscreenEnabled ? ['full'] : [], !play && (meta.life > 1 || meta.taught) ? ['', 'wipe'] : []), L = rows.filter((k) => k); let sel = 0;
+    const play = scene === 'play', rows = ['lang', '', 'sound', 'vm', 've', ''].concat(play ? ['level'] : [], dev === 'touch' ? ['stick', 'size'] : ['hands'], ['calm'], document.fullscreenEnabled ? ['full'] : [], !play && (meta.life > 1 || meta.taught) ? ['', 'wipe'] : []), L = rows.filter((k) => k); let sel = 0;
     const volume = (k, v) => { v = clamp(v, 0, 10); if (v === opt[k] && opt.sound) return; opt[k] = v; if (!opt.sound) mute(); A.mix(opt.vm / 8, opt.ve / 8); if (k === 'vm') A.taste(); else A.play('form', 'ring'); };
     const row = (k) => { if (!k) return '<hr>'; if (k === 'wipe') return '<button class="opt" data-a="wipe"><span>' + s('erase') + '</span><b class="bad">' + s('wipe') + '</b></button>'; const q = SET[k]; return '<button class="opt' + (q.bar && !opt.sound ? ' mute' : '') + '" data-a="' + k + '"><span>' + s(q.n) + '</span>' + (q.bar ? '<b class="vol">' + Array.from({ length: 10 }, (_, i) => '<i' + (i < opt[k] ? ' class="f"' : '') + '></i>').join('') + '</b>' : '<b><i class="ar">‹</i><em>' + esc(q.v()) + '</em><i class="ar">›</i></b>') + '</button>'; };
     const turn = (k, d, x) => { if (k === 'wipe') { if (!d || x !== undefined) ask(() => settings(back)); return; } const q = SET[k]; sel = L.indexOf(k); if (q.bar) volume(k, x !== undefined ? Math.ceil(x * 10) : d ? opt[k] + d : opt[k] >= 10 ? 0 : opt[k] + 1); else { q.go(d || 1); A.play('click'); } save(); draw(true); };
@@ -163,7 +169,7 @@
     scene = 'title'; document.body.className = ''; dress(); $('hud').classList.add('off'); say(''); held = ''; A.unfollow(); A.calm(true);
     V.look.who = false; if (first !== 'again') stage(meta.hero); const pick = () => { A.play('birth'); rebirth(); };
     const go = meta.life > 1 ? s('startN', { n: meta.life }) : meta.ends.length ? s('startUp') : meta.taught ? s('startN', { n: 1 }) : s('start');
-    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div class="menu">' + btn('go', go + cap('j')) + btn('set', s('settings'), 'btn dark') + btn('lang', s('other'), 'btn dark') + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="deaf">' + s('deaf') + '</p><p class="credit">' + s('credit') + '</p></div>', false, (a) => {
+    show('<div class="title"><h1>' + s('title') + '</h1><p class="tag">' + s('tag') + '</p><p class="four">' + N.SHAPES.map((k) => '<span>' + N.icon(k) + s('word')[k][opt.lang === 'zh' ? 0 : 1] + '</span>').join('') + '</p><div class="menu">' + btn('go', go + cap('j')) + btn('set', s('settings'), 'btn dark') + btn('lang', s('other'), 'btn dark') + '</div><p class="ctl">' + N.sBy('ctl', dev) + '</p><p class="turn">' + s('turn') + '</p><p class="deaf">' + s('deaf') + '</p><p class="credit">' + s('credit') + '</p></div>', false, (a) => {
       if (a === 'go') pick(); else if (a === 'set') { A.play('click'); settings(() => { title('again'); choose(at('set'), true); }); } else if (a === 'lang') { SET.lang.go(); save(); A.play('click'); title('again'); choose(at('lang'), true); panel.at = 0; }
     }, null, { menu: true });
   }
@@ -176,7 +182,7 @@
     const go = () => { A.play('birth'); save(); begin(); }, turn = (n) => { const was = i; i = (n + H.length) % H.length; if (i === was) return; meta.hero = S.hero = H[i]; V.born(S); A.play('who', H[i]); draw(true); }, hard = (n) => { if (n === opt.level) return; opt.level = n; save(); A.play('pick'); draw(true); }, W = N.WORLD.map((_, w) => w).filter((w) => !w || meta.realm >= N.WORLD[w]), where = (w) => { if (w === meta.from) return; meta.from = w; save(); A.play('pick'); draw(true); }; if (!W.includes(meta.from)) meta.from = 0; let row = 0; // W and S go from row to row, A and D along it
     const draw = (again) => {
       const t = N.heroText(H[i]);
-      const key = (k) => { const v = N.T[k + 'Short'][dev]; return v ? '<kbd>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</kbd>' : ''; }, art = (k) => '<div class="' + k + '">' + N.keyArt(H[i], k) + '<span><b>' + key(k) + esc(t[k]) + '</b><small>' + esc(t[k + 'd']) + '</small></span></div>';
+      const key = (k) => { const v = N.T[k + 'Short'][dev]; return v ? '<kbd>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</kbd>' : ''; }, art = (k) => '<div class="' + k + '">' + N.skillArt(H[i], k) + '<span><b>' + key(k) + esc(t[k]) + '</b><small>' + esc(t[k + 'd']) + '</small></span></div>';
       show('<div class="title who"><h2>' + s('pickH') + '</h2>' + (line ? '<p class="fate">' + esc(line) + '</p>' : '') + '<div class="five row' + (row === 0 ? ' at' : '') + '">' + H.map((h, j) => { const u = N.heroText(h); return '<button class="face ' + h + (j === i ? ' me' : '') + '" data-a="' + h + '"><b>' + u.g + '</b><small>' + esc(u.r) + '</small></button>'; }).join('') + '</div><div class="bio ' + H[i] + '"><h3>' + esc(opt.lang === 'zh' ? t.n : t.n + ', the ' + t.w) + '<small>' + esc(t.q) + '</small></h3>' + art('j') + art('k') + '</div><div class="lvls row' + (row === 1 ? ' at' : '') + '"><span>' + s('diff') + '</span>' + [0, 1, 2, 3, 4].map((q) => '<button class="lvl txt' + (q === opt.level ? ' me' : '') + '" data-a="lv' + q + '">' + s('levels')[q] + '</button>').join('') + '<small>' + s('levelD')[opt.level] + '</small></div>' + (W.length > 1 ? '<div class="lvls row' + (row === 2 ? ' at' : '') + '"><span>' + s('from') + '</span>' + W.map((w) => '<button class="lvl txt' + (w === meta.from ? ' me' : '') + '" data-a="wo' + w + '">' + s('worlds')[w] + '</button>').join('') + '</div>' : '') + '<div class="act">' + btn('go', s('pickGo') + cap('j')) + (!meta.taught && i === 0 ? '<em>' + s('pickFirst') + '</em>' : '') + btn('back', s('back') + cap('k'), 'txt') + '</div>' + (dev === 'keys' ? '<p class="ctl">' + s('pickKeys') + '</p>' : '') + '</div>', false, (a) => { if (a === 'go') go(); else if (a === 'back') title('again'); else if (/^lv/.test(a)) { row = 1; hard(+a[2]); } else if (/^wo/.test(a)) { row = 2; where(+a[2]); } else if (H.indexOf(a) === i) go(); else turn(H.indexOf(a)); }, () => title('again'), { at: H.length + 5 + (W.length > 1 ? W.length : 0), wait: again ? 1 : 420, nav: (m) => { if (m[1]) { const n = clamp(row + m[1], 0, W.length > 1 ? 2 : 1); if (n !== row) { row = n; A.play('hover'); draw(true); } } else if (row === 0) turn(i + m[0]); else if (row === 1) hard(clamp(opt.level + m[0], 0, 4)); else where(W[clamp(W.indexOf(meta.from) + m[0], 0, W.length - 1)]); return true; } });
       if (again) $('panel').firstElementChild.classList.add('still');
     }; draw();
@@ -185,7 +191,7 @@
   /** What you can cast, and what you've done to it. */
   function book() { const open = N.open(S); return '<div class="book">' + N.SHAPES.filter((k) => S.known.includes(k) || (open.includes(k) && meta.taught)).map((k) => { const u = N.shapeText(k), own = Object.keys(S.up).filter((q) => N.UPOF[q] === k && S.up[q]).map((q) => N.upText(q).n + (S.up[q] > 1 ? ' ' + S.up[q] : '')); return '<div>' + N.icon(k) + '<span><b>' + esc(u.n) + '</b> ' + esc(u.f) + '<small>' + esc(u.d) + (own.length ? ' · <em>' + esc(own.join(opt.lang === 'zh' ? '、' : ', ')) + '</em>' : '') + '</small></span></div>'; }).join('') + Object.keys(N.GIFT).filter((k) => S.realm >= N.GIFT[k]).map((k) => '<div class="gift"><i>' + N.upText(k).g + '</i><span><b>' + esc(s('gift')[k][0]) + '</b><small>' + esc(s('gift')[k][1]) + (S.up[k] ? ' · <em>' + esc(N.upText(k).n + (S.up[k] > 1 ? ' ' + S.up[k] : '')) + '</em>' : '') + '</small></span></div>').join('') + '</div>' + (Object.keys(S.arts).length ? '<div class="book mans">' + Object.keys(S.arts).map((k) => { const b = N.bookText(k, S.arts[k]); return '<div><i class="t' + b.t + '">' + b.g + '</i><span><b>' + esc(b.n) + '</b> ' + esc(b.r) + '<small>' + esc(b.d) + '</small></span></div>'; }).join('') + '</div>' : ''); }
   /** Your own two keys, for when you've forgotten. */
-  function mine() { const t = N.heroText(S.hero), own = (i) => { const u = N.HEROUP[S.hero][i]; return S.up[u] ? ' · <em>' + esc(N.upText(u).n + (S.up[u] > 1 ? ' ' + S.up[u] : '')) + '</em>' : ''; }, key = (k) => { const v = N.T[k + 'Short'][dev]; return v ? '<kbd>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</kbd>' : ''; }; return '<div class="book two">' + ['j', 'k'].map((k, i) => '<div>' + N.keyArt(S.hero, k) + '<span><b>' + key(k) + esc(t[k]) + '</b><small>' + esc(t[k + 'd']) + own(i) + '</small></span></div>').join('') + '</div>'; }
+  function mine() { const t = N.heroText(S.hero), own = (i) => { const u = N.HEROUP[S.hero][i]; return S.up[u] ? ' · <em>' + esc(N.upText(u).n + (S.up[u] > 1 ? ' ' + S.up[u] : '')) + '</em>' : ''; }, key = (k) => { const v = N.T[k + 'Short'][dev]; return v ? '<kbd>' + (Array.isArray(v) ? v[opt.lang === 'zh' ? 0 : 1] : v) + '</kbd>' : ''; }; return '<div class="book two">' + ['j', 'k'].map((k, i) => '<div>' + N.skillArt(S.hero, k) + '<span><b>' + key(k) + esc(t[k]) + '</b><small>' + esc(t[k + 'd']) + own(i) + '</small></span></div>').join('') + '</div>'; }
   function pause() {
     if (panel.open || !S || !['play', 'trib'].includes(S.phase)) return; const back = () => { hide(); keys.clear(); S.ease = 0.5; };
     const draw = (a) => { show('<div class="mid rest"><h2>' + s('paused') + '</h2><div class="menu">' + btn('go', s('resume') + cap('j')) + btn('set', s('settings'), 'btn dark') + (S.tut ? '' : btn('moves', s('moves'), 'btn dark')) + btn('quit', s('quit'), 'btn dark') + '</div><p class="sub ctl">' + N.sBy('ctl', dev) + '</p>' + mine() + '</div>', true, (b) => {
@@ -197,7 +203,7 @@
 
   /** A bolt of insight: pick one of three. */
   function insight() {
-    const face = (id) => { const h = N.ownerOf(id); return h ? N.keyArt(h, N.HEROUP[h].indexOf(id) ? 'k' : 'j') : N.UPOF[id] ? N.icon(N.UPOF[id]) : N.upText(id).g; }, tag = (id) => { const h = N.ownerOf(id); return h ? '<span class="for">' + esc(N.heroText(h)[N.HEROUP[h].indexOf(id) ? 'k' : 'j']) + '</span>' : N.GIFT[id] ? '<span class="for">' + esc(s('gift')[id][0]) + '</span>' : ''; };
+    const face = (id) => { const h = N.ownerOf(id); return h ? N.skillArt(h, N.HEROUP[h].indexOf(id) ? 'k' : 'j') : N.UPOF[id] ? N.icon(N.UPOF[id]) : N.upText(id).g; }, tag = (id) => { const h = N.ownerOf(id); return h ? '<span class="for">' + esc(N.heroText(h)[N.HEROUP[h].indexOf(id) ? 'k' : 'j']) + '</span>' : N.GIFT[id] ? '<span class="for">' + esc(s('gift')[id][0]) + '</span>' : ''; };
     show('<div class="mid"><h2>' + s('pickT') + '</h2><p class="sub">' + (dev === 'keys' ? s('cardKeys') : s('pickS')) + '</p><div class="cards">' + S.offer.map((id) => { const u = N.upText(id), lv = S.up[id] || 0; return '<button class="card' + (N.ownerOf(id) ? ' own' : N.GIFT[id] ? ' gift' : '') + '" data-a="' + id + '"><span class="lv">' + Array.from({ length: N.UP[id] }, (_, j) => '<i' + (j <= lv ? ' class="f"' : '') + '></i>').join('') + '</span>' + tag(id) + '<div class="g">' + face(id) + '</div><div class="n">' + esc(u.n) + '</div><div class="d">' + esc(u.d) + '</div></button>'; }).join('') + '</div></div>', true, (id) => { A.play('pick'); hide(); N.choose(S, id); }, null, { at: 1, wait: 620 });
   }
   /** Somebody's manual. Read what it does, then study it or leave it where it lay. */
@@ -231,7 +237,7 @@
     const t = V.look.mode === 'title'; if (!t) { V.reset(); V.wipe(); } V.setPeaks(S.peaks, N.world(S.realm) + 1); V.look.x = S.p.x; V.look.z = S.p.z; V.mode('play', t ? 1.5 : 1.1); $('hud').classList.remove('off'); A.calm(false); hud(true);
     if (!meta.taught && !meta.from) { N.tutorial(S); lessonText('fly'); } else if (S.ghost) say(s('k_past'), s('k_pastS'), 4);
   }
-  let lesson = '', nudge = 0, misses = 0, snapTold = false, twoTold = false, held = '';
+  let lesson = '', nudge = 0, plain = 0, misses = 0, snapTold = false, twoTold = false, held = '';
   function lessonText(k) { if (k) lesson = k; if (lesson === 'fly') say(N.sBy('t_fly', dev), s('t_fly2')); else if (lesson === 'dodge') say(s('t_dodge'), s('t_dodge2')); else if (lesson === 'lock') say(s('t_lock'), s('t_lock2'), 0, true); else if (lesson === 'ring') say(s('t_ring'), s('t_ring2')); else if (lesson === 'held') say(tip('t_held'), s('t_held2')); else if (lesson === 'go') say(s('t_go'), s('t_go2'), 5.5); }
 
   const USED = { blade: 1, catch: 1, swap: 1, dome: 1, drink: 1, beckon: 1 };
@@ -250,7 +256,7 @@
   function on(e) {
     const p = S.p; V.event(e, S); if (USED[e.t] && !auto) { const k = e.t === 'catch' ? e.t : S.hero; if (!meta.k[k]) { meta.k[k] = 1; save(); } } // found it without being told
     switch (e.t) {
-      case 'dash': A.play('dash', e.who); break; case 'ready': A.play('ready'); break;
+      case 'dash': A.play('dash', e.who); if (dev === 'touch' && DASH[e.who] && !meta.k.aimed && !S.tut && !auto && !line.p && ++plain === 4) say(s('t_aim'), s('t_aim2'), 6); break; case 'ready': A.play('ready'); break;
       case 'blade': case 'catch': case 'home': A.play(e.t, e.pass); if (e.t === 'home' && S.blade && S.blade.n > 1) pop(s('hitN', { n: S.blade.n }), p.x, 3.4, p.z, (28 + Math.min(40, S.blade.n * 3)) * unit(), 'n'); break;
       case 'fumble': case 'sheathe': case 'flourish': case 'swap': case 'dome': case 'domeEnd': case 'beckon': case 'dud': case 'kready': A.play(e.t); if (e.t === 'dud') kick('bK', 'no'); if (e.t === 'beckon') pop(s('lost', { n: yrs(S.stat.cost * C.mul[S.realm]) }), p.x, 3.2, p.z, 24 * unit(), 'r'); break;
       case 'gone': A.play('gone', e.boom); break; case 'clang': A.play('clang', e.bolt); break; case 'sip': A.play('sip'); break; case 'drink': A.play('drink', e.n); pop(s('gain', { n: yrs(Math.max(1, e.y)) }), p.x, 3.4, p.z, (30 + Math.min(26, e.n * 2)) * unit(), 'g'); break;
@@ -309,14 +315,15 @@
     }
     if (sayT > 0) { sayT -= dt; if (sayT <= 0) say(''); }
     if (scene === 'play' && S.guide && !S.tut && !held && !panel.open && !line.p) { if ((nudge += dt) > 9) { nudge = 0; const k = S.guide.sigs.find((q) => !S.known.includes(q)); if (k) say(tip('t_' + k), tip('t_' + k + '2'), 6); } } else nudge = 0; // still puzzling over a new shape: say it again
+    V.sight = scene === 'play' && !panel.open && dev === 'touch' ? T.sight() : null;
     V.draw(S, dt, { held: !!held, still: panel.open && scene === 'play', low: scene === 'play' && !S.tut ? clamp(1 - S.years / (15 * C.mul[S.realm]), 0, 1) * 0.42 : 0, hideHero: scene === 'over' }); hud();
   }
 
   /* -------------------------------- go ------------------------------ */
   function boot() {
     let ok = false; try { ok = V.init(cv); } catch (e) { console.error(e); } if (!ok) { $('panel').className = 'on dim'; N.lang = opt.lang; $('panel').innerHTML = '<div class="line">' + s('noGL') + '</div>'; return; }
-    V.fx.calm = opt.calm; A.set(opt.sound); A.mix(opt.vm / 8, opt.ve / 8); dress(); lang(); title(); addEventListener('resize', () => V.resize()); requestAnimationFrame((t) => { last = t; frame(t + 16); });
+    V.fx.calm = opt.calm; A.set(opt.sound); A.mix(opt.vm / 8, opt.ve / 8); N.paint(); dress(); lang(); title(); addEventListener('resize', () => V.resize()); requestAnimationFrame((t) => { last = t; frame(t + 16); });
   }
-  N.game = { get S() { return S; }, get meta() { return meta; }, get scene() { return scene; }, set auto(f) { auto = f; }, tick, begin, over, title, opt, on, inp, press: () => { press = true; }, pressK: () => { pressK = true; }, get dev() { return dev; }, get held() { return held; }, use, rebirth, hide, wipeSave() { meta = fresh(); save(); } };
+  N.game = { T, get S() { return S; }, get meta() { return meta; }, get scene() { return scene; }, set auto(f) { auto = f; }, tick, begin, over, title, opt, on, inp, press: () => { press = true; }, pressK: () => { pressK = true; }, get dev() { return dev; }, get held() { return held; }, use, rebirth, hide, wipeSave() { meta = fresh(); save(); } };
   let up = 0; const start = () => { if (!up++) boot(); }; requestAnimationFrame(() => setTimeout(start, 30)); setTimeout(start, 600); // let the page say it's loading before the carving starts
 })(typeof globalThis !== 'undefined' ? globalThis : this);

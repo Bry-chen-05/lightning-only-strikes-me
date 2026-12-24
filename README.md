@@ -36,7 +36,7 @@ The bolt picks the spot you're heading for. Turn away in time and let the ghosts
 - **Your years are your health.** Run out and you can borrow from your next life, which has to pay it back.
 - **Five difficulty levels.** From Hard up there is no circle to see: you go by ear, and a chime tells you the moment the bolt has locked. Once you've reached a world you can start your next life there.
 
-Keyboard: WASD, J, K, Esc. Mouse: move, left and right click. Touch: drag on the left, two buttons on the right. Gamepad: left stick, A, X.
+Keyboard: WASD, J, K, Esc. Mouse: move, left and right click. Phones and tablets: a joystick under your left thumb, J and K under your right. Tap J to dash the way you're flying, or hold it and drag to dash any way you like. Gamepad: left stick, A, X.
 
 ## 中文
 
@@ -68,13 +68,14 @@ Keyboard: WASD, J, K, Esc. Mouse: move, left and right click. Touch: drag on the
 |---|---|---|---|
 | 键盘 | WASD | J、K | Esc |
 | 鼠标 | 移动鼠标 | 左键、右键 | Esc |
-| 手机 | 左手拖动 | 右手两个按钮 | 右上角 |
+| 手机、平板 | 左手轮盘 | 右手 J、K 键，按住 J 拖动可以瞄准方向 | 右上角 |
 | 手柄 | 左摇杆 | A、X | Start |
 
 ---
 
 <p align="center"><img src="docs/images/fight.jpg" width="49%" alt="凡界 / Mortal World"> <img src="docs/images/heaven.jpg" width="49%" alt="仙界 / Immortal World"></p>
 <p align="center"><img src="docs/images/storm.jpg" width="49%" alt="渡劫 / A tribulation"> <img src="docs/images/manual.jpg" width="49%" alt="功法 / A manual"></p>
+<p align="center"><img src="docs/images/phone.jpg" width="98%" alt="手机版：左手轮盘，右手 J、K / On a phone: a stick on the left, J and K on the right"></p>
 <p align="center"><img src="docs/images/ascend.jpg" width="49%" alt="飞升 / Ascension"></p>
 
 ## Development / 开发
@@ -83,7 +84,7 @@ Keyboard: WASD, J, K, Esc. Mouse: move, left and right click. Touch: drag on the
 No dependencies and no asset files: a hand-written WebGL2 renderer, with every model, texture, tune and sound made in code.
 
 - `index.html` 直接打开就能玩 / open it to play
-- `js/core.js` 规则与数值 / rules and numbers · `js/view.js` 画面 / drawing · `js/audio.js` 声音 / sound · `js/text.js` 双语文案 / both languages
+- `js/core.js` 规则与数值 / rules and numbers · `js/view.js` 画面 / drawing · `js/audio.js` 声音 / sound · `js/text.js` 双语文案 / both languages · `js/thumbs.js` 手机轮盘和技能键 / stick and buttons for touch · `js/icons.js` 技能图标 / skill icons
 - `js/sculpt.js` 建模工具 / modelling tools · `js/heroes.js` 角色 / characters · `js/ghosts.js` 鬼怪 / ghosts · `js/court.js` 灵兽、仙兵、神像和宝物 / beasts, soldiers, idols and treasures · `js/land.js` 山石 / peaks
 - `python3 tools/build.py` 打包成单文件和 itch.io 用的 zip / packs one file and a zip for itch.io in `dist/`
 - `tools/bots.js` 机器人试玩，用来调平衡 / bots that play the game, for balancing
